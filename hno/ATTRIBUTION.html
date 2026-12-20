@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ATTRIBUTION</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #1c1f23; --paper: #2b3036; --ink: #ece6d8; --soft: #b9b2a3; --accent: #e3a63b; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1, h2, h3, h4 { line-height: 1.25; } h1 { font-size: 1.8rem; }
+  a { color: var(--accent); } code { background: var(--paper); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--paper); padding: 12px; overflow-x: auto; } pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95rem; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #444b53; padding: 6px 8px; text-align: left; vertical-align: top; } th { background: var(--paper); }
+  blockquote { margin: 1em 0; padding: 4px 14px; border-left: 4px solid var(--accent); color: var(--soft); }
+  footer { margin-top: 48px; color: var(--soft); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Quellen und Lizenzen</h1>
+<h2>Anatomiedaten</h2>
+<p>BodyParts3D, © The Database Center for Life Science (DBCLS), lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<ul>
+<li>Datensatz: BodyParts3D 4.0, <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html</a></li>
+<li>Lizenz: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html</a></li>
+<li>Publikation: Mitsuhashi et al. (2009), BodyParts3D: 3D structure database for anatomical concepts.</li>
+</ul>
+<p><a href="https://doi.org/10.1093/nar/gkn613">https://doi.org/10.1093/nar/gkn613</a></p>
+<p>Die Netze stammen aus der bereits vereinfachten Fassung des Projekts <a href="https://github.com/ashemag/human-atlas">human-atlas</a> (Achsen und Einheiten umgerechnet, Geometrie vereinfacht).</p>
+<p>Änderungen für dieses Projekt (<code>scripts/build-head.mjs</code>): Auswahl der Strukturen von Kopf und Hals, Schnitt am Halsansatz mit geschlossenen Schnittkanten, Haut, Lippen und Ohrmuschel zweimal nach Loop unterteilt, berechneter Weichteilkörper aus der Hautform, Entfernen doppelter Netze, Quantisierung der Koordinaten auf 16 Bit, Normalen werden im Browser neu berechnet, eigene Gruppierung und Farben. BodyParts3D zeigt einen erwachsenen männlichen Referenzkörper und bildet nicht jede Struktur oder Variante ab.</p>
+<p>Schädelknochen, Unterkiefer, Zähne, Zahnfleisch, die Gesichts- und Kaumuskeln sowie Gehörknöchelchen (Hammer, Amboss, Steigbügel), Hörschnecke, Vorhof mit Bogengängen und Hörnerv stammen aus <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://github.com/Z-Anatomy/The-blend">https://github.com/Z-Anatomy/The-blend</a>), lizenziert unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Z-Anatomy baut selbst auf BodyParts3D auf.</p>
+<p>Änderungen für dieses Projekt: Schädel, Zähne, Zahnfleisch und Muskeln werden mit <code>scripts/export-zanatomy.py</code> aus <code>Startup.blend</code> exportiert und von <code>scripts/build-head.mjs</code> (Aufruf mit <code>ZA=&lt;Export&gt;</code>) auf den BodyParts3D-Schädel verschoben, umbenannt, das Zahnfleisch in Ober- und Unterkiefer geteilt und zusammen mit den übrigen Teilen in <code>models/head.bin</code> geschrieben. Damit enthält auch <code>models/head.bin</code> Material unter CC BY-SA 4.0. Ohr (<code>scripts/build-real.mjs</code>): Export der sechs Netze der linken Seite aus <code>Startup.blend</code>, Umrechnung der Achsen, starre Verschiebung, Drehung und Skalierung (Faktor 0,86) als Ganzes auf das Trommelfell des Modells, Quantisierung auf 16 Bit, rechte Seite durch Spiegeln. Die Datei <code>models/real.json</code> ist damit eine Bearbeitung von Z-Anatomy und steht ebenfalls unter CC BY-SA 4.0 (Namensnennung, Weitergabe unter gleichen Bedingungen).</p>
+<p>Trommelfell, Gehörgang, Paukenhöhle, Ohrtrompete, Mandeln, Nebenhöhlen, Stimmlippen und die Nasenscheidewand der Animation sind eigene vereinfachte Geometrie (<code>js/extras.js</code>).</p>
+<h2>Software</h2>
+<ul>
+<li>three.js r170, MIT-Lizenz (<code>vendor/three/LICENSE</code>)</li>
+<li>Anthropic TypeScript SDK, MIT-Lizenz (<code>vendor/anthropic-sdk-LICENSE</code>)</li>
+</ul>
+<h2>Hautansicht</h2>
+<p><code>models/face.json</code>: „Infinite, 3D Head Scan“ von Lee Perry-Smith (www.triplegangers.com), Creative Commons Attribution 3.0 Unported, übernommen aus den Beispielen von three.js. Erzeugt mit <code>scripts/build-face.mjs</code>.</p>
+<footer>Marcel Horstmann · marcelhorstmann.com</footer>
+</main>
+</body>
+</html>
