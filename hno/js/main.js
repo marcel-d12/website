@@ -1,6 +1,7 @@
 // Oberfläche: verbindet 3D-Ansicht, Eingriffe, Freitext, Sprachen und Vorlesen.
 import * as THREE from "three";
 import { Viewer, GROUPS } from "./viewer.js";
+import { loadEar } from "./ear3d.js";
 import { addExtras, loadReal, loadFace, EXTRA_SETS } from "./extras.js";
 import { Player, PROCEDURES } from "./procedures.js";
 import { PROC_TEXT } from "./texts.js";
@@ -42,9 +43,10 @@ readAccessFromHash();
 const viewer = new Viewer($("view"), $("labels"));
 const player = new Player(viewer);
 // Einstieg in den Mikroskopblick (vom Eingriff ausgelöst)
-document.addEventListener("hno:scope", () => {
-  const ep = $("eyepiece"), cv = $("view"), L = state.lang;
-  $("ep-title").textContent = t("scopeIntro", L); $("ep-sub").textContent = t("scopeIntroSub", L);
+document.addEventListener("hno:scope", (e) => {
+  const ep = $("eyepiece"), cv = $("view"), L = state.lang, d = e.detail || {};
+  ep.dataset.kind = d.kind || "micro";
+  $("ep-title").textContent = t(d.title || "scopeIntro", L); $("ep-sub").textContent = t(d.sub || "scopeIntroSub", L);
   for (const el of [ep, cv]) el.classList.remove("run", "zoomin");
   void ep.offsetWidth; ep.classList.add("run"); cv.classList.add("zoomin");
   clearTimeout(ep._t); ep._t = setTimeout(() => { ep.classList.remove("run"); cv.classList.remove("zoomin"); }, 3500);
@@ -60,12 +62,14 @@ function applyLang() {
   document.title = t("title", L); $("title").textContent = t("title", L);
   $("prompt").placeholder = t("placeholder", L); $("prompt").setAttribute("aria-label", t("hint", L));
   $("send").textContent = t("send", L);
+  if (state.hint) $("status").textContent = t("hint", L);
   $("h-proc").textContent = t("procedures", L); $("h-view").textContent = t("view", L); $("h-cut").textContent = t("cut", L); $("cutpos").setAttribute("aria-label", t("cutPos", L));
   $("level").children[0].textContent = t("patient", L); $("level").children[1].textContent = t("medical", L);
   for (const b of $("level").children) b.classList.toggle("on", b.dataset.level === state.level);
   $("mute").innerHTML = tts.muted ? ICON.muted : ICON.sound; $("mute").title = t(tts.muted ? "unmute" : "mute", L); $("mute").setAttribute("aria-label", $("mute").title); $("mute").setAttribute("aria-pressed", String(tts.muted));
   $("reset").innerHTML = ICON.home; $("reset").title = t("reset", L); $("reset").setAttribute("aria-label", t("reset", L));
   $("close").innerHTML = ICON.close; $("close").setAttribute("aria-label", t("close", L));
+  $("fold").innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'; $("fold").setAttribute("aria-label", t("foldText", L));
   $("replay").innerHTML = ICON.replay; $("replay").title = t("replay", L); $("replay").setAttribute("aria-label", t("replay", L));
   $("menu").innerHTML = ICON.menu + `<span>${t("procedures", L)}</span>`; $("menu").setAttribute("aria-label", t("menu", L));
   $("reset2").textContent = "↺ " + t("resetAll", L); $("scope-cap").textContent = t((viewer.inset && viewer.inset.caption) || "scopeView", L);
@@ -133,27 +137,55 @@ function renderChips() {
 }
 
 // ---- Karte ----------------------------------------------------------------
-function setStatus(text, busy = false) { $("status").textContent = text || ""; $("status").classList.toggle("busy", busy); }
+function setStatus(text, busy = false) { state.hint = false; $("status").textContent = text || ""; $("status").classList.toggle("busy", busy); }
+
+// Flächen, die Beschriftungen meiden (Layoutmaße, unabhängig von laufenden Einblendungen)
+viewer.labelAvoid = () => [$("panel"), $("card"), $("scope")].filter((el) => !el.hidden && el.offsetWidth)
+  .map((el) => ({ left: el.offsetLeft, top: el.offsetTop, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight }));
 
 // Modell in die freie Fläche zwischen Bedienfeld und Karte rücken
 function layoutStage() {
-  const W = window.innerWidth, H = window.innerHeight;
+  const W = window.innerWidth, H = window.innerHeight, sc0 = $("scope"), narrow = window.matchMedia("(max-width: 860px)").matches;
+  const pr = $("panel").getBoundingClientRect(), cr = $("card").getBoundingClientRect(), tight = !narrow && cr.width && pr.width && cr.left - pr.right < 420 && document.dir !== "rtl";   // wenig Platz zwischen den Karten
   { // großes Mikroskopbild (während des Eingriffs): auf breiten Bildschirmen in die freie Fläche über der Karte
     const sc = $("scope"), card = $("card"), st = sc.style;
     st.left = st.top = st.bottom = st.width = st.insetInlineStart = "";
-    if (sc.classList.contains("big") && !card.hidden && !window.matchMedia("(max-width: 860px)").matches) {
+    if (sc.classList.contains("big") && !card.hidden && !narrow && !tight) {
       const r = card.getBoundingClientRect(), w = Math.max(150, Math.min(330, r.width, r.top - 56 - 58));
       st.insetInlineStart = "auto"; st.left = `${r.left + (r.width - w) / 2}px`; st.top = "56px"; st.bottom = "auto"; st.width = `${w}px`;
     }
   }
-  viewer.labelAvoid = [$("panel"), $("card"), $("scope")].filter((el) => !el.hidden).map((el) => el.getBoundingClientRect()).filter((r) => r.width);
-  if (window.matchMedia("(max-width: 860px)").matches) { viewer.viewAspect = null; viewer.setShift(0, $("card").hidden ? 0.06 : 0.2); return; }
+  if ((tight || !sc0.classList.contains("big")) && !sc0.hidden && !narrow) {   // kleines Nebenbild: neben das Bedienfeld, wenn es darunter nicht mehr passt
+    const p = $("panel").getBoundingClientRect(), rtl = document.dir === "rtl";
+    if (p.width && p.bottom > H - 34 - sc0.offsetHeight - 8) sc0.style.insetInlineStart = `${(rtl ? W - p.left : p.right) + 12}px`;
+  }
+  if (window.matchMedia("(max-width: 860px)").matches) {
+    // Handy/Tablet hochkant: Modell mittig in die freie Fläche zwischen Kopfleiste und Karte, Nebenbild unten rechts in diese Fläche
+    const card = $("card"), sc = $("scope"), on = !card.hidden;
+    document.body.classList.toggle("card-on", on);
+    const top = 96, bottom = on ? card.getBoundingClientRect().top - 8 : H - 90;
+    let fx = 0;
+    if (!sc.hidden) {
+      const st = sc.style, w = Math.round(Math.max(96, Math.min(sc.classList.contains("big") ? 168 : 128, (bottom - top) * 0.45, W * 0.36)));
+      st.width = `${w}px`; st.top = "auto"; st.bottom = `${H - bottom}px`;
+      fx = -Math.min(0.08, w / W * 0.22) * (document.dir === "rtl" ? -1 : 1);
+    }
+    viewer.viewAspect = null;
+    viewer.setShift(fx, Math.max(0, ((top + bottom) / 2 - H / 2) / -H));
+    return;
+  }
   let lo = 0, hi = W;
   for (const el of [$("panel"), $("card")]) {
     if (el.hidden) continue;
     const r = el.getBoundingClientRect();
     if (!r.width) continue;
     if ((r.left + r.right) / 2 < W / 2) lo = Math.max(lo, r.right); else hi = Math.min(hi, r.left);
+  }
+  const card = $("card");
+  if (tight) {   // schmaler Querformat-Bildschirm: Modell über der Karte statt daneben
+    const top = card.getBoundingClientRect().top;
+    viewer.viewAspect = (W - lo) / H * 0.8;
+    return viewer.setShift(((lo + W) / 2 - W / 2) / W, Math.max(0, Math.min(0.22, (H / 2 - (56 + top) / 2) / H)));
   }
   viewer.viewAspect = (hi - lo) / H;
   viewer.setShift(((lo + hi) / 2 - W / 2) / W, 0);
@@ -266,6 +298,12 @@ player.onStep = (proc, step, side) => {
   speakStep();
 };
 
+// Das Ohrmodell lädt im Hintergrund; ist es beim Start eines Eingriffs noch nicht da, erscheint die Ladeanzeige
+player.onLoading = (on, failed) => {
+  $("loader").classList.toggle("gone", !on && !failed); $("loader-bar").style.width = "100%";
+  if (failed) { $("loader-text").textContent = t("loadFailed", state.lang); setTimeout(() => { $("loader").classList.add("gone"); $("loader-text").textContent = t("loading", state.lang); clearAll({}); }, 3500); }
+};
+
 function speakStep() {
   const c = state.card;
   if (!c || c.kind !== "proc") return;
@@ -328,6 +366,7 @@ for (const b of $("level").children) b.onclick = () => { state.level = b.dataset
 $("mute").onclick = () => { tts.muted = !tts.muted; pref.set("mute", tts.muted ? "1" : "0"); if (tts.muted) tts.stop(); applyLang(); if (!tts.muted && state.card && state.card.kind === "proc") speakStep(); };
 $("reset").onclick = () => { state.view = "anatomy"; state.cut = "off"; viewer.extraOn.clear(); clearAll(); };
 $("cutpos").oninput = () => { state.cutPos = $("cutpos").value / 1000; applyView(); };
+$("fold").onclick = () => { const m = $("card").classList.toggle("mini"); $("fold").setAttribute("aria-expanded", String(!m)); layoutStage(); };
 $("close").onclick = () => clearAll({ keepCamera: !player.active });
 $("prev").onclick = () => player.go(player.step - 1);
 $("next").onclick = () => { if (player.step === player.last) clearAll(); else player.go(player.step + 1); };
@@ -358,6 +397,8 @@ window.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("resize", () => renderCard());
+// Karte ändert ihre Höhe auch nach dem Rendern (Text, Schriften): Bühne nachführen
+if (window.ResizeObserver) new ResizeObserver(() => layoutStage()).observe($("card"));
 
 // ---- Start ----------------------------------------------------------------
 applyLang();
@@ -365,6 +406,7 @@ viewer.load("./models/", (p) => { $("loader-bar").style.width = Math.round(p * 1
   addExtras(viewer, real); applyView(); if (window.__hno) window.__hno.real = real;
   loadFace("./models/").then((face) => { if (!face) return; viewer.scene.add(face); viewer.face = face; viewer.apply(true); });
   $("loader").classList.add("gone");
-  setStatus(t("hint", state.lang));
+  setStatus(t("hint", state.lang)); state.hint = true;
   window.ready = true;
+  loadEar().catch(() => { /* beim Start des Eingriffs wird es erneut versucht */ });
 }).catch((e) => { $("loader-text").textContent = "Fehler beim Laden: " + e.message; });
