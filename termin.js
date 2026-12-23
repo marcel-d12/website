@@ -77,7 +77,13 @@
         dauer = r.dauer;
         el('laenge').textContent = (r.titel ? r.titel + ', ' : '') + r.dauer + T.minuten;
         tage = {};
-        r.zeiten.forEach(function (iso) { var d = new Date(iso), k = schluessel(d); (tage[k] = tage[k] || []).push(d); });
+        r.zeiten.forEach(function (iso) {
+          var d = new Date(iso), k = schluessel(d);
+          // Übergang, bis das Google-Skript neu bereitgestellt ist: werktags nichts vor 17 Uhr in Berlin
+          var berlin = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).format(d);
+          if (!/^Sat/.test(berlin) && Number(berlin.slice(-2)) < 17) return;
+          (tage[k] = tage[k] || []).push(d);
+        });
         zeichne();
       })
       .catch(function () { if (nummer === abruf) zu(T.kaputt.titel, T.kaputt.text, 'nochmal'); })
