@@ -79,9 +79,6 @@
         tage = {};
         r.zeiten.forEach(function (iso) {
           var d = new Date(iso), k = schluessel(d);
-          // Übergang, bis das Google-Skript neu bereitgestellt ist: werktags nichts vor 17 Uhr in Berlin
-          var berlin = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).format(d);
-          if (!/^Sat/.test(berlin) && Number(berlin.slice(-2)) < 17) return;
           (tage[k] = tage[k] || []).push(d);
         });
         zeichne();
