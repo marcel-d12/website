@@ -7,6 +7,8 @@
   <title>Lebenslauf – Marcel Horstmann</title>
   <meta name="description" content="Kurzer Lebenslauf von Marcel Horstmann: Consultant, M. Sc. Physik, KI und Data Engineering. Die ausführliche Fassung gibt es auf Anfrage.">
   <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/lebenslauf/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/cv/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -15,15 +17,17 @@
 
     <nav class="nav" aria-label="Seiten">
       <a class="nav-link" href="/">Start</a>
-      <a class="nav-link" href="/lebenslauf/" aria-current="page">Lebenslauf</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV" aria-current="page">Lebenslauf</a>
       <a class="nav-link" href="/projekte/">Projekte</a>
       <a class="nav-link" href="/zimmer/">Zimmer</a>
       <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/kontakt/">Kontakt</a>
+      <a class="sprache" href="/en/cv/" hreflang="en" lang="en">English</a>
     </nav>
 
     <aside class="pdf-zeile" aria-label="Ausführlicher Lebenslauf">
-      <p><strong>Das ist die Kurzfassung.</strong> <span>Den ausführlichen Lebenslauf schicke ich gern auf Anfrage.</span></p>
-      <a class="button" id="anfrage" href="#">
+      <p><strong>Das ist die Kurzfassung.</strong> <span>Den ausführlichen Lebenslauf schicke ich gern auf Anfrage, per Mail oder <a href="/kontakt/?anliegen=lebenslauf">über das Formular</a>.</span></p>
+      <a class="button" data-mail="lebenslauf" href="/impressum/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M2.5 5.5h19v13h-19z M2.8 6l9.2 7 9.2-7"/></svg>
         Lebenslauf anfragen</a>
     </aside>
@@ -38,7 +42,7 @@
           <p class="cv-unter">Consultant, M. Sc. Physik</p>
           <dl class="cv-kontakt">
             <div><dt>Ort</dt><dd>Jena</dd></div>
-            <div><dt>E-Mail</dt><dd><a class="mail" href="#">E-Mail schreiben</a></dd></div>
+            <div><dt>E-Mail</dt><dd><a data-mail="adresse" href="/impressum/">E-Mail schreiben</a></dd></div>
             <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/marcel-horstmann/" rel="me">linkedin.com/in/marcel-horstmann</a></dd></div>
             <div><dt>GitHub</dt><dd><a href="https://github.com/marcel-d12" rel="me">github.com/marcel-d12</a></dd></div>
             <div><dt>Sprachen</dt><dd>Deutsch (Muttersprache), Englisch (fließend)</dd></div>
@@ -53,7 +57,12 @@
           <p><strong>Consultant</strong> bei <a href="https://www.d-fine.com/">d-fine GmbH</a>, remote aus Jena</p>
           <p class="cv-zeit">seit 2023</p>
         </div>
-        <p>Daten-, Software- und Regulatorikprojekte für die Finanzbranche, in wechselnden Rollen von der Entwicklung bis zum Testmanagement.</p>
+        <p>Daten-, Software- und Regulatorikprojekte für die Finanzbranche, in wechselnden Rollen von der Entwicklung bis zum Testmanagement. KI gehört jeden Tag dazu:</p>
+        <ul class="cv-punkte">
+          <li><strong>KI-Agenten im Einsatz:</strong> agentische Workflows, die Testdaten erzeugen, Ergebnisse auswerten und Dokumentation entwerfen</li>
+          <li><strong>Evaluation (Evals):</strong> Teststrategie, Quality Gates und Ursachenanalyse für KI-gestützte Systeme, mit Nachweisen, die einer Prüfung standhalten</li>
+          <li><strong>Der Mensch entscheidet:</strong> Was KI erstellt, prüfen Fachleute, bevor sich jemand darauf verlässt</li>
+        </ul>
       </section>
 
       <section aria-labelledby="cv-ki">
@@ -127,14 +136,7 @@
 
   </main>
 
-  <script>
-    // Adresse erst im Browser zusammensetzen, damit Spam-Crawler sie nicht im Quelltext finden
-    (function () {
-      var adresse = ['marcel.horstmann98', 'gmail.com'].join('@');
-      document.querySelectorAll('.mail').forEach(function (a) { a.href = 'mailto:' + adresse; a.textContent = adresse; });
-      document.getElementById('anfrage').href = 'mailto:' + adresse + '?subject=' + encodeURIComponent('Anfrage: Lebenslauf');
-    })();
-  </script>
+  <script src="/kontakt.js"></script>
 
 </body>
 </html>

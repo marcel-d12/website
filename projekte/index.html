@@ -7,6 +7,8 @@
   <title>Projekte – Marcel Horstmann</title>
   <meta name="description" content="Projekte von Marcel Horstmann: was er in seiner Freizeit baut, meist mit KI als Co-Pilot.">
   <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/projekte/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/projects/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -25,7 +27,6 @@
     <symbol id="i-scheibe" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zM12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></symbol>
     <symbol id="i-ort" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol>
     <symbol id="i-pruefung" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 2.5h16v19H4zm2.5 3.2v2.6h2.6V5.7zm4.6.3v2h6.4V6zM6.5 10.7v2.6h2.6v-2.6zm4.6.3v2h6.4v-2zM6.5 15.7v2.6h2.6v-2.6zm4.6.3v2h6.4v-2z"/></symbol>
-    <symbol id="i-schraube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM4.9 9l12.3 7.4 1.9-3.1L6.8 5.9z"/></symbol>
     <symbol id="i-wohnwagen" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 4h11a5 5 0 0 1 5 5v6h2v2h-7.1a3.5 3.5 0 0 0-6.8 0H2V7a3 3 0 0 1 3-3zm0 3.5V12h5V7.5zm8 0V14h4V7.5zM12.5 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
     <symbol id="i-ball" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.3-4.6 3.3 1.8 5.4h5.6l1.8-5.4z"/></symbol>
   </svg>
@@ -33,10 +34,12 @@
 
     <nav class="nav" aria-label="Seiten">
       <a class="nav-link" href="/">Start</a>
-      <a class="nav-link" href="/lebenslauf/">Lebenslauf</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV">Lebenslauf</a>
       <a class="nav-link" href="/projekte/" aria-current="page">Projekte</a>
       <a class="nav-link" href="/zimmer/">Zimmer</a>
       <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/kontakt/">Kontakt</a>
+      <a class="sprache" href="/en/projects/" hreflang="en" lang="en">English</a>
     </nav>
 
     <div class="folder">
@@ -271,15 +274,6 @@
           </li>
           <li class="klein area-druck" data-area="druck" data-ab="2026-12-26" hidden>
             <div class="paper klein-papier">
-              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-schraube"/></svg></span>
-              <div>
-                <h3>Geschenkbox mit 24 Schrauben<span class="stamp stamp-done">verschenkt</span></h3>
-                <p>Erst nach 178 Umdrehungen gibt sie das Geschenk frei. Drei Kopfformen, sechs Schrauben mit Linksgewinde, das Werkzeug steckt im Deckel. Alles gedruckt.</p>
-              </div>
-            </div>
-          </li>
-          <li class="klein area-druck" data-area="druck" data-ab="2026-12-26" hidden>
-            <div class="paper klein-papier">
               <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wohnwagen"/></svg></span>
               <div>
                 <h3>Wohnwagen-Anhänger<span class="stamp stamp-done">verschenkt</span></h3>
@@ -434,52 +428,6 @@
 
   </main>
 
-  <script>
-    // Videos: erst der Klick verbindet mit YouTube (schneller, und vorher gehen keine Daten dorthin)
-    document.querySelectorAll('.video-start').forEach(function (k) {
-      k.addEventListener('click', function () {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + k.dataset.video + '?autoplay=1';
-        f.title = k.dataset.titel;
-        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        f.referrerPolicy = 'strict-origin-when-cross-origin';
-        f.allowFullscreen = true;
-        k.replaceWith(f);
-        f.focus();
-      });
-    });
-
-    // Große Bilder nach dem Laden der Seite gleich mitholen: In der Wischreihe am Handy kämen sie sonst erst beim Hineinwischen
-    addEventListener('load', function () {
-      document.querySelectorAll('.projects img').forEach(function (b) { b.loading = 'eager'; });
-    });
-
-    // Filter: blendet Karten aus, deren data-area nicht passt, und Überschriften ohne Karten. Ohne JavaScript ist alles sichtbar.
-    // Karten mit data-ab="JJJJ-MM-TT" zeigen sich erst ab diesem Tag (Geschenke, die noch keiner sehen soll).
-    (function () {
-      var karten = [].filter.call(document.querySelectorAll('[data-area]'), function (k) {
-        return !k.dataset.ab || new Date() >= new Date(k.dataset.ab + 'T00:00:00');
-      });
-      var faecher = document.querySelectorAll('.fach');
-      var knoepfe = document.querySelectorAll('.filter');
-      function passt(k, was) {
-        return was === 'alle' || (was === 'offen' ? 'offen' in k.dataset : k.dataset.area.split(' ').indexOf(was) !== -1);
-      }
-      function zeige(was) {
-        knoepfe.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === was)); });
-        karten.forEach(function (k) { k.hidden = !passt(k, was); });
-        faecher.forEach(function (f) { f.hidden = !f.querySelector('[data-area]:not([hidden])'); });
-        document.querySelector('.projects').scrollLeft = 0;
-      }
-      knoepfe.forEach(function (b) {
-        var zahl = document.createElement('small');
-        zahl.textContent = karten.filter(function (k) { return passt(k, b.dataset.filter); }).length;
-        b.append(' ', zahl);
-        b.addEventListener('click', function () { zeige(b.dataset.filter); });
-      });
-      document.querySelector('.filters').hidden = false;
-      zeige('alle');
-    })();
-  </script>
+  <script src="/projekte/projekte.js"></script>
 </body>
 </html>

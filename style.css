@@ -416,6 +416,7 @@ a.bild:hover img { filter: brightness(1.08); }
   .project { flex: 0 0 min(86%, 350px); scroll-snap-align: start; }
   .fach-auswahl > h2 { display: flex; align-items: baseline; justify-content: space-between; }
   .fach-auswahl > h2::after { content: "wischen" / ""; font-size: 1.2rem; color: #b5ac99; }
+  .fach-auswahl:lang(en) > h2::after { content: "swipe" / ""; }
   .project-paper { padding: 18px 16px 16px; }
   .project h3 { font-size: 1.34rem; }
   .project p.area { margin-bottom: 9px; }
@@ -428,13 +429,26 @@ a.bild:hover img { filter: brightness(1.08); }
   .filter, .video-knopf, a.bild img { transition: none; }
 }
 
-/* Seitenwechsel: zwei Papierreiter oben */
+/* Seitenwechsel: Papierreiter oben, rechts der Umschalter Deutsch/Englisch als Handnotiz */
 .nav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin: 0 0 36px;
 }
+.sprache {
+  align-self: center;
+  margin-left: auto;
+  padding: 4px 2px;
+  color: var(--accent);
+  font-family: "Gochi Hand", cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-underline-offset: 4px;
+}
+.sprache:hover { color: var(--ink); }
+.sprache:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .nav-link {
   padding: 5px 16px 4px;
   background: var(--paper);
@@ -631,6 +645,9 @@ a.bild:hover img { filter: brightness(1.08); }
 .cv-stelle { font-size: 1.06rem; }
 .cv-zeit { color: var(--grau); font-style: italic; white-space: nowrap; font-size: 0.97rem; }
 .cv-hinweis { font-style: italic; color: var(--grau); }
+.blatt .cv-punkte { margin-top: 6px; padding-left: 1.15em; }
+.cv-punkte li { margin-bottom: 4px; }
+.cv-punkte li::marker { color: #b98a2f; }
 .cv-projekt { margin-top: 18px; }
 .cv-rolle { grid-column: 1 / -1; color: var(--grau); font-style: italic; }
 .cv-projekt ul { grid-column: 1 / -1; padding: 5px 0 0 1.15em; }
@@ -666,14 +683,96 @@ a.bild:hover img { filter: brightness(1.08); }
 }
 
 @media (max-width: 600px) {
-  .nav { margin-bottom: 28px; gap: 5px; }
-  .nav-link { padding: 9px clamp(6px, 2.15vw, 14px) 8px; font-size: clamp(0.8rem, 3.45vw, 0.98rem); line-height: 1.3; }
+  .nav { margin-bottom: 28px; gap: 5px; --reiter: clamp(0.78rem, 3.4vw, 0.95rem); }
+  .nav-link { padding: 9px clamp(5px, 1.95vw, 13px) 8px; font-size: var(--reiter); line-height: 1.3; }
+  /* Kurzer Name, damit alle Reiter in eine Zeile passen */
+  .nav-link[data-kurz] { font-size: 0; }
+  .nav-link[data-kurz]::after { content: attr(data-kurz); font-size: var(--reiter); }
+  .sprache { position: absolute; right: 0; bottom: 100%; margin: 0 0 2px; padding: 6px 2px; font-size: 1.2rem; }
   .projects { grid-template-columns: 1fr; gap: 20px; }
   .folder-body { padding: 22px 16px 22px; }
   .folder-tab { margin-left: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chip, .nav-link, .filter { transition: none; }
+}
+
+/* ------------------------------------------------------------------ Kontakt: eine Postkarte */
+
+.seite-kontakt .page { max-width: 940px; }
+.postkarte { filter: drop-shadow(5px 7px 0 var(--shadow)); margin-bottom: 40px; }
+.karte {
+  --tinte: #1f2228; --grau: #5d6169; --strich: #d6cebb;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px;
+  padding: clamp(24px, 4.6vw, 44px) clamp(18px, 4.8vw, 48px) clamp(22px, 4vw, 38px);
+  background: #fbfaf7; background-image: var(--grain); color: var(--tinte);
+  clip-path: polygon(0.3% 5px, 34% 0, 68% 4px, 99.7% 0, 100% 26%, 99.6% 58%, 100% calc(100% - 6px), 61% 100%, 27% calc(100% - 5px), 0 100%, 0.4% 63%, 0 31%);
+}
+.karte h1 { font-size: clamp(2.3rem, 7vw, 3.3rem); margin: 0 0 8px; }
+.karte a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.karte a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.karte-kopf p { margin: 0; max-width: 44ch; line-height: 1.45; }
+
+/* Briefmarke mit Zackenrand; der Poststempel kommt erst drauf, wenn die Nachricht da ist */
+.marke { position: relative; width: 104px; height: 128px; padding: 9px; transform: rotate(2.5deg); background: radial-gradient(circle at 4px 4px, transparent 2.6px, #fff 3.1px) -4px -4px / 8px 8px; filter: drop-shadow(1px 1px 0 #c9c1ae) drop-shadow(-1px 0 0 #c9c1ae); }
+.marke-bild { position: relative; display: block; height: 100%; overflow: hidden; background: linear-gradient(#5b97a3 0 74%, #b98651 74%); }
+.marke .figur { --k: 0.92; left: calc(50% - var(--k) * 36px); bottom: -1px; animation: winken 0.44s steps(2) 6; animation-delay: 0.6s; }
+.marke-ort { position: absolute; left: 14px; top: 11px; color: #fff6dc; font: 400 1.25rem/1 "Jersey 10", sans-serif; }
+.poststempel { position: absolute; right: 78px; bottom: 6px; padding: 1px 9px 2px; border: 3px solid currentColor; color: #b3352a; font: 400 1.35rem/1.25 "Gochi Hand", cursive; transform: rotate(-11deg); opacity: 0; }
+.ist-da .poststempel { opacity: 0.92; animation: stempeln 0.28s steps(3); }
+@keyframes stempeln { from { opacity: 0; transform: rotate(-11deg) scale(2.1); } }
+
+.karte-form { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); margin-top: 24px; }
+.karte-form[hidden], .meldung[hidden] { display: none; }
+.karte-links { padding-right: 34px; border-right: 2px solid var(--strich); }
+.karte-rechts { padding: 4px 0 0 34px; }
+.anliegen { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
+.anliegen legend, .feld > span { display: block; padding: 0; margin: 0 0 7px; font-weight: 700; font-size: 0.98rem; line-height: 1.35; }
+.anliegen label { position: relative; cursor: pointer; }
+.anliegen input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.anliegen span { display: block; padding: 8px 14px 7px; background: #e9e2d2; font: 700 0.95rem/1.3 "Bricolage Grotesque", system-ui, sans-serif; clip-path: polygon(3% 8%, 97% 0, 100% 90%, 0 100%); }
+.anliegen label:hover span { background: #ddd3bd; }
+.anliegen input:checked + span { background: var(--accent); }
+.anliegen input:focus-visible + span { background: var(--tinte); color: #fff; }
+.feld { display: block; margin: 0 0 20px; }
+.feld[hidden] { display: none; }
+.feld input, .feld textarea { display: block; width: 100%; margin: 0; border: 0; border-radius: 0; background-color: transparent; color: inherit; font: inherit; font-size: 1.06rem; }
+.feld input { padding: 7px 2px 6px; border-bottom: 2px solid #77715f; }
+.feld textarea { min-height: 258px; padding: 0 2px; line-height: 32px; border-top: 2px solid #77715f; background-image: linear-gradient(transparent 31px, #cfc6b1 31px); background-size: 100% 32px; background-attachment: local; resize: vertical; }
+.feld input:focus-visible, .feld textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.karte .button { border: 0; color: #fff; background: #c2402f; font-size: 1.2rem; line-height: 1.4; cursor: pointer; }
+.karte .button[disabled] { background: #77715f; cursor: progress; transform: none; }
+.karte-klein { margin: 14px 0 0; color: var(--grau); font-size: 0.9rem; line-height: 1.45; }
+.karte-klein + .karte-klein { margin-top: 4px; }
+.karte-ohne { grid-column: 1 / -1; margin: 22px 0 0; }
+
+.meldung { grid-column: 1 / -1; margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--strich); }
+.meldung:focus { outline: none; }
+.meldung h2 { font-size: 1.5rem; margin: 0 0 6px; }
+.meldung p { margin: 0; max-width: 60ch; overflow-wrap: anywhere; }
+.meldung .meldung-wege { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; }
+.knopf-leise { padding: 8px 2px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline 2px var(--accent); text-underline-offset: 4px; cursor: pointer; }
+.knopf-leise:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.direkt { margin-bottom: 44px; }
+.direkt h2 { font-family: "Gochi Hand", cursive; font-weight: 400; font-size: 1.8rem; letter-spacing: 0; }
+.direkt .socials { margin-top: 12px; }
+
+@media (max-width: 720px) {
+  .karte { column-gap: 14px; }
+  .marke { width: 80px; height: 100px; padding: 7px; }
+  .marke .figur { --k: 0.72; }
+  .marke-ort { left: 11px; top: 9px; font-size: 1.05rem; }
+  .poststempel { right: 44px; bottom: -14px; font-size: 1.15rem; }
+  .karte-form { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
+  .karte-links { padding: 0; border: 0; }
+  .karte-rechts { padding: 4px 0 0; }
+  .feld textarea { min-height: 226px; }
+  .karte .button { width: 100%; text-align: center; padding-block: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marke .figur, .ist-da .poststempel { animation: none; }
 }
 
 /* ------------------------------------------------------------------ Mein Zimmer: Pixel statt Papier */
@@ -743,6 +842,9 @@ html:not(.zimmer-an) .tafel { margin-top: 18px; }
   .blase { font-size: 0.85rem; max-width: 52vw; padding: 0 4px 1px; }
   .blase b { font-size: 1.05rem; }
   .zimmer-kopf p { max-width: none; font-size: 1rem; line-height: 1.5; }
+}
+@media (max-width: 600px) {
+  .page-zimmer { padding-top: 36px; } /* Platz für den Umschalter Deutsch/Englisch */
 }
 /* Breit genug: Titel, Knöpfe und Tafel sitzen in den leeren Ecken neben der Raute */
 @media (min-width: 1080px) {

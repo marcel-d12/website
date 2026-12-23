@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects – Marcel Horstmann</title>
+  <meta name="description" content="Projects by Marcel Horstmann: what he builds in his free time, mostly with AI as his co-pilot.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/projekte/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/projects/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-projekte">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-ki" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm1.5 3.5v7h7v-7zM9 1.5h2V4H9zm4 0h2V4h-2zM9 20h2v2.5H9zm4 0h2v2.5h-2zM1.5 9H4v2H1.5zm0 4H4v2H1.5zM20 9h2.5v2H20zm0 4h2.5v2H20z"/></symbol>
+    <symbol id="i-gaming" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 6.5h10a5.5 5.5 0 0 1 0 11H7a5.5 5.5 0 0 1 0-11zm.2 3v1.7H5.5v1.6h1.7v1.7h1.6v-1.7h1.7v-1.6H8.8V9.5zm8.9 3.9a1.2 1.2 0 1 0-2.4 0 1.2 1.2 0 0 0 2.4 0zm2.6-2.6a1.2 1.2 0 1 0-2.4 0 1.2 1.2 0 0 0 2.4 0z"/></symbol>
+    <symbol id="i-gesundheit" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></symbol>
+    <symbol id="i-kultur" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9 4.5 20 2.5v13.2a3 3 0 1 1-2-2.83V6.9l-7 1.3v9.5a3 3 0 1 1-2-2.83z"/></symbol>
+    <symbol id="i-wissen" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 5.2c4-1.6 7-1.1 9 .9v13.7c-2-2-5-2.5-9-1zm20 0c-4-1.6-7-1.1-9 .9v13.7c2-2 5-2.5 9-1z"/></symbol>
+    <symbol id="i-trading" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 16.6 8.3 9.2l4 3L17 6.9h-3.5V4H22v8.5h-2.9V9l-6.3 7.2-4-3L4.2 18.5z"/></symbol>
+    <symbol id="i-assistent" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 4h2V2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 5v10h12V9zm4.7 8.7-3.3-3.3 1.5-1.5 1.8 1.8 3.9-3.9 1.5 1.5z"/></symbol>
+    <symbol id="i-maske" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3 5.5c6-2.7 12-2.7 18 0C21 13.5 18 20 12 21 6 20 3 13.5 3 5.5zm3.7 4.6c1.3 1.7 3 2 4.5 1.1-.9-1.9-2.7-2.3-4.5-1.1zm10.6 0c-1.8-1.2-3.6-.8-4.5 1.1 1.5.9 3.2.6 4.5-1.1zM8.5 15c2.3 1.4 4.7 1.4 7 0-1.5 3.2-5.5 3.2-7 0z"/></symbol>
+    <symbol id="i-haus" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5 22.5 11H19v10h-5v-6h-4v6H5V11H1.5z"/></symbol>
+    <symbol id="i-mikro" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-7 0v-6A3.5 3.5 0 0 1 12 2zM5 11h2.2a4.8 4.8 0 0 0 9.6 0H19a7 7 0 0 1-5.9 6.9V20H16v2H8v-2h2.9v-2.1A7 7 0 0 1 5 11z"/></symbol>
+    <symbol id="i-scheibe" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zM12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/></symbol>
+    <symbol id="i-ort" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol>
+    <symbol id="i-pruefung" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 2.5h16v19H4zm2.5 3.2v2.6h2.6V5.7zm4.6.3v2h6.4V6zM6.5 10.7v2.6h2.6v-2.6zm4.6.3v2h6.4v-2zM6.5 15.7v2.6h2.6v-2.6zm4.6.3v2h6.4v-2z"/></symbol>
+    <symbol id="i-wohnwagen" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 4h11a5 5 0 0 1 5 5v6h2v2h-7.1a3.5 3.5 0 0 0-6.8 0H2V7a3 3 0 0 1 3-3zm0 3.5V12h5V7.5zm8 0V14h4V7.5zM12.5 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.3-4.6 3.3 1.8 5.4h5.6l1.8-5.4z"/></symbol>
+  </svg>
+  <main class="page">
+
+    <nav class="nav" aria-label="Pages">
+      <a class="nav-link" href="/en/">Home</a>
+      <a class="nav-link" href="/en/cv/">CV</a>
+      <a class="nav-link" href="/en/projects/" aria-current="page">Projects</a>
+      <a class="nav-link" href="/en/room/">Room</a>
+      <a class="nav-link" href="/en/blog/">Blog</a>
+      <a class="nav-link" href="/en/contact/">Contact</a>
+      <a class="sprache" href="/projekte/" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+
+    <div class="folder">
+      <h1 class="folder-tab">Projects</h1>
+      <div class="folder-body">
+        <p class="folder-intro">What I build in my free time, mostly with AI as my co-pilot: finished things, half-finished things and a few that are resting for now. Some of it is also there to click on in <a href="/en/room/">my room</a>.</p>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button class="filter" type="button" data-filter="alle" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="offen" aria-pressed="false">Try it yourself</button>
+          <button class="filter area-ki" type="button" data-filter="ki" aria-pressed="false"><span class="dot" aria-hidden="true"></span>AI</button>
+          <button class="filter area-gaming" type="button" data-filter="gaming" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Gaming</button>
+          <button class="filter area-wissen" type="button" data-filter="wissen" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Learning</button>
+          <button class="filter area-gesundheit" type="button" data-filter="gesundheit" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Health</button>
+          <button class="filter area-kultur" type="button" data-filter="kultur" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Culture</button>
+          <button class="filter area-druck" type="button" data-filter="druck" aria-pressed="false"><span class="dot" aria-hidden="true"></span>3D and printing</button>
+          <button class="filter area-web" type="button" data-filter="web" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Web and apps</button>
+          <button class="filter area-finanzen" type="button" data-filter="finanzen" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Finance</button>
+        </div>
+
+        <section class="fach fach-auswahl">
+        <h2>Start here</h2>
+        <ul class="projects">
+          <li class="project cut" data-area="ki finanzen">
+            <div class="paper project-paper">
+              <div class="bild"><button type="button" class="video-start" data-video="cNMWIujyPIc" data-titel="Paper Trail: demo video" aria-label="Play the Paper Trail demo video"><img src="/img/projekte/paper-trail.webp" alt="" width="920" height="518" loading="lazy"><span class="video-knopf" aria-hidden="true"></span></button></div>
+              <p class="video-hinweis">Demo video, 2 minutes. Loads from YouTube only when you click.</p>
+              <p class="area area-ki"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ki"/></svg></span>AI<span class="stamp stamp-done">done</span></p>
+              <h3>Paper Trail</h3>
+              <p>An investigation tool for auditors, built solo in one weekend at the BIG BERLIN HACK 2026. It reads a company’s entire ledger and names a person only when a document proves it. In the final case it found 16 of the 20 people responsible and accused nobody wrongly.</p>
+              <p class="links"><a href="https://github.com/marcel-d12/paper-trail">Code on GitHub</a></p>
+              <p class="tags">Python · ClickHouse · Gemini</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="ki gaming">
+            <div class="paper project-paper">
+              <div class="bild"><button type="button" class="video-start" data-video="BE8VCMSSxUk" data-titel="AI plays Blood on the Clocktower: trailer" aria-label="Play the trailer for AI plays Blood on the Clocktower"><img src="/img/projekte/botc.webp" alt="" width="920" height="518" loading="lazy"><span class="video-knopf" aria-hidden="true"></span></button></div>
+              <p class="video-hinweis">Trailer, 1 minute. Loads from YouTube only when you click.</p>
+              <p class="area area-ki"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ki"/></svg></span>AI<span class="stamp stamp-done">done</span></p>
+              <h3>AI plays Blood on the Clocktower</h3>
+              <p class="notice">This required prior written permission from The Pandemonium Institute; without it, the terms of use prohibit automation and multiple accounts.</p>
+              <p>Eight to ten Claude agents sit at the table in the official online app, each on an account of its own that is labelled as AI, and the storyteller is an AI as well. 14 games, 11 of them played to the end. They become videos with a separate voice for every player.</p>
+              <p class="links"><a href="/botc/">All videos</a> (page in German)</p>
+              <p class="tags">Claude · Video</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="gesundheit" data-offen>
+            <div class="paper project-paper">
+              <a class="bild" href="/hno/" tabindex="-1" aria-hidden="true"><img src="/img/projekte/hno.webp" alt="" width="920" height="518" loading="lazy"></a>
+              <p class="area area-gesundheit"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gesundheit"/></svg></span>Health<span class="stamp stamp-live">live</span></p>
+              <h3>ENT explained</h3>
+              <p>It lets ear, nose and throat doctors show patients their operation on a 3D head: five animated procedures, five languages, read-aloud and, if wanted, Claude for open questions. A prototype, not a medical device.</p>
+              <p class="links"><a href="/hno/">Open the prototype</a> · <a href="https://github.com/marcel-d12/hno_tool">Code on GitHub</a></p>
+              <p class="tags">JavaScript · three.js · Claude API</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="ki" data-offen>
+            <div class="paper project-paper">
+              <a class="bild" href="/gruppendruck/" tabindex="-1" aria-hidden="true"><img src="/img/projekte/gruppendruck.webp" alt="" width="920" height="518" loading="lazy"></a>
+              <p class="area area-ki"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ki"/></svg></span>AI<span class="stamp stamp-done">done</span></p>
+              <h3>AI under peer pressure</h3>
+              <p>In 1951 Solomon Asch had people compare the lengths of lines while everyone else in the room gave the same wrong answer. Here, an AI model sits in the eighth seat. Four Claude models, three rounds, and you guess first.</p>
+              <p class="links"><a href="/gruppendruck/">Take a guess</a> (in German)</p>
+              <p class="tags">Evals · Python · Claude</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="gaming kultur">
+            <div class="paper project-paper">
+              <div class="bild"><img src="/img/projekte/cafe-weihnacht.webp" alt="" width="920" height="518" loading="lazy"></div>
+              <p class="area area-gaming"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gaming"/></svg></span>Pixel world<span class="stamp stamp-wip">in progress</span></p>
+              <h3>Christmas at the Fuchsbau café</h3>
+              <p>A café as a moving picture for calm music. Fireplace, candles, model train and snow go on forever, and every character decides for itself what to do next. The seven Christmas lo-fi tracks that go with it are made from code, too.</p>
+              <p class="tags">JavaScript · Canvas · music with Python</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="gaming" data-offen>
+            <div class="paper project-paper">
+              <a class="bild" href="/wimmelbild/" tabindex="-1" aria-hidden="true"><img src="/img/projekte/wimmelbild.webp" alt="" width="920" height="518" loading="lazy"></a>
+              <p class="area area-gaming"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gaming"/></svg></span>Pixel world<span class="stamp stamp-wip">in progress</span></p>
+              <h3>Wimmelbild</h3>
+              <p>An animated hidden-picture world set in 2042, where every character, every house and the weather are code. Three scenes, daily routines in a time loop and a game of “Where is …?”.</p>
+              <p class="links"><a href="/wimmelbild/">Open the picture</a> (in German) · <a href="https://github.com/marcel-d12/wimmelbild">Code on GitHub</a></p>
+              <p class="tags">JavaScript · Canvas · WebAudio</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="kultur ki" data-offen>
+            <div class="paper project-paper">
+              <a class="bild" href="/kapellmeister/" tabindex="-1" aria-hidden="true"><img src="/img/projekte/kapellmeister.webp" alt="" width="920" height="518" loading="lazy"></a>
+              <p class="area area-kultur"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kultur"/></svg></span>Music<span class="stamp stamp-live">live</span></p>
+              <h3>Kapellmeister</h3>
+              <p>Claude writes classical music in the style of composers in the public domain, as a complete score. You mark bars and have them revised, and a check shows what real musicians could not play. Composing takes an access code; anyone can listen to the examples.</p>
+              <p class="links"><a href="/kapellmeister/">Open the prototype</a> (in German)</p>
+              <p class="tags">Claude API · abcjs · MusicXML</p>
+            </div>
+          </li>
+          <li class="project cut" data-area="wissen" data-offen>
+            <div class="paper project-paper">
+              <a class="bild" href="/thesis/" tabindex="-1" aria-hidden="true"><img src="/img/projekte/thesis.webp" alt="" width="920" height="518" loading="lazy"></a>
+              <p class="area area-wissen"><span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wissen"/></svg></span>Physics<span class="stamp stamp-done">done</span></p>
+              <h3>My master’s thesis, three years later</h3>
+              <p>In 2023 I calculated how quarks spread through the hot plasma that filled the early universe. Three years later I checked it again with Claude: one sign was wrong. This page shows what is left of it.</p>
+              <p class="links"><a href="/thesis/">Open the page</a></p>
+              <p class="tags">Quantum field theory · JavaScript</p>
+            </div>
+          </li>
+        </ul>
+        </section>
+
+        <section class="fach">
+        <h2>Also finished</h2>
+        <ul class="kleine">
+          <li class="klein area-gaming" data-area="gaming wissen" data-offen>
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/brainrank.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Brainrank<span class="stamp stamp-live">live</span></h3>
+                <p>One-on-one quiz duels, live in the browser, with a ranking. The roughly 11,000 questions were written by an AI.</p>
+                <p class="links"><a href="https://brainrank.de">Open brainrank.de</a> (in German)</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-wissen" data-area="wissen" data-offen>
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/laender.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Country trainer<span class="stamp stamp-live">live</span></h3>
+                <p>Practise countries, capitals and flags on the map, first with four options, later without.</p>
+                <p class="links"><a href="https://claude.ai/artifact/3PS4jsjdz9tYz9bi71m9e2">Practise</a> (in German)</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-wissen" data-area="wissen gesundheit" data-offen>
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/ekg.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>ECG trainer<span class="stamp stamp-live">live</span></h3>
+                <p>Turn the axis of the heart and watch the leads change. With findings and a quiz, all based on schematic curves.</p>
+                <p class="links"><a href="/ekg/">Try it</a> (in German)</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-wissen" data-area="wissen gesundheit" data-offen>
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/m2karten.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Medical exam flashcards<span class="stamp stamp-live">live</span></h3>
+                <p>93 flashcards for the second state exam in medicine in Germany, from pharmacology to paediatrics, a small portion every day.</p>
+                <p class="links"><a href="https://claude.ai/artifact/JQe55xVCtgK2R5CH5Ci4qA">Open the cards</a> (in German)</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki gaming">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/moorlicht.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Moorlicht<span class="stamp stamp-done">done</span></h3>
+                <p>Eight AI agents play a hidden-role game of my own. In the browser you can read every whisper and their private notes.</p>
+                <p class="links"><a href="https://github.com/marcel-d12/moorlicht">Code on GitHub</a></p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki gaming">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/wortbruecke.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Wortbrücke<span class="stamp stamp-done">done</span></h3>
+                <p>Two teams of Claude agents in a word game: one gives clues, the others interpret them. The forerunner of the Clocktower project.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-finanzen" data-area="finanzen">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/detective.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Restatement Detective<span class="stamp stamp-wip">prototype</span></h3>
+                <p>Finds US companies that changed their balance sheet after the fact, using only free data from the SEC. It catches the 2019 correction at Kraft Heinz, but flags harmless changes just the same.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-assistent"/></svg></span>
+              <div>
+                <h3>Personal AI system<span class="stamp stamp-live">running</span></h3>
+                <p>My assistant for mail, calendar and goals, in daily use since October 2026, with a wiki as its memory. Mail goes out only after my approval.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-gaming" data-area="gaming">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/raushauen.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Raushauen<span class="stamp stamp-done">done</span></h3>
+                <p>A party game for two to four teams and one phone: one category, ten answers, 60 seconds, and everybody shouts at once.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-gaming" data-area="gaming">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/cafe-zehn.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Ten seconds at the Fuchsbau<span class="stamp stamp-done">done</span></h3>
+                <p>A student café in Jena as a ten-second loop. Some people appear more than once, and there are four stories to solve.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-wissen" data-area="wissen">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/bio.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Biology trainer<span class="stamp stamp-done">done</span></h3>
+                <p>My companion for ten MIT biology lectures: two minutes of reading before, questions and cards after. Based on MIT OpenCourseWare.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki wissen">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/zugtraining.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Claude architecture on the train<span class="stamp stamp-done">done</span></h3>
+                <p>56 cards on agents, Claude Code, prompts, tools and context, for long train rides.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-druck" data-area="druck">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/avatar.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Me in 3D<span class="stamp stamp-done">done</span></h3>
+                <p>Modelled from nine photos and a video. You can turn me around, change my clothes and make me dance, next to my pixel self from the <a href="/en/room/">room</a>.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-druck" data-area="druck" data-ab="2026-12-26" hidden>
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wohnwagen"/></svg></span>
+              <div>
+                <h3>Caravan key fob<span class="stamp stamp-done">given away</span></h3>
+                <p>A key fob with a wheel that really turns, printed in one piece.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-gaming" data-area="gaming" data-ab="2026-12-26" hidden>
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ball"/></svg></span>
+              <div>
+                <h3>Penalty shoot-out in 3D<span class="stamp stamp-done">given away</span></h3>
+                <p>A browser game as a gift: six goalkeepers, each with a quirk of their own that you have to figure out first.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki" data-ab="2026-12-26" hidden>
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/brief.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Letter button<span class="stamp stamp-wip">prototype</span></h3>
+                <p>Take a photo of an official letter, and large print tells you what it is, what to do and by when. Whenever money is involved, it advises you to ask someone first.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-web" data-area="web ki">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/kit.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Hackathon kit<span class="stamp stamp-done">done</span></h3>
+                <p>Ready to go in ten minutes: design rules for AI agents, a working template and a script for the demo video.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-web" data-area="web">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/looks.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Six looks for Claude<span class="stamp stamp-done">done</span></h3>
+                <p>A plugin that dresses up the Claude app: snowy night, planetarium with Orion, blackboard and three more.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-web" data-area="web">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/ferienwohnung.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Holiday flat in the Harz<span class="stamp stamp-live">live</span></h3>
+                <p>The website for my family’s holiday flat in Bad Harzburg, in three languages and without a website builder.</p>
+                <p class="links"><a href="https://harz-zu-jeder-jahreszeit.de">Open the website</a></p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-web" data-area="web">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/website.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>This website<span class="stamp stamp-live">live</span></h3>
+                <p>Paper for work, pixels for hobbies: plain HTML and CSS, plus a room in which every piece of furniture is drawn by code.</p>
+                <p class="links"><a href="/en/room/">Enter the room</a></p>
+              </div>
+            </div>
+          </li>
+        </ul>
+        </section>
+
+        <section class="fach">
+        <h2>Resting, or not quite there yet</h2>
+        <ul class="kleine">
+          <li class="klein area-gaming" data-area="gaming">
+            <div class="paper klein-papier">
+              <img class="klein-bild" src="/img/projekte/spielpark.webp" alt="" width="320" height="240" loading="lazy">
+              <div>
+                <h3>Spielpark<span class="stamp stamp-idea">resting</span></h3>
+                <p>Co-op simulation for Steam: one to four players run an indoor playground, from the bouncy castle to the chip stand.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki gaming">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-maske"/></svg></span>
+              <div>
+                <h3>Hidden-role arena<span class="stamp stamp-idea">resting</span></h3>
+                <p>Four Claude models discuss, bluff and vote on a self-hosted game server with a spectator view.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-web" data-area="web">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-haus"/></svg></span>
+              <div>
+                <h3>Household app for two<span class="stamp stamp-idea">archived</span></h3>
+                <p>An Android app with tasks, shopping list, calendar and notes. It works offline and syncs over the home network.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-kultur" data-area="kultur ki">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mikro"/></svg></span>
+              <div>
+                <h3>The morning round<span class="stamp stamp-idea">resting</span></h3>
+                <p>A podcast made from my AI newsletter: two synthetic voices, 13 minutes, sources in the show notes. One episode so far.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-druck" data-area="druck">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scheibe"/></svg></span>
+              <div>
+                <h3>Barbell plates<span class="stamp stamp-wip">in progress</span></h3>
+                <p>Half a kilo and a quarter of a kilo for the barbell, generated by a Python script. Not printed yet.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-gaming" data-area="gaming kultur">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ort"/></svg></span>
+              <div>
+                <h3>Scavenger hunt through Jena<span class="stamp stamp-idea">idea</span></h3>
+                <p>Teams race through the old town with a phone and solve riddles from the city’s history. Only a concept so far.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-ki" data-area="ki">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pruefung"/></svg></span>
+              <div>
+                <h3>My own tests for new AI models<span class="stamp stamp-idea">draft</span></h3>
+                <p>Three tasks for release day: a 3D room from photos, a judgement in an invented case, and the question of where a model says no without good reason.</p>
+              </div>
+            </div>
+          </li>
+          <li class="klein area-finanzen" data-area="finanzen ki">
+            <div class="paper klein-papier">
+              <span class="klein-bild klein-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trading"/></svg></span>
+              <div>
+                <h3>AI trading simulator<span class="stamp stamp-idea">planned</span></h3>
+                <p>AI agents trade play money on public market data, and a ranking shows which strategy holds up.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+        </section>
+
+        <p class="bildnachweis">Images: screenshots and drawings from the projects. The head in “ENT explained” is made from BodyParts3D (© DBCLS, CC BY 4.0), Z-Anatomy (CC BY-SA 4.0) and a head scan by Lee Perry-Smith (CC BY 3.0); that image is therefore licensed under CC BY-SA 4.0.</p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · made of paper, pixels and code · <a href="/en/legal/">Legal notice and privacy</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/projekte/projekte.js"></script>
+</body>
+</html>

@@ -7,6 +7,8 @@
   <title>Impressum und Datenschutz – Marcel Horstmann</title>
   <meta name="description" content="Impressum und Datenschutzhinweise der persönlichen Website von Marcel Horstmann.">
   <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/impressum/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/legal/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -15,17 +17,19 @@
 
     <nav class="nav" aria-label="Seiten">
       <a class="nav-link" href="/">Start</a>
-      <a class="nav-link" href="/lebenslauf/">Lebenslauf</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV">Lebenslauf</a>
       <a class="nav-link" href="/projekte/">Projekte</a>
       <a class="nav-link" href="/zimmer/">Zimmer</a>
       <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/kontakt/">Kontakt</a>
+      <a class="sprache" href="/en/legal/" hreflang="en" lang="en">English</a>
     </nav>
 
     <section class="cut" aria-labelledby="impressum">
       <div class="paper card">
         <h1 id="impressum">Impressum</h1>
         <p>Marcel Horstmann<br>Mühlenstraße 23<br>07745 Jena</p>
-        <p>E-Mail: <a class="post" href="#">marcel.horstmann98 (at) gmail.com</a></p>
+        <p>E-Mail: <a data-mail="adresse" href="#impressum">marcel.horstmann98 (at) gmail.com</a></p>
         <p>Verantwortlich für den Inhalt: Marcel Horstmann, Anschrift wie oben.</p>
         <p>Diese Seite ist privat und nicht kommerziell. Mein Arbeitgeber, die <span class="nowrap">d-fine GmbH</span>, hat mit ihr nichts zu tun.</p>
       </div>
@@ -50,12 +54,6 @@
 
   </main>
 
-  <script>
-    // Verweis erst im Browser zusammensetzen, damit Spam-Crawler ihn nicht im Quelltext finden
-    document.querySelectorAll('a.post').forEach(function (a) {
-      a.textContent = ['marcel.horstmann98', 'gmail.com'].join('@');
-      a.href = 'mailto:' + a.textContent;
-    });
-  </script>
+  <script src="/kontakt.js"></script>
 </body>
 </html>

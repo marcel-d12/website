@@ -587,13 +587,26 @@
   const FEST = ['255,90,120', '90,160,255', '255,200,80', '120,230,160'], fest = [];
   const festlicht = (i) => fest[i] || (fest[i] = lichtkarte('#5a5888', [...LAMPEN.slice(0, 2), [2 + i, 6 - i, 30, 200, FEST[i], 0.75], [6 - i, 2 + i, 60, 170, FEST[i], 0.5]]));
 
+  // ---- Sätze der Figur und Knöpfe, Deutsch und Englisch (die Texte zu den Dingen stehen in den Seiten) ----
+  const W = document.documentElement.lang === 'en' ? {
+    blick: 'View of Jena', abend: 'Light: evening', tag: 'Light: daytime', an: 'Lights on', aus: 'Lights off',
+    fenster: (uhr) => 'That’s Jena out there. Your clock says ' + uhr + '.', stand: (n, von) => n === von ? 'All found!' : n + ' of ' + von + ' found',
+    alle: 'You found everything. That calls for a dance!', tanz: 'All right, one dance.', feierabend: 'Done for the day.', hell: 'Let there be light.',
+    kleider: ['Comfy again.', 'For a night out.', 'How work knows me.']
+  } : {
+    blick: 'Blick auf Jena', abend: 'Licht: Abend', tag: 'Licht: Tag', an: 'Licht an', aus: 'Licht aus',
+    fenster: (uhr) => 'Draußen ist Jena. Bei dir ist es ' + uhr + ' Uhr.', stand: (n, von) => n === von ? 'Alles entdeckt!' : n + ' von ' + von + ' entdeckt',
+    alle: 'Alles gefunden. Darauf ein Tanz!', tanz: 'Na gut, ein Tanz.', feierabend: 'Feierabend.', hell: 'Es werde Licht.',
+    kleider: ['Wieder bequem.', 'Wenn abends noch was ist.', 'So kennt mich die Arbeit.']
+  };
+
   // ---- Zustand ----
   const f = { x: 0.5, y: 6.5, richtung: 'SO', tut: 'steh', seit: 0, weg: [], strecke: 0, outfit: 0, danach: null };
   let abend = stunde() >= 17 || stunde() < 7, gewaehlt = null, ueber = null, kachel = null, feier = 0, funkeln = null, wach = 0, jetzt = 0;
   const gesehen = new Set();
 
   const artikel = {}; document.querySelectorAll('[data-ding]').forEach((a) => { if (a.tagName === 'ARTICLE') artikel[a.dataset.ding] = a; });
-  const titel = (d) => (artikel[d] ? artikel[d].querySelector('h2').textContent : d === 'fenster' ? 'Blick auf Jena' : d === 'lampe' ? (abend ? 'Licht: Abend' : 'Licht: Tag') : d === 'marcel' ? 'Marcel' : '');
+  const titel = (d) => (artikel[d] ? artikel[d].querySelector('h2').textContent : d === 'fenster' ? W.blick : d === 'lampe' ? (abend ? W.abend : W.tag) : d === 'marcel' ? 'Marcel' : '');
   const suche = Object.keys(artikel).filter((d) => DINGE[d]); // Reihenfolge wie in index.html
 
   // ---- Sprechblase ----
@@ -659,26 +672,26 @@
   function waehle(ding) {
     wach = jetzt; feier = 0;
     if (ding === 'lampe') return schalte();
-    if (ding === 'fenster') { const d = new Date(); return sag('Draußen ist Jena. Bei dir ist es ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ' Uhr.'); }
+    if (ding === 'fenster') { const d = new Date(); return sag(W.fenster(d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'))); }
     if (ding === 'marcel') return tanze();
     const o = DINGE[ding];
     if (!o || !artikel[ding]) return;
     gewaehlt = ding; zeigeArtikel(ding); gesehen.add(ding);
     const alle = gesehen.size === suche.length;
-    if (stand) stand.textContent = alle ? 'Alles entdeckt!' : gesehen.size + ' von ' + suche.length + ' entdeckt';
+    if (stand) stand.textContent = W.stand(gesehen.size, suche.length);
     blase.hidden = true;
     try { history.replaceState(null, '', '#' + ding); } catch (e) { /* in der Vorschau gesperrt */ }
     geh(o.steh[0], o.steh[1], () => {
       f.richtung = o.blick;
       if (ding === 'tuer') f.outfit = 2; else if (f.outfit === 2) f.outfit = 0;
       sag(artikel[ding].dataset.spruch);
-      if (alle && !feierGehabt) { feierGehabt = true; setTimeout(() => { if (gewaehlt === ding) { feier = jetzt + 16; tanze('Alles gefunden. Darauf ein Tanz!'); } }, 3200); }
+      if (alle && !feierGehabt) { feierGehabt = true; setTimeout(() => { if (gewaehlt === ding) { feier = jetzt + 16; tanze(W.alle); } }, 3200); }
     });
   }
   let feierGehabt = false;
-  function tanze(satz) { f.weg = []; f.danach = null; f.x = Math.floor(f.x) + 0.5; f.y = Math.floor(f.y) + 0.5; f.tut = 'tanz'; f.seit = jetzt; wach = jetzt; sag(satz || 'Na gut, ein Tanz.'); }
-  function schalte() { abend = !abend; wach = jetzt; fenster(); const k = document.getElementById('licht'); if (k) k.textContent = abend ? 'Licht an' : 'Licht aus'; sag(abend ? 'Feierabend.' : 'Es werde Licht.', 2.2); }
-  function umziehen() { f.outfit = (f.outfit + 1) % 3; wach = jetzt; sag(['Wieder bequem.', 'Wenn abends noch was ist.', 'So kennt mich die Arbeit.'][f.outfit], 2.6); if (f.tut === 'steh') nachVorn(); }
+  function tanze(satz) { f.weg = []; f.danach = null; f.x = Math.floor(f.x) + 0.5; f.y = Math.floor(f.y) + 0.5; f.tut = 'tanz'; f.seit = jetzt; wach = jetzt; sag(satz || W.tanz); }
+  function schalte() { abend = !abend; wach = jetzt; fenster(); const k = document.getElementById('licht'); if (k) k.textContent = abend ? W.an : W.aus; sag(abend ? W.feierabend : W.hell, 2.2); }
+  function umziehen() { f.outfit = (f.outfit + 1) % 3; wach = jetzt; sag(W.kleider[f.outfit], 2.6); if (f.tut === 'steh') nachVorn(); }
 
   // Knöpfe für alle Dinge: gleicher Weg für Tastatur, Vorlesen und kleine Bildschirme
   const leiste = document.getElementById('dinge'), knoepfe = [];
@@ -691,8 +704,8 @@
   }
   const an = (id, tun) => { const k = document.getElementById(id); if (k) k.addEventListener('click', tun); };
   an('tanzen', () => tanze()); an('umziehen', umziehen); an('licht', schalte);
-  { const k = document.getElementById('licht'); if (k) k.textContent = abend ? 'Licht an' : 'Licht aus'; }
-  if (stand) stand.textContent = '0 von ' + suche.length + ' entdeckt';
+  { const k = document.getElementById('licht'); if (k) k.textContent = abend ? W.an : W.aus; }
+  if (stand) stand.textContent = W.stand(0, suche.length);
 
   // ---- Treffer ----
   const trifft = (o, x, y, r) => {

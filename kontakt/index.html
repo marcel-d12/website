@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – Marcel Horstmann</title>
+  <meta name="description" content="Schreib Marcel Horstmann eine Nachricht: Job, Projekt, Lebenslauf oder einfach eine Frage.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/kontakt/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/contact/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-kontakt">
+  <main class="page">
+
+    <nav class="nav" aria-label="Seiten">
+      <a class="nav-link" href="/">Start</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV">Lebenslauf</a>
+      <a class="nav-link" href="/projekte/">Projekte</a>
+      <a class="nav-link" href="/zimmer/">Zimmer</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/kontakt/" aria-current="page">Kontakt</a>
+      <a class="sprache" href="/en/contact/" hreflang="en" lang="en">English</a>
+    </nav>
+
+    <section class="postkarte" aria-labelledby="kontakt">
+      <div class="karte">
+        <header class="karte-kopf">
+          <h1 id="kontakt">Schreib mir</h1>
+          <p>Ob Job, Projekt oder nur eine Frage: Deine Nachricht landet direkt in meinem Postfach.</p>
+        </header>
+        <div class="marke" style="--figuren: url('/img/figuren.png')" aria-hidden="true"><span class="marke-bild"><span class="figur"></span></span><span class="marke-ort">Jena</span><span class="poststempel">angekommen</span></div>
+
+        <form class="karte-form" id="formular" hidden>
+          <div class="karte-links">
+            <fieldset class="anliegen">
+              <legend>Worum geht’s?</legend>
+              <label><input type="radio" name="anliegen" value="job"><span>Job oder Projekt</span></label>
+              <label><input type="radio" name="anliegen" value="lebenslauf"><span>Lebenslauf</span></label>
+              <label><input type="radio" name="anliegen" value="frage"><span>Frage</span></label>
+              <label><input type="radio" name="anliegen" value="hallo"><span>Einfach hallo</span></label>
+            </fieldset>
+            <label class="feld feld-text"><span>Deine Nachricht</span><textarea name="text" rows="8" maxlength="5000" required></textarea></label>
+          </div>
+          <div class="karte-rechts">
+            <label class="feld"><span>Dein Name</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+            <label class="feld"><span>Deine E-Mail-Adresse, für die Antwort</span><input type="email" name="mail" autocomplete="email" maxlength="200" required></label>
+            <div class="falle" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div>
+            <button class="button" type="submit">Abschicken</button>
+            <p class="karte-klein" id="hinweis">Deine Angaben gehen über Google direkt in mein Gmail-Postfach und sonst nirgendwohin.</p>
+            <p class="karte-klein"><a href="/impressum/#datenschutz">Mehr zum Datenschutz</a></p>
+          </div>
+        </form>
+        <div class="meldung" id="meldung" role="status" tabindex="-1" hidden></div>
+        <noscript><p class="karte-ohne">Das Formular braucht JavaScript. Meine Mailadresse steht im <a href="/impressum/">Impressum</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="direkt" aria-labelledby="direkt">
+      <h2 id="direkt">Oder ganz direkt</h2>
+      <ul class="socials">
+        <li><a class="chip" data-mail href="/impressum/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M2.5 5.5h19v13h-19z M2.8 6l9.2 7 9.2-7"/></svg>
+          E-Mail</a></li>
+        <li><a class="chip" href="https://www.linkedin.com/in/marcel-horstmann/" rel="me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn</a></li>
+        <li><a class="chip" href="https://github.com/marcel-d12" rel="me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub</a></li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · aus Papier, Pixeln und Code · <a href="/impressum/">Impressum und Datenschutz</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/kontakt.js"></script>
+</body>
+</html>

@@ -11,18 +11,27 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://marcelhorstmann.com/img/marcel.jpg">
   <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <script>
+    // Wer im Browser kein Deutsch eingestellt hat, landet beim ersten Aufruf auf der englischen Startseite. „Deutsch“ führt von dort zu /#de und bleibt hier.
+    if (location.hash === '#de') history.replaceState(null, '', location.pathname);
+    else if (document.referrer.indexOf(location.origin + '/') !== 0 && !(navigator.languages || [navigator.language]).some(function (s) { return /^de/i.test(s); })) location.replace('/en/');
+  </script>
 </head>
 <body class="seite-start">
   <main class="page">
 
     <nav class="nav" aria-label="Seiten">
       <a class="nav-link" href="/" aria-current="page">Start</a>
-      <a class="nav-link" href="/lebenslauf/">Lebenslauf</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV">Lebenslauf</a>
       <a class="nav-link" href="/projekte/">Projekte</a>
       <a class="nav-link" href="/zimmer/">Zimmer</a>
       <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/kontakt/">Kontakt</a>
+      <a class="sprache" href="/en/" hreflang="en" lang="en">English</a>
     </nav>
 
     <header class="hero">
@@ -82,7 +91,10 @@
           <p>Außerhalb davon findest du mich beim CrossFit oder im Run Club.</p>
         </div>
         <ul class="socials" aria-label="Kontakt">
-          <li><a class="chip" id="mail" href="#">
+          <li><a class="chip" href="/kontakt/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 20l1.2-4.6L16.6 4 20 7.4 8.6 18.8z M14 6.6l3.4 3.4"/></svg>
+            Nachricht schreiben</a></li>
+          <li><a class="chip" data-mail href="/impressum/">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M2.5 5.5h19v13h-19z M2.8 6l9.2 7 9.2-7"/></svg>
             E-Mail</a></li>
           <li><a class="chip" href="https://www.linkedin.com/in/marcel-horstmann/" rel="me">
@@ -101,13 +113,7 @@
 
   </main>
 
-  <script>
-    // Adresse erst im Browser zusammensetzen, damit Spam-Crawler sie nicht im Quelltext finden
-    (function () {
-      var a = document.getElementById('mail');
-      a.href = 'mailto:' + ['marcel.horstmann98', 'gmail.com'].join('@');
-    })();
-  </script>
+  <script src="/kontakt.js"></script>
 
 </body>
 </html>
