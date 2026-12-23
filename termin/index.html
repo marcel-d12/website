@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termin – Marcel Horstmann</title>
+  <meta name="description" content="Such dir eine freie Zeit für ein Gespräch mit Marcel Horstmann aus.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/termin/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/meeting/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-termin">
+  <main class="page">
+
+    <nav class="nav" aria-label="Seiten">
+      <a class="nav-link" href="/">Start</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV">Lebenslauf</a>
+      <a class="nav-link" href="/projekte/">Projekte</a>
+      <a class="nav-link" href="/zimmer/">Zimmer</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+      <a class="nav-link" href="/kontakt/" aria-current="true">Kontakt</a>
+      <a class="sprache" href="/en/meeting/" hreflang="en" lang="en">English</a>
+    </nav>
+
+    <section class="wand" id="wand" aria-labelledby="termin" hidden>
+      <div class="wand-leiste" aria-hidden="true"></div>
+      <div class="karte wand-blatt">
+        <header class="karte-kopf">
+          <h1 id="termin">Lass uns reden</h1>
+          <p id="einleitung">Such dir eine Zeit aus, die dir passt. Ich schaue drauf und bestätige sie dir per Mail.</p>
+        </header>
+        <div class="meldung" id="meldung" role="status" tabindex="-1" hidden></div>
+
+        <div class="wand-auswahl" id="auswahl">
+          <div class="wand-monat">
+            <fieldset class="anliegen" id="dauer">
+              <legend>Wie lange?</legend>
+              <label><input type="radio" name="dauer" value="15"><span>15 Min.</span></label>
+              <label><input type="radio" name="dauer" value="30" checked><span>30 Min.</span></label>
+              <label><input type="radio" name="dauer" value="60"><span>60 Min.</span></label>
+            </fieldset>
+            <p class="monatsname" id="monatsname"></p>
+            <div class="monat" id="monat" role="radiogroup" aria-label="Tag wählen"></div>
+            <p class="wand-stand" id="stand" role="status"></p>
+          </div>
+        </div>
+
+        <form class="wand-form" id="formular" hidden>
+          <fieldset class="anliegen uhr">
+            <legend id="tagname"></legend>
+            <div class="uhrzeiten" id="uhrzeiten"></div>
+            <p class="karte-klein" id="laenge"></p>
+            <p class="karte-klein" id="zone"></p>
+          </fieldset>
+          <label class="feld"><span>Dein Name</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+          <label class="feld"><span>Deine E-Mail-Adresse</span><input type="email" name="mail" autocomplete="email" maxlength="200" required></label>
+          <fieldset class="anliegen">
+            <legend>Wie sprechen wir?</legend>
+            <label><input type="radio" name="ort" value="meet" checked><span>Google Meet</span></label>
+            <label><input type="radio" name="ort" value="telefon"><span>Telefon</span></label>
+          </fieldset>
+          <label class="feld" id="nummer" hidden><span>Deine Nummer, ich rufe an</span><input type="tel" name="telefon" autocomplete="tel" maxlength="40"></label>
+          <label class="feld feld-thema"><span>Worum geht’s? (freiwillig)</span><textarea name="thema" rows="3" maxlength="1500"></textarea></label>
+          <div class="falle" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="webseite" tabindex="-1" autocomplete="off"></label></div>
+          <button class="button" type="submit">Termin anfragen</button>
+          <p class="karte-klein" id="hinweis"></p>
+          <p class="karte-klein"><a href="/impressum/#datenschutz">Mehr zum Datenschutz</a></p>
+        </form>
+      </div>
+    </section>
+    <noscript><p class="wand-ohne">Der Kalender braucht JavaScript. Meine Mailadresse steht im <a href="/impressum/">Impressum</a>.</p></noscript>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · aus Papier, Pixeln und Code · <a href="/impressum/">Impressum und Datenschutz</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/termin.js"></script>
+</body>
+</html>
