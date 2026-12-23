@@ -764,12 +764,16 @@ a.bild:hover img { filter: brightness(1.08); }
   .marke { width: 80px; height: 100px; padding: 7px; }
   .marke .figur { --k: 0.72; }
   .marke-ort { left: 11px; top: 9px; font-size: 1.05rem; }
-  .poststempel { right: 44px; bottom: -14px; font-size: 1.15rem; }
+  .poststempel { right: -4px; bottom: -27px; padding: 0 6px 1px; border-width: 2px; font-size: 1.02rem; transform: rotate(-6deg); }
+  .ist-da .meldung { margin-top: 34px; }
   .karte-form { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
   .karte-links { padding: 0; border: 0; }
   .karte-rechts { padding: 4px 0 0; }
   .feld textarea { min-height: 226px; }
   .karte .button { width: 100%; text-align: center; padding-block: 12px; }
+}
+@media (max-width: 340px) {
+  .poststempel { display: none; } /* kein Platz neben dem Text */
 }
 @media (prefers-reduced-motion: reduce) {
   .marke .figur, .ist-da .poststempel { animation: none; }

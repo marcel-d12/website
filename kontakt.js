@@ -4,7 +4,7 @@
 
   // Adresse des Google-Skripts (werkzeug/kontakt.gs), das eine Nachricht in Marcels Postfach schickt.
   // Solange hier nichts steht, öffnet das Formular das Mailprogramm mit dem fertigen Text.
-  var SKRIPT = '';
+  var SKRIPT = 'https://script.google.com/macros/s/AKfycbxoO22S0idmHFo1zXgb2Y9WH4SjR8D8gc-MIVDLWc2BG05CDSZ9esKYcg-B8WCUXo34FA/exec';
 
   // Mailadresse erst im Browser zusammensetzen, damit Spam-Crawler sie nicht im Quelltext finden
   var ADRESSE = ['marcel.horstmann98', 'gmail.com'].join('@');
