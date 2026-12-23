@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum und Datenschutz – Marcel Horstmann</title>
+  <meta name="description" content="Impressum und Datenschutzhinweise der persönlichen Website von Marcel Horstmann.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-impressum">
+  <main class="page">
+
+    <nav class="nav" aria-label="Seiten">
+      <a class="nav-link" href="/">Start</a>
+      <a class="nav-link" href="/lebenslauf/">Lebenslauf</a>
+      <a class="nav-link" href="/projekte/">Projekte</a>
+      <a class="nav-link" href="/zimmer/">Zimmer</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+    </nav>
+
+    <section class="cut" aria-labelledby="impressum">
+      <div class="paper card">
+        <h1 id="impressum">Impressum</h1>
+        <p>Marcel Horstmann<br>Mühlenstraße 23<br>07745 Jena</p>
+        <p>E-Mail: <a class="post" href="#">marcel.horstmann98 (at) gmail.com</a></p>
+        <p>Verantwortlich für den Inhalt: Marcel Horstmann, Anschrift wie oben.</p>
+        <p>Diese Seite ist privat und nicht kommerziell. Mein Arbeitgeber, die <span class="nowrap">d-fine GmbH</span>, hat mit ihr nichts zu tun.</p>
+      </div>
+    </section>
+
+    <section class="cut" aria-labelledby="datenschutz">
+      <div class="paper card">
+        <h2 id="datenschutz">Datenschutz</h2>
+        <p><strong>Kurz gesagt:</strong> keine Cookies, keine Statistik, keine Werbung. Verantwortlich bin ich, die Adresse steht oben.</p>
+        <p><strong>Aufruf der Seite.</strong> Die Seite liegt bei GitHub Pages (GitHub, Inc., USA). GitHub speichert dabei aus Sicherheitsgründen deine IP-Adresse; ich sehe diese Protokolle nicht. Grundlage ist mein berechtigtes Interesse an einer Seite, die sicher und zuverlässig läuft (Art. 6 Abs. 1 Buchst. f DSGVO). Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+        <p><strong>Videos.</strong> Sie laden erst, wenn du auf „Abspielen“ klickst, und kommen dann von YouTube (Google Ireland Ltd.). Mit dem Klick stimmst du zu, dass Google dabei deine IP-Adresse erfährt (Art. 6 Abs. 1 Buchst. a DSGVO).</p>
+        <p><strong>Einzelne Projekte.</strong> HNO erklärt, Wimmelbild und Kapellmeister merken sich deine Einstellungen im Speicher deines Browsers; das bleibt auf deinem Gerät. Kapellmeister holt seine Klänge von paulrosen.github.io, das liegt ebenfalls bei GitHub. Wer dort mit einem Zugangscode Musik schreiben lässt, schickt seine Eingaben über Cloudflare an Anthropic (beide USA).</p>
+        <p><strong>E-Mail.</strong> Schreibst du mir, liegt deine Nachricht in meinem Postfach bei Gmail. Ich nutze sie nur, um dir zu antworten.</p>
+        <p><strong>Deine Rechte.</strong> Du kannst Auskunft, Berichtigung, Löschung oder Einschränkung verlangen und der Verarbeitung widersprechen; eine Mail genügt. Beschweren kannst du dich bei einer Aufsichtsbehörde, in Thüringen beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit.</p>
+        <p>Stand Dezember 2026</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · aus Papier, Pixeln und Code</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Verweis erst im Browser zusammensetzen, damit Spam-Crawler ihn nicht im Quelltext finden
+    document.querySelectorAll('a.post').forEach(function (a) {
+      a.textContent = ['marcel.horstmann98', 'gmail.com'].join('@');
+      a.href = 'mailto:' + a.textContent;
+    });
+  </script>
+</body>
+</html>

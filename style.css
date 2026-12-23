@@ -1,0 +1,799 @@
+/* Schriften: selbst ausgeliefert (Lizenzen in fonts/LIZENZEN.txt), keine Verbindung zu Google */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-kursiv.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/fonts/atkinson-fett.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gochi Hand"; src: url("/fonts/gochi.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/source.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/source-kursiv.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/source-fett.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jersey 10"; src: url("/fonts/jersey.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* Dunkles Bastelpapier: Karten wie ausgeschnitten, leicht schief, mit hartem Schatten */
+
+:root {
+  --bg: #1c1f23;
+  --paper: #2b3036;
+  --paper-2: #262a2f;
+  --ink: #ece6d8;
+  --ink-soft: #b9b2a3;
+  --accent: #e3a63b;
+  --accent-ink: #1c1f23;
+  --red: #d8584a;
+  --tape: rgba(236, 230, 216, 0.22);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--grain), var(--fibers);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 16px 40px;
+}
+
+h1, h2 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a { color: var(--accent); }
+
+/* Ausgeschnittenes Papier: Schatten am Wrapper, Zackenrand am Kind */
+.cut {
+  position: relative;
+  margin: 0 0 36px;
+  filter: drop-shadow(4px 5px 0 var(--shadow));
+  transition: transform 0.25s steps(3);
+}
+.tilt-l { transform: rotate(-0.7deg); }
+.tilt-r { transform: rotate(0.6deg); }
+
+.paper {
+  background-color: var(--paper);
+  background-image: var(--grain), var(--fibers);
+  /* oben und unten in Pixeln, damit die Kante bei langen Karten nicht mitwächst */
+  clip-path: polygon(0.4% 6px, 18% 1px, 41% 4px, 63% 0, 86% 4px, 99.6% 1px, 100% 22%, 99.3% 51%, 100% 78%, 99.5% calc(100% - 4px), 74% 100%, 52% calc(100% - 4px), 27% 100%, 0.3% calc(100% - 3px), 0% 71%, 0.7% 44%, 0% 17%);
+}
+
+.card { padding: 30px 32px 26px; }
+.card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  display: inline-block;
+  border-bottom: 4px solid var(--accent);
+  padding-bottom: 2px;
+}
+.card p { margin: 0 0 14px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* Kopfbereich */
+.hero {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-bottom: 52px;
+}
+
+.photo { margin: 0; width: 200px; }
+.photo-paper {
+  aspect-ratio: 4 / 5;
+  padding: 10px;
+  background-color: #d9d2c3;
+  background-image: var(--grain);
+  clip-path: polygon(1% 0.6%, 52% 0%, 99.2% 1%, 100% 48%, 99.4% 99.5%, 47% 100%, 0% 99.2%, 0.8% 52%);
+}
+.photo-paper picture,
+.photo-paper img,
+.photo-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--accent);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 3.2rem;
+}
+
+.tape {
+  position: absolute;
+  width: 70px;
+  height: 22px;
+  background: var(--tape);
+  backdrop-filter: blur(1px);
+}
+.tape-a { top: -9px; left: 18px; transform: rotate(-8deg); }
+.tape-b { bottom: -8px; right: 14px; transform: rotate(6deg); }
+
+.note {
+  font-family: "Gochi Hand", cursive;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+  margin: 0 0 4px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin-bottom: 16px; }
+.strip {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.05em 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  clip-path: polygon(0 4%, 100% 0, 99% 96%, 1% 100%);
+}
+
+.lead { font-size: 1.15rem; margin: 0 0 10px; }
+.meta { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+/* Listen */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  padding: 12px 0;
+  border-bottom: 2px dashed rgba(236, 230, 216, 0.14);
+}
+.list li:first-child { padding-top: 2px; }
+.list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-title { display: block; font-weight: 700; }
+.item-note { display: block; color: var(--ink-soft); font-size: 0.97rem; }
+
+/* Kontakt */
+.contact-links { margin-top: 18px; }
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 10px 22px;
+  clip-path: polygon(2% 6%, 98% 0, 100% 92%, 0 100%);
+  transition: transform 0.2s steps(2);
+}
+.button:hover, .button:focus-visible { transform: rotate(-2deg) scale(1.04); }
+.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.footer {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+/* Beim Überfahren wackelt das Papier kurz, ruckelig wie im Legetrick */
+@media (hover: hover) {
+  .cut.tilt-l:hover { transform: rotate(0.2deg); }
+  .cut.tilt-r:hover { transform: rotate(-0.3deg); }
+}
+
+@media (max-width: 600px) {
+  .page { padding-top: 36px; }
+  .hero { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+  .photo { width: 150px; }
+  .card { padding: 24px 20px 20px; }
+  .cut { margin-bottom: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cut, .button { transition: none; }
+}
+.nowrap { white-space: nowrap; }
+
+/* Hinweis oben: Entwurf, wie ein schief aufgeklebter Notizzettel */
+.draft-note {
+  margin: 0 auto 40px;
+  max-width: 520px;
+  padding: 10px 16px;
+  background: var(--red);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
+  transform: rotate(-1deg);
+  clip-path: polygon(0.6% 4%, 99% 0, 100% 94%, 0 100%);
+  filter: drop-shadow(3px 4px 0 var(--shadow));
+}
+@media (max-width: 600px) {
+  .draft-note { margin-bottom: 28px; }
+}
+
+/* Social-Links: kleine Papierstreifen unter dem Namen */
+.socials {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
+  background: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  clip-path: polygon(3% 8%, 97% 0, 100% 90%, 0 100%);
+  transition: transform 0.2s steps(2), background-color 0.2s steps(2);
+}
+.chip svg { width: 18px; height: 18px; flex: none; }
+a.chip:hover, a.chip:focus-visible { background-color: var(--accent); color: var(--accent-ink); transform: rotate(-2deg); }
+a.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.chip-off { color: var(--ink-soft); cursor: default; opacity: 0.75; }
+.chip small {
+  font-family: "Gochi Hand", cursive;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+/* Projekte: eine Papiermappe mit Reiter, darin oben eine Auswahl mit großem Bild, darunter alles andere als kleine Karten */
+.seite-projekte .page { max-width: 1060px; }
+.folder { position: relative; margin: 0 0 40px; }
+.folder-tab {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  margin-left: 22px;
+  padding: 8px 26px 6px;
+  background: #3a3226;
+  background-image: var(--grain), var(--fibers);
+  font-size: 1.4rem;
+  margin-bottom: 0;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+.folder-body {
+  background: #3a3226;
+  background-image: var(--grain), var(--fibers);
+  padding: 26px 30px 30px;
+  clip-path: polygon(0.3% 7px, 30% 0, 62% 5px, 99.7% 0, 100% 50%, 99.5% calc(100% - 5px), 50% 100%, 0 calc(100% - 4px), 0.4% 50%);
+}
+.folder-intro { margin: 0 0 20px; color: #c9c1b0; max-width: 78ch; }
+
+/* Farbe je Bereich: Icon, Rahmen der kleinen Bilder, Punkt im Filter */
+.area-gaming { --area: #e5695b; }
+.area-finanzen { --area: #8fc27a; }
+.area-kultur { --area: var(--accent); }
+.area-web { --area: #d9d2c3; }
+.area-ki { --area: #7fb7d9; }
+.area-gesundheit { --area: #e58fa8; }
+.area-wissen { --area: #b9a3e3; }
+.area-druck { --area: #6cc5b0; }
+
+.fach { margin: 0 0 40px; }
+.fach[hidden] { display: none; }
+.fach > h2 {
+  margin: 0 0 18px;
+  font-family: "Gochi Hand", cursive;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 5.4vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 26px;
+}
+.project { margin: 0; }
+.project:nth-child(4n + 1) { transform: rotate(-0.4deg); }
+.project:nth-child(4n + 2), .project:nth-child(4n + 3) { transform: rotate(0.35deg); }
+.project[hidden], .klein[hidden] { display: none; }
+.project::before { content: ""; position: absolute; z-index: 1; left: calc(50% - 46px); top: -9px; width: 92px; height: 23px; background: #857c68; opacity: 0.92; transform: rotate(-2deg); }
+.project:nth-child(3n)::before { transform: translateX(-90px) rotate(3deg); }
+.project-paper { padding: 22px 22px 20px; height: 100%; }
+.project h3, .klein h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
+.project h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.project p { margin: 0 0 10px; font-size: 1rem; line-height: 1.55; }
+.project .notice { font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
+.project .links, .klein .links { font-weight: 700; }
+.links a { display: inline-block; padding: 4px 0; }
+.project .tags { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+
+/* Bild wie ein eingeklebter Abzug */
+.bild { position: relative; display: block; aspect-ratio: 16 / 9; margin: 0 0 14px; padding: 7px; background: #d9d2c3; clip-path: polygon(0.4% 1.4%, 37% 0, 71% 0.9%, 99.5% 0, 100% 46%, 99.4% 99%, 58% 100%, 24% 99%, 0 100%, 0.5% 55%); }
+.bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a.bild img { transition: filter 0.2s steps(2); }
+a.bild:hover img { filter: brightness(1.08); }
+.bild iframe { width: 100%; height: 100%; border: 0; display: block; background: #15181c; }
+.video-start { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #15181c; cursor: pointer; }
+.video-start:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+.video-knopf { position: absolute; left: calc(50% - 38px); top: calc(61% - 27px); width: 76px; height: 54px; display: grid; place-items: center; background: #d8402f; clip-path: polygon(3% 6%, 98% 0, 100% 94%, 0 100%); transition: transform 0.2s steps(2); }
+.video-knopf::before { content: ""; margin-left: 5px; border-left: 21px solid #fff; border-block: 12px solid transparent; }
+.video-start:hover .video-knopf { transform: rotate(-3deg) scale(1.1); }
+.project p.video-hinweis { margin: -7px 0 12px; font-size: 0.86rem; line-height: 1.4; color: var(--ink-soft); }
+
+/* Bereich je Projekt: Icon auf einem ausgeschnittenen Papierschnipsel, rechts der Stand als Stempel */
+.project p.area { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-family: "Gochi Hand", cursive; font-size: 1.25rem; line-height: 1; color: var(--area); }
+.area-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; background: var(--area); color: var(--accent-ink); transform: rotate(-4deg); clip-path: polygon(4% 6%, 52% 0, 97% 4%, 100% 55%, 95% 97%, 48% 100%, 3% 95%, 0 46%); }
+.area-icon svg { width: 24px; height: 24px; }
+.stamp { flex: none; margin-left: auto; padding: 0 8px; border: 2px solid currentColor; font: 400 1rem/1.5 "Gochi Hand", cursive; letter-spacing: 0; transform: rotate(3deg); }
+.stamp-wip { color: var(--accent); }
+.stamp-idea { color: var(--ink-soft); }
+.stamp-live { color: #9acb86; }
+.stamp-done { color: #d9d2c3; }
+
+/* Kleine Karten: Bild links, Rahmen in der Bereichsfarbe */
+.kleine { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+.klein { filter: drop-shadow(3px 4px 0 var(--shadow)); }
+.klein-papier { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: start; gap: 16px; height: 100%; padding: 16px 16px 15px; }
+.klein-bild { display: block; width: 132px; height: 99px; object-fit: cover; border: 4px solid var(--area); background: var(--area); clip-path: polygon(1% 2%, 52% 0, 99% 1.5%, 100% 50%, 98.5% 99%, 47% 100%, 0 98%, 1% 48%); }
+.klein-symbol { display: grid; place-items: center; color: var(--accent-ink); }
+.klein-symbol svg { width: 58px; height: 58px; }
+.klein h3 { display: flex; align-items: start; gap: 8px 12px; font-size: 1.14rem; margin-bottom: 5px; }
+.klein .stamp { font-size: 0.92rem; line-height: 1.4; padding: 0 6px; margin-top: -2px; }
+.klein p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.klein .links { margin-top: 2px; }
+.bildnachweis { margin: 0; max-width: 78ch; font-size: 0.84rem; line-height: 1.5; color: #b5ac99; }
+
+/* Filter über den Karten; am Handy eine Zeile zum Wischen */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 32px; }
+.filters[hidden] { display: none; }
+.filter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 7px 14px 6px;
+  background: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  clip-path: polygon(3% 8%, 97% 0, 100% 90%, 0 100%);
+  transition: transform 0.2s steps(2);
+}
+.filter small { font: 400 0.86rem/1 "Atkinson Hyperlegible", system-ui, sans-serif; opacity: 0.75; }
+.filter .dot { width: 11px; height: 11px; background: var(--area); transform: rotate(8deg); }
+.filter:hover, .filter:focus-visible { transform: rotate(-2deg); }
+.filter:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.filter[aria-pressed="true"] { background: var(--area, var(--ink)); color: var(--accent-ink); }
+.filter[aria-pressed="true"] .dot { background: var(--accent-ink); }
+
+@media (max-width: 820px) {
+  .folder-body { padding: 24px 20px 26px; }
+  .projects { gap: 28px 20px; }
+  .kleine { gap: 16px 18px; }
+  /* Bild und Titel nebeneinander, Text darunter über die volle Breite */
+  .klein-papier { grid-template-columns: 84px minmax(0, 1fr); align-content: start; gap: 9px 13px; padding: 14px 14px 13px; }
+  .klein-papier > div { display: contents; }
+  .klein-bild { width: 84px; height: 63px; border-width: 3px; }
+  .klein-symbol svg { width: 40px; height: 40px; }
+  .klein h3 { display: block; align-self: center; margin: 0; }
+  .klein .stamp { display: inline-block; margin: 0 0 0 9px; vertical-align: 2px; line-height: 1.25; }
+  .klein p { grid-column: 1 / -1; }
+  .klein .links { margin-top: -6px; }
+}
+@media (max-width: 640px) {
+  .folder-body { padding: 22px 14px 24px; }
+  .folder-tab { margin-left: 12px; }
+  .fach { margin-bottom: 34px; }
+  .filters { flex-wrap: nowrap; margin: 0 -14px 26px; padding: 2px 14px 6px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .filters::-webkit-scrollbar, .projects::-webkit-scrollbar { display: none; }
+  .filter { padding: 9px 14px 8px; }
+  .kleine { grid-template-columns: minmax(0, 1fr); }
+  /* Auswahl: eine Reihe zum Wischen, die nächste Karte schaut rechts hervor */
+  .projects { display: flex; gap: 16px; margin: -14px -14px 0; padding: 14px 14px 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; }
+  .project { flex: 0 0 min(86%, 350px); scroll-snap-align: start; }
+  .fach-auswahl > h2 { display: flex; align-items: baseline; justify-content: space-between; }
+  .fach-auswahl > h2::after { content: "wischen" / ""; font-size: 1.2rem; color: #b5ac99; }
+  .project-paper { padding: 18px 16px 16px; }
+  .project h3 { font-size: 1.34rem; }
+  .project p.area { margin-bottom: 9px; }
+  .area-icon { width: 34px; height: 34px; }
+  .bild { padding: 5px; }
+  .video-knopf { left: calc(50% - 29px); top: calc(63% - 21px); width: 58px; height: 42px; }
+  .video-knopf::before { margin-left: 4px; border-left-width: 16px; border-block-width: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter, .video-knopf, a.bild img { transition: none; }
+}
+
+/* Seitenwechsel: zwei Papierreiter oben */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 36px;
+}
+.nav-link {
+  padding: 5px 16px 4px;
+  background: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink-soft);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  clip-path: polygon(3% 8%, 97% 0, 100% 90%, 0 100%);
+  transition: transform 0.2s steps(2);
+}
+.nav-link:hover, .nav-link:focus-visible { color: var(--ink); transform: rotate(-2deg); }
+.nav-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.nav-link[aria-current] { background: var(--accent); color: var(--accent-ink); }
+
+.card .button { margin-top: 4px; }
+
+/* Startseite: Kopf, dann die Frage mit zwei Türen (Papier für den Beruf, Pixel fürs Hobby) */
+.seite-start .page { max-width: 1000px; }
+.seite-start .hero { grid-template-columns: 210px minmax(0, 1fr); column-gap: 40px; row-gap: 0; margin-bottom: 40px; }
+.seite-start .hero .photo { width: 210px; grid-row: 1 / 3; margin: 0; }
+.hero-name { align-self: end; }
+.hero-text { align-self: start; max-width: 56ch; }
+.seite-start .card .chip { background-color: #20242a; }
+.seite-start .card a.chip:hover, .seite-start .card a.chip:focus-visible { background-color: var(--accent); }
+@media (min-width: 900px) {
+  .ueber-text { columns: 2; column-gap: 44px; }
+  .ueber-text p { break-inside: avoid; }
+}
+
+.frage { font-family: "Gochi Hand", cursive; font-weight: 400; font-size: clamp(2rem, 7vw, 2.7rem); line-height: 1; letter-spacing: 0; margin: 0 0 16px; transform: rotate(-1deg); transform-origin: left; }
+.tueren-bereich { margin-bottom: 52px; }
+.tueren { --k: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.tuer { position: relative; display: flex; flex-direction: column; color: var(--ink); text-decoration: none; filter: drop-shadow(5px 6px 0 var(--shadow)); transition: transform 0.2s steps(3); }
+.tuer:hover, .tuer:focus-visible { transform: translateY(-5px); }
+.tuer:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+.tuer-bild { position: relative; display: block; height: 250px; overflow: hidden; }
+.tuer-text { display: block; flex: 1; padding: 16px 22px 20px; }
+.tuer-text strong { display: block; line-height: 1; }
+.tuer-text > span { display: block; line-height: 1.4; }
+
+.tuer-beruf { transform: rotate(-0.5deg); }
+.tuer-beruf .tuer-bild { background: #dcd5c5; background-image: var(--grain), linear-gradient(#e4ded0 0 72%, #c3b9a4 72%); clip-path: polygon(0.4% 1.4%, 33% 0, 71% 1%, 99.6% 0, 100% 100%, 0 100%); }
+.tuer-beruf .tuer-text { background: #fbfaf7; background-image: var(--grain); color: #1f2228; clip-path: polygon(0 0, 100% 0, 99.6% 97%, 62% 100%, 30% 98%, 0.4% 100%); }
+.tuer-beruf .tuer-text strong { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 2.1rem; margin-bottom: 7px; }
+.tuer-hobby .tuer-bild { background: #1c1f23 var(--zimmer) calc(var(--k) * -150px) calc(var(--k) * -146px) / calc(var(--k) * 532px) auto no-repeat; image-rendering: pixelated; box-shadow: inset 0 0 0 6px #131519; }
+.tuer-hobby .tuer-text { background: #131519; }
+.tuer-hobby .tuer-text strong { font-family: "Jersey 10", "Bricolage Grotesque", sans-serif; font-weight: 400; font-size: 3.1rem; line-height: 0.72; color: var(--accent); margin-bottom: 10px; }
+
+/* Ein Lebenslauf in Klein, hinter der Figur */
+.mini-cv { position: absolute; left: 46%; top: 24px; width: 172px; height: 236px; padding: 18px 16px; background: #fffef9; box-shadow: 5px 6px 0 rgba(60, 50, 30, 0.28); transform: rotate(3deg); display: grid; align-content: start; gap: 9px; }
+.mini-cv i { position: absolute; right: 16px; top: 18px; width: 34px; height: 42px; background: linear-gradient(#8f8a80 0 100%); box-shadow: inset 0 -13px 0 #2c4a7c; }
+.mini-cv i::before { content: ""; position: absolute; left: 10px; top: 8px; width: 14px; height: 18px; border-radius: 6px; background: #e6b08f; box-shadow: 0 -4px 0 #3a281c; }
+.mini-cv b { height: 5px; background: #cfcabd; }
+.mini-cv b:nth-of-type(1) { width: 76px; height: 11px; background: #23262d; }
+.mini-cv b:nth-of-type(2) { width: 54px; margin-bottom: 12px; }
+.mini-cv b:nth-of-type(3) { height: 3px; background: var(--accent); }
+.mini-cv b:nth-of-type(5) { width: 84%; }
+.mini-cv b:nth-of-type(6) { width: 62%; margin-bottom: 8px; }
+.mini-cv b:nth-of-type(7) { height: 3px; background: var(--accent); }
+
+/* Figuren aus img/figuren.png: vier Bilder je Zeile, 72 x 104 Punkte */
+.figur { position: absolute; left: 20%; bottom: calc(var(--k) * -2px); width: calc(var(--k) * 72px); height: calc(var(--k) * 104px); background: var(--figuren) 0 0 / calc(var(--k) * 288px) auto no-repeat; image-rendering: pixelated; }
+.tuer-beruf .figur { left: calc(24% - var(--k) * 36px); animation: winken 0.44s steps(2) 6; animation-delay: 0.6s; }
+.tuer-hobby .figur { left: calc(24% - var(--k) * 36px); background-position-y: calc(var(--k) * -104px); animation: tanzen 0.5s steps(4) 12; }
+.tuer-beruf:hover .figur, .tuer-beruf:focus-visible .figur { animation: winken-an 0.44s steps(2) infinite; }
+.tuer-hobby:hover .figur, .tuer-hobby:focus-visible .figur { animation: tanzen-an 0.5s steps(4) infinite; }
+@keyframes winken { from { background-position-x: calc(var(--k) * -72px); } to { background-position-x: calc(var(--k) * -216px); } }
+@keyframes winken-an { from { background-position-x: calc(var(--k) * -72px); } to { background-position-x: calc(var(--k) * -216px); } }
+@keyframes tanzen { from { background-position-x: 0; } to { background-position-x: calc(var(--k) * -288px); } }
+@keyframes tanzen-an { from { background-position-x: 0; } to { background-position-x: calc(var(--k) * -288px); } }
+
+@media (max-width: 720px) {
+  .seite-start .hero { grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; row-gap: 16px; margin-bottom: 26px; }
+  .seite-start .hero .photo { width: 104px; grid-row: auto; }
+  .seite-start .photo-paper { padding: 6px; }
+  .seite-start .tape { width: 44px; height: 15px; }
+  .hero-name { align-self: center; }
+  .hero-name h1 { margin: 0; font-size: clamp(1.9rem, 9.4vw, 3rem); }
+  .hero-name .strip { display: inline-block; line-height: 1.02; padding: 0.14em 0.28em 0.18em; }
+  .hero-text { grid-column: 1 / -1; }
+  .tueren { --k: 1.25; gap: 14px; }
+  .tuer-bild { height: 150px; }
+  .tuer-text { padding: 12px 14px 15px; font-size: 0.97rem; }
+  .tuer-beruf .tuer-text strong { font-size: 1.7rem; }
+  .tuer-hobby .tuer-text strong { font-size: 2.6rem; }
+  .tuer-hobby .tuer-bild { background-position: calc(var(--k) * -184px) calc(var(--k) * -164px); box-shadow: inset 0 0 0 4px #131519; }
+  .mini-cv { left: 47%; top: 14px; width: 104px; height: 150px; padding: 11px 10px; gap: 6px; }
+  .mini-cv i { right: 10px; top: 11px; width: 21px; height: 26px; box-shadow: inset 0 -8px 0 #2c4a7c; }
+  .mini-cv i::before { left: 6px; top: 5px; width: 9px; height: 11px; box-shadow: 0 -3px 0 #3a281c; }
+  .mini-cv b:nth-of-type(1) { width: 46px; height: 7px; }
+  .mini-cv b:nth-of-type(2) { width: 34px; margin-bottom: 7px; }
+  .tuer-beruf .figur, .tuer-hobby .figur { left: calc(27% - var(--k) * 36px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuer { transition: none; }
+  .tuer .figur, .tuer:hover .figur, .tuer:focus-visible .figur { animation: none; }
+}
+
+/* Blog: Übersicht und Artikel */
+.card h1 {
+  font-size: 1.9rem;
+  margin-bottom: 14px;
+  display: inline-block;
+  border-bottom: 4px solid var(--accent);
+  padding-bottom: 2px;
+}
+.posts { list-style: none; margin: 20px 0 0; padding: 0; }
+.post-item { padding: 16px 0; border-top: 2px dashed rgba(236, 230, 216, 0.14); }
+.post-item:last-child { padding-bottom: 0; }
+.post-date {
+  display: block;
+  font-family: "Gochi Hand", cursive;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.post-item a {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+.post-item a:hover, .post-item a:focus-visible { color: var(--accent); }
+.post-item p { margin: 4px 0 0; color: var(--ink-soft); }
+
+.card p.post-date { margin-bottom: 6px; }
+.article h1 {
+  display: block;
+  border: 0;
+  padding: 0;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  margin-bottom: 14px;
+}
+.article h2 {
+  display: block;
+  border: 0;
+  padding: 0;
+  font-size: 1.35rem;
+  margin: 30px 0 10px;
+}
+.article-lead { font-size: 1.15rem; }
+.article blockquote {
+  margin: 20px 0;
+  padding: 2px 0 2px 16px;
+  border-left: 4px solid var(--accent);
+  color: var(--ink-soft);
+}
+.article ul, .article ol { margin: 0 0 14px; padding-left: 1.3em; }
+.article li { margin-bottom: 4px; }
+.article code { background: var(--paper-2); padding: 1px 5px; font-size: 0.92em; }
+.card p.article-back { margin-top: 30px; }
+
+/* Lebenslauf: ein helles Blatt auf dem dunklen Tisch. Dieselbe Seite ergibt gedruckt das PDF (siehe ganz unten). */
+.seite-cv .page { max-width: 900px; }
+.pdf-zeile {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  margin: 0 0 26px; padding: 14px 20px 14px 22px; background: var(--paper); background-image: var(--grain);
+  clip-path: polygon(0.3% 5%, 99.6% 0, 100% 94%, 0 100%);
+}
+.pdf-zeile p { flex: 1 1 300px; margin: 0; line-height: 1.4; }
+.pdf-zeile span { color: var(--ink-soft); }
+.button svg { width: 1.05em; height: 1.05em; margin-right: 6px; vertical-align: -0.12em; }
+
+.blatt-schatten { filter: drop-shadow(5px 7px 0 var(--shadow)); margin-bottom: 36px; }
+.blatt {
+  --tinte: #1f2228; --grau: #5d6169;
+  padding: clamp(26px, 6vw, 54px) clamp(20px, 6vw, 58px) clamp(26px, 5vw, 44px);
+  background: #fbfaf7; background-image: var(--grain); color: var(--tinte); font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.09rem; line-height: 1.5;
+  clip-path: polygon(0.3% 5px, 34% 0, 68% 4px, 99.7% 0, 100% 26%, 99.6% 58%, 100% calc(100% - 6px), 61% 100%, 27% calc(100% - 5px), 0 100%, 0.4% 63%, 0 31%);
+}
+.blatt a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.blatt a:hover { background: #fbe3ad; }
+.blatt a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.blatt p, .blatt ul, .blatt dl, .blatt dd { margin: 0; }
+.blatt p, .blatt li, .blatt dd { text-wrap: pretty; }
+.blatt h1 { font-size: clamp(2rem, 6.4vw, 2.9rem); margin: 0 0 6px; }
+.blatt h2 { font-size: 1.35rem; margin: 34px 0 14px; padding-bottom: 5px; border-bottom: 3px solid var(--accent); }
+.blatt h3 { font-family: inherit; font-size: 1.14rem; font-weight: 700; line-height: 1.3; letter-spacing: 0; margin: 0; }
+
+.cv-kopf { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 20px 34px; align-items: start; }
+.cv-foto { display: block; width: 100%; height: auto; border: 6px solid #fffdf6; transform: rotate(1.4deg); }
+.cv-titel { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.cv-unter { color: var(--grau); }
+.cv-kontakt { display: grid; gap: 3px; padding-top: 16px; font-size: 0.98rem; }
+.cv-kontakt div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); }
+.cv-kontakt dt { color: var(--grau); }
+.cv-kontakt dd { overflow-wrap: anywhere; }
+
+.cv-stelle, .cv-projekt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: baseline; }
+.cv-stelle { font-size: 1.06rem; }
+.cv-zeit { color: var(--grau); font-style: italic; white-space: nowrap; font-size: 0.97rem; }
+.cv-hinweis { font-style: italic; color: var(--grau); }
+.cv-projekt { margin-top: 18px; }
+.cv-rolle { grid-column: 1 / -1; color: var(--grau); font-style: italic; }
+.cv-projekt ul { grid-column: 1 / -1; padding: 5px 0 0 1.15em; }
+.cv-projekt li { margin-bottom: 3px; }
+.cv-projekt li::marker { color: #b98a2f; }
+.blatt p.cv-davor { margin-top: 18px; }
+
+.cv-tabelle { display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 8px 20px; align-items: baseline; }
+.cv-tabelle dt { font-weight: 700; line-height: 1.3; }
+.cv-luft { row-gap: 15px; }
+.cv-weitere, .cv-liste { list-style: none; padding: 0; }
+.cv-weitere a { font-weight: 700; }
+.cv-liste { columns: 2; column-gap: 34px; }
+.cv-liste li { break-inside: avoid; margin-bottom: 3px; }
+.blatt p.cv-stand { margin-top: 30px; color: var(--grau); font-size: 0.9rem; }
+.nur-druck { display: none !important; }
+
+@media (max-width: 640px) {
+  .pdf-zeile { padding: 14px 16px; }
+  .pdf-zeile .button { width: 100%; text-align: center; }
+  .cv-kopf { grid-template-columns: minmax(0, 1fr) 92px; gap: 14px 16px; }
+  .cv-kopf > div { display: contents; }
+  .cv-kopf h1, .cv-kopf .cv-titel, .cv-kopf .cv-unter, .cv-kopf .cv-kontakt { grid-column: 1; }
+  .cv-foto { grid-column: 2; grid-row: 1 / 4; border-width: 4px; }
+  .cv-kopf { row-gap: 0; }
+  .cv-kopf .cv-kontakt { grid-column: 1 / -1; }
+  .cv-titel { font-size: 1.08rem; }
+  .cv-stelle, .cv-projekt { grid-template-columns: minmax(0, 1fr); }
+  .cv-tabelle { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cv-tabelle dd { margin-bottom: 10px; }
+  .cv-luft dd { margin-bottom: 16px; }
+  .cv-liste { columns: 1; }
+}
+
+@media (max-width: 600px) {
+  .nav { margin-bottom: 28px; gap: 5px; }
+  .nav-link { padding: 9px clamp(6px, 2.15vw, 14px) 8px; font-size: clamp(0.8rem, 3.45vw, 0.98rem); line-height: 1.3; }
+  .projects { grid-template-columns: 1fr; gap: 20px; }
+  .folder-body { padding: 22px 16px 22px; }
+  .folder-tab { margin-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip, .nav-link, .filter { transition: none; }
+}
+
+/* ------------------------------------------------------------------ Mein Zimmer: Pixel statt Papier */
+
+.page-zimmer { max-width: 1400px; padding-top: 32px; }
+.page.page-zimmer .nav { margin-bottom: 14px; }
+.zimmer { position: relative; }
+.zimmer h1, .zimmer h2, .ding-knopf, .stand, .blase b, .schild { font-family: "Jersey 10", "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: 0; }
+.zimmer h1 { font-size: clamp(3rem, 11vw, 4.4rem); font-weight: 400; line-height: 0.9; margin: 0 0 8px; color: var(--accent); }
+.zimmer-kopf p { margin: 0; max-width: 34ch; color: var(--ink-soft); }
+
+.buehne { position: relative; display: grid; justify-items: center; margin: 10px 0 0; touch-action: manipulation; }
+.buehne canvas { display: block; -webkit-tap-highlight-color: transparent; }
+
+/* Rahmen aus Pixeltreppen: 9 x 9 Punkte, jeder 2 px groß */
+.tafel, .blase, .ding-knopf { border: 6px solid transparent; background-clip: padding-box; }
+.tafel { background-color: #f3ead2; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23131519' d='M2 0h5v1h1v1h1v5h-1v1h-1v1h-5v-1h-1v-1h-1v-5h1v-1h1z'/%3E%3Cpath fill='%23f3ead2' d='M2 1h5v1h1v5h-1v1h-5v-1h-1v-5h1z'/%3E%3C/svg%3E") 3 / 6px; }
+.blase { background-color: #fff; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23131519' d='M2 0h5v1h1v1h1v5h-1v1h-1v1h-5v-1h-1v-1h-1v-5h1v-1h1z'/%3E%3Cpath fill='%23fff' d='M2 1h5v1h1v5h-1v1h-5v-1h-1v-5h1z'/%3E%3C/svg%3E") 3 / 6px; }
+.ding-knopf { background-color: #39404a; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23131519' d='M2 0h5v1h1v1h1v5h-1v1h-1v1h-5v-1h-1v-1h-1v-5h1v-1h1z'/%3E%3Cpath fill='%2339404a' d='M2 1h5v1h1v5h-1v1h-5v-1h-1v-5h1z'/%3E%3Cpath fill='%23525b68' d='M2 1h5v1h-5z'/%3E%3C/svg%3E") 3 / 6px; }
+
+.blase {
+  position: absolute; left: 50%; top: 0; z-index: 3; width: max-content; max-width: min(270px, 64vw);
+  transform: translate(-50%, -100%); padding: 1px 6px 2px; color: #1c1f23; font-size: 0.95rem; line-height: 1.3; pointer-events: none;
+}
+.blase::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 10px; height: 8px; margin-left: -5px; background: linear-gradient(#131519, #131519) 0 0 / 2px 2px no-repeat, linear-gradient(#fff, #fff) 2px 0 / 6px 2px no-repeat, linear-gradient(#131519, #131519) 8px 0 / 2px 2px no-repeat, linear-gradient(#131519, #131519) 2px 2px / 2px 2px no-repeat, linear-gradient(#fff, #fff) 4px 2px / 2px 2px no-repeat, linear-gradient(#131519, #131519) 6px 2px / 2px 2px no-repeat, linear-gradient(#131519, #131519) 4px 4px / 2px 2px no-repeat; }
+.schild { position: absolute; z-index: 4; transform: translate(-50%, -100%); padding: 2px 8px 3px; background: #131519; color: #ffe9a8; font-size: 1.25rem; line-height: 1.1; white-space: nowrap; pointer-events: none; }
+
+.tafel { color: #23262d; padding: 10px 14px 12px; }
+.tafel h2 { font-size: 1.9rem; font-weight: 400; line-height: 0.95; margin: 0 0 8px; }
+.tafel p { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; }
+.tafel p:last-child { margin-bottom: 0; }
+.tafel .hinweis { font-size: 0.86rem; line-height: 1.4; color: #6b4a2a; }
+.tafel article + article { margin-top: 26px; }
+.zimmer-an .tafel article + article { margin-top: 0; }
+html:not(.zimmer-an) .tafel { margin-top: 18px; }
+.wege { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.wege a { padding: 8px 12px; background: #23262d; color: #ffe9a8; font-weight: 700; font-size: 0.95rem; line-height: 1.3; text-decoration: none; }
+.wege a:hover, .wege a:focus-visible { background: var(--red); color: #fff; }
+.wege a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.ding-knopf { min-height: 44px; padding: 2px 10px 4px; color: var(--ink); font-size: 1.35rem; line-height: 1; font-weight: 400; cursor: pointer; }
+.ding-knopf:hover { color: #ffe9a8; }
+.ding-knopf:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ding-knopf[aria-pressed="true"] { background-color: var(--accent); color: #1c1f23; border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23131519' d='M2 0h5v1h1v1h1v5h-1v1h-1v1h-5v-1h-1v-1h-1v-5h1v-1h1z'/%3E%3Cpath fill='%23e3a63b' d='M2 1h5v1h1v5h-1v1h-5v-1h-1v-5h1z'/%3E%3C/svg%3E"); }
+.dinge { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; }
+.zimmer-knoepfe { display: none; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; }
+.zimmer-an .zimmer-knoepfe { display: flex; }
+.stand { margin-left: 6px; color: var(--ink-soft); font-size: 1.35rem; line-height: 1; }
+.blase b { font-weight: 400; font-size: 1.2rem; line-height: 1; }
+.buehne, .dinge { display: none; }
+.zimmer-an .buehne { display: grid; }
+.zimmer-an .dinge { display: flex; }
+.page-zimmer .footer .socials { justify-content: center; margin: 34px 0 14px; }
+
+/* Schmal: Raum über die volle Breite, darunter eine wischbare Leiste und gleich der Text */
+@media (max-width: 1079px) {
+  .zimmer-an .zimmer { display: flex; flex-direction: column; }
+  .zimmer-an .dinge { order: 1; flex-wrap: nowrap; overflow-x: auto; margin: 8px -16px 12px; padding: 2px 16px 4px; scrollbar-width: none; }
+  .zimmer-an .dinge::-webkit-scrollbar { display: none; }
+  .zimmer-an .dinge li { flex: none; }
+  .zimmer-an .tafel { order: 2; }
+  .zimmer-an .zimmer-knoepfe { order: 3; margin: 14px 0 0; }
+}
+@media (max-width: 760px) {
+  .page-zimmer { padding-top: 20px; }
+  .buehne { margin-inline: -16px; }
+  .blase { font-size: 0.85rem; max-width: 52vw; padding: 0 4px 1px; }
+  .blase b { font-size: 1.05rem; }
+  .zimmer-kopf p { max-width: none; font-size: 1rem; line-height: 1.5; }
+}
+/* Breit genug: Titel, Knöpfe und Tafel sitzen in den leeren Ecken neben der Raute */
+@media (min-width: 1080px) {
+  .zimmer-an .zimmer { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .zimmer-an .zimmer-kopf, .zimmer-an .buehne, .zimmer-an .tafel, .zimmer-an .zimmer-knoepfe { grid-area: 1 / 1; }
+  .zimmer-an .zimmer-kopf { place-self: start; z-index: 2; width: 300px; padding-top: 8px; }
+  .zimmer-an .buehne { margin: 0; }
+  .zimmer-an .tafel { place-self: end; z-index: 2; width: 340px; margin-bottom: 20px; }
+  .zimmer-an .zimmer-knoepfe { place-self: end start; z-index: 2; margin: 0 0 20px; max-width: 340px; }
+  .zimmer-an .stand { flex-basis: 100%; margin: 0 0 6px 2px; order: -1; }
+  .zimmer-an .dinge { grid-area: 2 / 1; justify-content: center; margin-top: 18px; }
+  .zimmer h1 { font-size: 4rem; white-space: nowrap; }
+}
+
+/* ------------------------------------------------------------------ Druckansicht: daraus wird das PDF (werkzeug/pdf.cjs) */
+
+@page { size: A4; margin: 13mm 16mm 12mm 17mm; }
+@media print {
+  html, body { background: #fff !important; }
+  .nav, .footer, .pdf-zeile, .draft-note { display: none !important; }
+  .page { max-width: none; margin: 0; padding: 0; }
+  .blatt-schatten { filter: none; margin: 0; }
+  .blatt { --tinte: #14161a; --grau: #4d5158; padding: 0; background: none; clip-path: none; font-size: 10.7pt; line-height: 1.33; }
+  .blatt a { text-decoration: none; }
+  .blatt dd a, .blatt li a { text-decoration: underline; text-decoration-color: #d1932a; text-decoration-thickness: 0.8pt; }
+  .blatt .cv-kontakt a { text-decoration: none; }
+  .blatt h1 { font-size: 23pt; margin-bottom: 1mm; }
+  .blatt h2 { font-size: 11.6pt; margin: 4.6mm 0 1.9mm; padding-bottom: 0.7mm; border-bottom: 1.1pt solid #d1932a; break-after: avoid; }
+  .blatt h3 { font-size: 11pt; }
+  .cv-kopf { grid-template-columns: minmax(0, 1fr) 30mm; gap: 8mm; }
+  .cv-foto { border: 0; transform: none; }
+  .cv-titel { font-size: 13pt; }
+  .cv-kontakt { font-size: 10.7pt; padding-top: 2.4mm; gap: 0.3mm; }
+  .cv-kontakt div { grid-template-columns: 20mm minmax(0, 1fr); }
+  .cv-stelle { font-size: 11pt; }
+  .cv-zeit { font-size: 10.5pt; }
+  .cv-projekt { margin-top: 2.5mm; break-inside: avoid; }
+  .cv-projekt ul { padding: 0.5mm 0 0 5.2mm; }
+  .cv-projekt li { margin-bottom: 0.4mm; }
+  .blatt p.cv-davor { margin-top: 2.5mm; }
+  .cv-tabelle { grid-template-columns: 30mm minmax(0, 1fr); gap: 0.9mm 4mm; }
+  .cv-luft { row-gap: 2.1mm; }
+  .cv-liste { columns: 2; }
+  .cv-liste li { margin-bottom: 0; }
+  .neue-seite { break-before: page; }
+  .neue-seite h2 { margin-top: 0; }
+  .blatt p.cv-stand { margin-top: 5mm; font-size: 8.6pt; }
+  .nur-druck { display: grid !important; }
+}
+
+/* Fußzeile und Impressum */
+.footer a { color: inherit; }
+.footer a:hover, .footer a:focus-visible { color: var(--accent); }
+.seite-impressum .card h1 { margin-top: 0; }

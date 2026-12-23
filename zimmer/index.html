@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein Zimmer – Marcel Horstmann</title>
+  <meta name="description" content="Marcel Horstmanns Zimmer als isometrischer Pixel-Raum: Projekte und Hobbys zum Anklicken.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page page-zimmer">
+
+    <nav class="nav" aria-label="Seiten">
+      <a class="nav-link" href="/">Start</a>
+      <a class="nav-link" href="/lebenslauf/">Lebenslauf</a>
+      <a class="nav-link" href="/projekte/">Projekte</a>
+      <a class="nav-link" href="/zimmer/" aria-current="page">Zimmer</a>
+      <a class="nav-link" href="/blog/">Blog</a>
+    </nav>
+
+    <section class="zimmer" aria-labelledby="zimmer-titel">
+      <header class="zimmer-kopf">
+        <h1 id="zimmer-titel">Mein Zimmer</h1>
+        <p>Projekte und Hobbys zum Anklicken. Ein Klick auf den Boden, und ich laufe hin.</p>
+      </header>
+
+      <div class="buehne" id="buehne">
+        <canvas id="raum" role="img" aria-label="Isometrisches Pixel-Zimmer mit Marcel als Figur. Alle Dinge darin stehen auch als Knöpfe und Texte unter dem Bild."></canvas>
+        <div class="blase" id="blase" aria-hidden="true" hidden></div>
+        <div class="schild" id="schild" aria-hidden="true" hidden></div>
+      </div>
+      <img id="bogen" src="/zimmer/marcel.png" alt="" hidden>
+
+      <div class="zimmer-knoepfe">
+        <button type="button" class="ding-knopf" id="tanzen">Tanzen</button>
+        <button type="button" class="ding-knopf" id="umziehen">Umziehen</button>
+        <button type="button" class="ding-knopf" id="licht">Licht aus</button>
+        <span class="stand" id="stand" role="status"></span>
+      </div>
+
+      <div class="tafel" id="tafel" aria-live="polite">
+        <article data-ding="start" data-spruch="Hi! Klick dich einfach durch.">
+          <h2>Komm rein</h2>
+          <p>Zwölf Dinge in diesem Zimmer haben eine Geschichte, die meisten auch einen Link. Klick eins an, und ich gehe hin.</p>
+        </article>
+
+        <article data-ding="spieltisch" data-kurz="Spieltisch" data-spruch="Mindestens einer lügt hier.">
+          <h2>KI spielt Blood on the Clocktower</h2>
+          <p class="hinweis">Mit vorheriger schriftlicher Erlaubnis von The Pandemonium Institute; ohne sie verbieten die Nutzungsbedingungen Automatisierung und Mehrfachkonten.</p>
+          <p>Claude-Agenten spielen das Social-Deduction-Spiel in der offiziellen Online-App, und ein KI-Erzähler leitet die ganze Partie.</p>
+          <p class="wege"><a href="/botc/">Alle Videos</a></p>
+        </article>
+
+        <article data-ding="pinnwand" data-kurz="Pinnwand" data-spruch="Erst der Beleg, dann der Verdacht.">
+          <h2>Paper Trail</h2>
+          <p>Ein Ermittlungswerkzeug für Prüfer, allein gebaut beim BIG BERLIN HACK 2026. Es beschuldigt jemanden erst, wenn ein Beleg es beweist: 16 von 20 Verantwortlichen gefunden, keine Falschbeschuldigung.</p>
+          <p class="wege"><a href="https://www.youtube.com/watch?v=cNMWIujyPIc">Demo-Video</a> <a href="https://github.com/marcel-d12/paper-trail">Code auf GitHub</a></p>
+        </article>
+
+        <article data-ding="kopf" data-kurz="Kopfmodell" data-spruch="Einmal bitte A sagen.">
+          <h2>HNO erklärt</h2>
+          <p>Damit können HNO-Ärztinnen und -Ärzte ihren Patienten den Eingriff an einem 3D-Kopf zeigen: fünf Eingriffe, fünf Sprachen, Patienten- oder Fachsprache. Ein Prototyp, kein Medizinprodukt.</p>
+          <p class="wege"><a href="/hno/">Prototyp öffnen</a> <a href="https://github.com/marcel-d12/hno_tool">Code auf GitHub</a></p>
+        </article>
+
+        <article data-ding="wimmelbild" data-kurz="Wimmelbild" data-spruch="Aus demselben Baukasten wie dieses Zimmer.">
+          <h2>Wimmelbild</h2>
+          <p>Eine animierte Pixel-Welt, in der jede Figur, das Wetter und jedes Geräusch Code sind. Drei Szenen, Tagesabläufe in einer Zeitschleife und ein Suchspiel.</p>
+          <p class="wege"><a href="/wimmelbild/">Wimmelbild öffnen</a> <a href="https://github.com/marcel-d12/wimmelbild">Code auf GitHub</a></p>
+        </article>
+
+        <article data-ding="klavier" data-kurz="Klavier" data-spruch="Hier komponiert Claude.">
+          <h2>Kapellmeister</h2>
+          <p>Eine Kompositionswerkstatt: Claude schreibt klassische Musik als vollständige Partitur. Du markierst Takte und lässt sie überarbeiten, und eine Prüfung zeigt, was echte Musiker nicht spielen könnten.</p>
+          <p class="wege"><a href="/kapellmeister/">Prototyp öffnen</a></p>
+        </article>
+
+        <article data-ding="tafel" data-kurz="Tafel" data-spruch="Ein Vorzeichen war falsch.">
+          <h2>Physik</h2>
+          <p>Meine Masterarbeit handelt davon, wie sich schwere Quarks in heißer Materie ausbreiten. Drei Jahre später habe ich sie mit Claude noch einmal geprüft, Fehler inklusive.</p>
+          <p class="wege"><a href="/thesis/">Zur Seite über die Arbeit (Englisch)</a></p>
+        </article>
+
+        <article data-ding="rechner" data-kurz="Rechner" data-spruch="Hier entsteht das meiste davon.">
+          <h2>Werkstatt</h2>
+          <p>Fast alles in diesem Zimmer ist hier entstanden, in meiner Freizeit und mit Claude Code: Ich gebe die Richtung vor, Claude schreibt den größten Teil des Codes.</p>
+          <p class="wege"><a href="/projekte/">Alle Projekte</a> <a href="https://github.com/marcel-d12">GitHub</a></p>
+        </article>
+
+        <article data-ding="drucker" data-kurz="3D-Drucker" data-spruch="Dauert noch.">
+          <h2>3D-Druck</h2>
+          <p>Mein jüngstes Hobby, seit November 2026. Ich beschreibe Claude ein Teil, Claude konstruiert es, und der Drucker macht den Rest.</p>
+        </article>
+
+        <article data-ding="sport" data-kurz="Sportecke" data-spruch="Der Ausgleich zum Schreibtisch.">
+          <h2>CrossFit und Run Club</h2>
+          <p>Wenn ich nicht am Rechner sitze, findest du mich beim CrossFit oder im Run Club.</p>
+        </article>
+
+        <article data-ding="automat" data-kurz="Quiz-Automat" data-spruch="11.000 Fragen. Viel Glück.">
+          <h2>Brainrank</h2>
+          <p>Ein Wissensquiz im Browser: live eins gegen eins, mit Elo-Rangliste und rund 11.000 Fragen, die eine KI geschrieben hat.</p>
+          <p class="wege"><a href="https://brainrank.de">brainrank.de öffnen</a></p>
+        </article>
+
+        <article data-ding="regal" data-kurz="Bücherregal" data-spruch="Trisolaris, alle drei Bände.">
+          <h2>Bücherregal</h2>
+          <p>Am liebsten Science-Fiction und Dystopien: Trisolaris, 1984, Farm der Tiere. Was ich selbst schreibe, steht im Blog.</p>
+          <p class="wege"><a href="/blog/">Zum Blog</a></p>
+        </article>
+
+        <article data-ding="tuer" data-kurz="Tür" data-spruch="Moment, ich ziehe mich um.">
+          <h2>Zurück an die Arbeit</h2>
+          <p>Hinter dieser Tür liegt mein Lebenslauf in Kurzform.</p>
+          <p class="wege"><a href="/lebenslauf/">Lebenslauf öffnen</a></p>
+        </article>
+      </div>
+
+      <ul class="dinge" id="dinge" aria-label="Alles im Zimmer"></ul>
+    </section>
+
+    <footer class="footer">
+      <ul class="socials" aria-label="Kontakt">
+        <li><a class="chip" href="https://www.instagram.com/marcelh__98/" rel="me">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.35" fill="currentColor"/></svg>
+          Instagram</a></li>
+      </ul>
+      <p>© 2026 Marcel Horstmann · jedes Pixel per Code gezeichnet · <a href="/impressum/">Impressum und Datenschutz</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/zimmer/zimmer.js"></script>
+</body>
+</html>
