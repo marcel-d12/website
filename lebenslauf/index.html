@@ -25,15 +25,9 @@
       <a class="sprache" href="/en/cv/" hreflang="en" lang="en">English</a>
     </nav>
 
-    <aside class="pdf-zeile" aria-label="Ausführlicher Lebenslauf">
-      <p><strong>Das ist die Kurzfassung.</strong> <span>Den ausführlichen Lebenslauf schicke ich gern auf Anfrage, per Mail oder <a href="/kontakt/?anliegen=lebenslauf">über das Formular</a>.</span></p>
-      <a class="button" data-mail="lebenslauf" href="/impressum/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M2.5 5.5h19v13h-19z M2.8 6l9.2 7 9.2-7"/></svg>
-        Lebenslauf anfragen</a>
-    </aside>
+    <p class="cv-anfrage">Das ist die Kurzfassung. Den ausführlichen Lebenslauf schicke ich gern auf Anfrage, <a data-mail="lebenslauf" href="/impressum/">per Mail</a> oder <a href="/kontakt/?anliegen=lebenslauf">über das Formular</a>.</p>
 
-    <div class="blatt-schatten">
-    <article class="blatt" aria-labelledby="cv-name">
+    <article class="blatt cv-kurz" aria-labelledby="cv-name">
 
       <header class="cv-kopf">
         <div>
@@ -53,56 +47,62 @@
 
       <section aria-labelledby="cv-arbeit">
         <h2 id="cv-arbeit">Berufserfahrung</h2>
-        <div class="cv-stelle">
-          <p><strong>Consultant</strong> bei <a href="https://www.d-fine.com/">d-fine GmbH</a>, remote aus Jena</p>
-          <p class="cv-zeit">seit 2023</p>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>Consultant</strong>, <a href="https://www.d-fine.com/">d-fine GmbH</a></p>
+            <p class="cv-zeit">seit 2023</p>
+          </div>
+          <p>Daten-, Software- und Regulatorikprojekte für die Finanzbranche, von der Entwicklung bis zum Testmanagement.</p>
         </div>
-        <p>Daten-, Software- und Regulatorikprojekte für die Finanzbranche, in wechselnden Rollen von der Entwicklung bis zum Testmanagement. KI gehört jeden Tag dazu:</p>
-        <ul class="cv-punkte">
-          <li><strong>KI-Agenten im Einsatz:</strong> agentische Workflows, die Testdaten erzeugen, Ergebnisse auswerten und Dokumentation entwerfen</li>
-          <li><strong>Evaluation (Evals):</strong> Teststrategie, Quality Gates und Ursachenanalyse für KI-gestützte Systeme, mit Nachweisen, die einer Prüfung standhalten</li>
-          <li><strong>Der Mensch entscheidet:</strong> Was KI erstellt, prüfen Fachleute, bevor sich jemand darauf verlässt</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="cv-ki">
-        <h2 id="cv-ki">Eigene KI-Projekte</h2>
-        <dl class="cv-tabelle cv-luft">
-          <dt>Paper Trail</dt>
-          <dd>Ermittlungswerkzeug für Prüfer, allein in zwei Tagen gebaut beim BIG BERLIN HACK 2026. Es nennt erst dann einen Namen, wenn ein Beleg es beweist: 16 von 20 Personen gefunden, keine Falschbeschuldigung. <a href="https://github.com/marcel-d12/paper-trail">Code</a>, <a href="https://youtu.be/cNMWIujyPIc">Demo-Video</a></dd>
-          <dt>HNO erklärt</dt>
-          <dd>Prototyp, mit dem HNO-Ärzte Patienten ihren Eingriff am 3D-Kopf zeigen können: fünf animierte Eingriffe, fünf Sprachen, Patienten- oder Fachsprache. <a href="/hno/">Prototyp</a>, <a href="https://github.com/marcel-d12/hno_tool">Code</a></dd>
-          <dt>KI spielt Blood on the Clocktower</dt>
-          <dd>Acht bis zehn Claude-Agenten spielen das Deduktionsspiel in der offiziellen Web-App, mit vorheriger schriftlicher Erlaubnis des Verlags. 14 Partien, 11 davon bis zum Ende gespielt. <a href="/botc/">Videos</a></dd>
-          <dt>Persönliches <span class="nowrap">KI-System</span></dt>
-          <dd>Mein Assistent für Mail, Kalender und Ziele, täglich im Einsatz. Mails gehen erst nach meiner Freigabe raus.</dd>
-          <dt>Mehr davon</dt>
-          <dd><a href="/projekte/">Alle Projekte</a></dd>
-        </dl>
       </section>
 
       <section aria-labelledby="cv-kenntnisse">
         <h2 id="cv-kenntnisse">Kenntnisse</h2>
-        <dl class="cv-tabelle">
-          <dt>KI</dt>
-          <dd>Agentische Entwicklung mit Claude Code (Agenten, Skills, Hooks, MCP), LLM-Integration per API, Evaluation, Schutz vor Prompt Injection</dd>
-          <dt>Entwicklung</dt>
-          <dd>Python, SQL, PySpark, JavaScript; Tests und CI/CD</dd>
-          <dt>Plattformen</dt>
-          <dd>Databricks, Palantir Foundry und Google Cloud (alle zertifiziert), Azure, Cloudflare Workers, ClickHouse, PostgreSQL</dd>
-          <dt>Fachlich</dt>
-          <dd>Bankenregulatorik, Geldwäscheprävention, Wertpapiere</dd>
+        <dl class="cv-felder">
+          <div><dt>KI und Agenten</dt><dd>Tägliche Arbeit mit KI-Agenten (Claude Code, MCP), LLM-Integration per API, Schutz vor Prompt Injection</dd></div>
+          <div><dt>Evaluation und Test</dt><dd>Evals, Teststrategie, automatisierte Tests, Ursachenanalyse, nachvollziehbare Dokumentation</dd></div>
+          <div><dt>Data Engineering</dt><dd>Python, SQL, PySpark, Datenmodellierung, ETL-Pipelines, Schnittstellen</dd></div>
+          <div><dt>Softwareentwicklung</dt><dd>JavaScript, Java, C++, Git, CI/CD, Docker</dd></div>
+          <div><dt>Plattformen</dt><dd>Databricks, Palantir Foundry, Google Cloud, Azure, PostgreSQL, ClickHouse</dd></div>
+          <div><dt>Beratung</dt><dd>Anforderungsanalyse, Fachkonzepte, verständliche Aufbereitung von Ergebnissen, Arbeit in Scrum-Teams</dd></div>
         </dl>
+      </section>
+
+      <section aria-labelledby="cv-ki">
+        <h2 id="cv-ki">Eigene KI-Projekte</h2>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>Paper Trail</strong></p>
+            <p class="cv-dazu">Ermittlungswerkzeug für Prüfer, allein gebaut beim BIG BERLIN HACK 2026</p>
+            <p class="cv-links"><a href="https://github.com/marcel-d12/paper-trail">Code</a>, <a href="https://youtu.be/cNMWIujyPIc">Demo-Video</a></p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>HNO erklärt</strong></p>
+            <p class="cv-dazu">Zeigt Patienten ihren HNO-Eingriff am 3D-Kopf, in fünf Sprachen</p>
+            <p class="cv-links"><a href="/hno/">Prototyp</a>, <a href="https://github.com/marcel-d12/hno_tool">Code</a></p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>KI spielt Blood on the Clocktower</strong></p>
+            <p class="cv-dazu">Claude-Agenten spielen das Deduktionsspiel, mit schriftlicher Erlaubnis des Verlags</p>
+            <p class="cv-links"><a href="/botc/">Videos</a></p>
+          </div>
+          <p class="cv-mehr"><a href="/projekte/">Alle Projekte</a></p>
+        </div>
       </section>
 
       <section aria-labelledby="cv-ausbildung">
         <h2 id="cv-ausbildung">Ausbildung</h2>
-        <dl class="cv-tabelle">
-          <dt>2020 – 2023</dt>
-          <dd>M. Sc. Physik, Universität Heidelberg, Schwerpunkt theoretische Teilchenphysik. Masterarbeit: <a href="/thesis/" hreflang="en">The Heavy Quark Diffusion Coefficient in Functional QCD</a></dd>
-          <dt>2017 – 2020</dt>
-          <dd>B. Sc. Physik, Friedrich-Schiller-Universität Jena</dd>
-        </dl>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>M. Sc. Physik</strong>, Universität Heidelberg</p>
+            <p class="cv-zeit">2020 – 2023</p>
+            <p class="cv-dazu">Schwerpunkt theoretische Teilchenphysik. Masterarbeit: <a href="/thesis/" hreflang="en">The Heavy Quark Diffusion Coefficient in Functional QCD</a></p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>B. Sc. Physik</strong>, Friedrich-Schiller-Universität Jena</p>
+            <p class="cv-zeit">2017 – 2020</p>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="cv-zertifikate">
@@ -118,17 +118,20 @@
 
       <section aria-labelledby="cv-engagement">
         <h2 id="cv-engagement">Engagement</h2>
-        <dl class="cv-tabelle">
-          <dt>seit 2026</dt>
-          <dd>Jena Digital e. V., persönliches Mitglied</dd>
-          <dt>2018 – 2020</dt>
-          <dd>Studierendenrat der Universität Jena, Leiter Referat Inneres</dd>
-        </dl>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>Jena Digital e. V.</strong>, persönliches Mitglied</p>
+            <p class="cv-zeit">seit 2026</p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>Studierendenrat der Universität Jena</strong>, Leiter Referat Inneres</p>
+            <p class="cv-zeit">2018 – 2020</p>
+          </div>
+        </div>
       </section>
 
       <p class="cv-stand">Stand Dezember 2026</p>
     </article>
-    </div>
 
     <footer class="footer">
       <p>© 2026 Marcel Horstmann · aus Papier, Pixeln und Code · <a href="/impressum/">Impressum und Datenschutz</a></p>

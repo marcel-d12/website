@@ -605,7 +605,7 @@ a.bild:hover img { filter: brightness(1.08); }
 .article code { background: var(--paper-2); padding: 1px 5px; font-size: 0.92em; }
 .card p.article-back { margin-top: 30px; }
 
-/* Lebenslauf: ein helles Blatt auf dem dunklen Tisch. Dieselbe Seite ergibt gedruckt das PDF (siehe ganz unten). */
+/* Lebenslauf: ein weißes Blatt, bewusst schlicht (Marcel 23.12.2026). Aus dem ausführlichen in privat/ entsteht gedruckt das PDF (siehe ganz unten). */
 .seite-cv .page { max-width: 900px; }
 .pdf-zeile {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
@@ -616,24 +616,24 @@ a.bild:hover img { filter: brightness(1.08); }
 .pdf-zeile span { color: var(--ink-soft); }
 .button svg { width: 1.05em; height: 1.05em; margin-right: 6px; vertical-align: -0.12em; }
 
-.blatt-schatten { filter: drop-shadow(5px 7px 0 var(--shadow)); margin-bottom: 36px; }
+.cv-anfrage { margin: 0 0 18px; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 .blatt {
-  --tinte: #1f2228; --grau: #5d6169;
+  --tinte: #1f2228; --grau: #5d6169; --linie: #d9d8d3;
+  margin-bottom: 36px;
   padding: clamp(26px, 6vw, 54px) clamp(20px, 6vw, 58px) clamp(26px, 5vw, 44px);
-  background: #fbfaf7; background-image: var(--grain); color: var(--tinte); font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.09rem; line-height: 1.5;
-  clip-path: polygon(0.3% 5px, 34% 0, 68% 4px, 99.7% 0, 100% 26%, 99.6% 58%, 100% calc(100% - 6px), 61% 100%, 27% calc(100% - 5px), 0 100%, 0.4% 63%, 0 31%);
+  background: #fff; box-shadow: 0 2px 16px var(--shadow); color: var(--tinte); font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1.09rem; line-height: 1.5;
 }
-.blatt a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.blatt a:hover { background: #fbe3ad; }
+.blatt a { color: inherit; text-decoration-color: #a3a29c; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.blatt a:hover { text-decoration-color: currentColor; }
 .blatt a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .blatt p, .blatt ul, .blatt dl, .blatt dd { margin: 0; }
 .blatt p, .blatt li, .blatt dd { text-wrap: pretty; }
-.blatt h1 { font-size: clamp(2rem, 6.4vw, 2.9rem); margin: 0 0 6px; }
-.blatt h2 { font-size: 1.35rem; margin: 34px 0 14px; padding-bottom: 5px; border-bottom: 3px solid var(--accent); }
+.blatt h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 0 0 6px; }
+.blatt h2 { font-size: 1.25rem; margin: 34px 0 14px; padding-bottom: 5px; border-bottom: 1px solid var(--linie); }
 .blatt h3 { font-family: inherit; font-size: 1.14rem; font-weight: 700; line-height: 1.3; letter-spacing: 0; margin: 0; }
 
 .cv-kopf { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 20px 34px; align-items: start; }
-.cv-foto { display: block; width: 100%; height: auto; border: 6px solid #fffdf6; transform: rotate(1.4deg); }
+.cv-foto { display: block; width: 100%; height: auto; }
 .cv-titel { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
 .cv-unter { color: var(--grau); }
 .cv-kontakt { display: grid; gap: 3px; padding-top: 16px; font-size: 0.98rem; }
@@ -645,9 +645,6 @@ a.bild:hover img { filter: brightness(1.08); }
 .cv-stelle { font-size: 1.06rem; }
 .cv-zeit { color: var(--grau); font-style: italic; white-space: nowrap; font-size: 0.97rem; }
 .cv-hinweis { font-style: italic; color: var(--grau); }
-.blatt .cv-punkte { margin-top: 6px; padding-left: 1.15em; }
-.cv-punkte li { margin-bottom: 4px; }
-.cv-punkte li::marker { color: #b98a2f; }
 .cv-projekt { margin-top: 18px; }
 .cv-rolle { grid-column: 1 / -1; color: var(--grau); font-style: italic; }
 .cv-projekt ul { grid-column: 1 / -1; padding: 5px 0 0 1.15em; }
@@ -663,6 +660,20 @@ a.bild:hover img { filter: brightness(1.08); }
 .cv-liste { columns: 2; column-gap: 34px; }
 .cv-liste li { break-inside: avoid; margin-bottom: 3px; }
 .blatt p.cv-stand { margin-top: 30px; color: var(--grau); font-size: 0.9rem; }
+
+/* Öffentliche Kurzfassung: Überschrift links, Inhalt rechts, dazwischen nur feine Linien */
+.cv-kurz section { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); gap: 0 28px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--linie); }
+.cv-kurz .cv-kopf + section { margin-top: 30px; }
+.cv-kurz h2 { margin: 0; padding: 0; border: 0; font: inherit; font-weight: 700; letter-spacing: 0; }
+.cv-kurz .cv-stelle { font-size: inherit; }
+.cv-kurz .cv-stelle + .cv-stelle { margin-top: 12px; }
+.cv-kurz .cv-zeit { font-size: inherit; font-style: normal; }
+.cv-dazu { grid-column: 1 / -1; }
+.cv-links { grid-column: 2; grid-row: 1; }
+.blatt p.cv-mehr { margin-top: 12px; }
+.cv-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 30px; }
+.cv-felder dt { font-weight: 700; }
+.cv-kurz .cv-liste { columns: 1; }
 .nur-druck { display: none !important; }
 
 @media (max-width: 640px) {
@@ -671,7 +682,7 @@ a.bild:hover img { filter: brightness(1.08); }
   .cv-kopf { grid-template-columns: minmax(0, 1fr) 92px; gap: 14px 16px; }
   .cv-kopf > div { display: contents; }
   .cv-kopf h1, .cv-kopf .cv-titel, .cv-kopf .cv-unter, .cv-kopf .cv-kontakt { grid-column: 1; }
-  .cv-foto { grid-column: 2; grid-row: 1 / 4; border-width: 4px; }
+  .cv-foto { grid-column: 2; grid-row: 1 / 4; }
   .cv-kopf { row-gap: 0; }
   .cv-kopf .cv-kontakt { grid-column: 1 / -1; }
   .cv-titel { font-size: 1.08rem; }
@@ -680,6 +691,10 @@ a.bild:hover img { filter: brightness(1.08); }
   .cv-tabelle dd { margin-bottom: 10px; }
   .cv-luft dd { margin-bottom: 16px; }
   .cv-liste { columns: 1; }
+  .cv-kurz section { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cv-kurz h2 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .cv-links { grid-column: 1; grid-row: auto; }
+  .cv-felder { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 
 @media (max-width: 600px) {
@@ -868,10 +883,9 @@ html:not(.zimmer-an) .tafel { margin-top: 18px; }
 @page { size: A4; margin: 13mm 16mm 12mm 17mm; }
 @media print {
   html, body { background: #fff !important; }
-  .nav, .footer, .pdf-zeile, .draft-note { display: none !important; }
+  .nav, .footer, .pdf-zeile, .cv-anfrage, .draft-note { display: none !important; }
   .page { max-width: none; margin: 0; padding: 0; }
-  .blatt-schatten { filter: none; margin: 0; }
-  .blatt { --tinte: #14161a; --grau: #4d5158; padding: 0; background: none; clip-path: none; font-size: 10.7pt; line-height: 1.33; }
+  .blatt { --tinte: #14161a; --grau: #4d5158; margin: 0; padding: 0; background: none; box-shadow: none; font-size: 10.7pt; line-height: 1.33; }
   .blatt a { text-decoration: none; }
   .blatt dd a, .blatt li a { text-decoration: underline; text-decoration-color: #d1932a; text-decoration-thickness: 0.8pt; }
   .blatt .cv-kontakt a { text-decoration: none; }
@@ -879,7 +893,6 @@ html:not(.zimmer-an) .tafel { margin-top: 18px; }
   .blatt h2 { font-size: 11.6pt; margin: 4.6mm 0 1.9mm; padding-bottom: 0.7mm; border-bottom: 1.1pt solid #d1932a; break-after: avoid; }
   .blatt h3 { font-size: 11pt; }
   .cv-kopf { grid-template-columns: minmax(0, 1fr) 30mm; gap: 8mm; }
-  .cv-foto { border: 0; transform: none; }
   .cv-titel { font-size: 13pt; }
   .cv-kontakt { font-size: 10.7pt; padding-top: 2.4mm; gap: 0.3mm; }
   .cv-kontakt div { grid-template-columns: 20mm minmax(0, 1fr); }
@@ -896,6 +909,14 @@ html:not(.zimmer-an) .tafel { margin-top: 18px; }
   .neue-seite { break-before: page; }
   .neue-seite h2 { margin-top: 0; }
   .blatt p.cv-stand { margin-top: 5mm; font-size: 8.6pt; }
+  .cv-kurz { font-size: 10pt; line-height: 1.28; }
+  .cv-kurz section, .cv-kurz .cv-kopf + section { grid-template-columns: 32mm minmax(0, 1fr); gap: 0 6mm; margin-top: 2.8mm; padding-top: 2.6mm; break-inside: avoid; }
+  .cv-kurz h2 { margin: 0; padding: 0; border: 0; font-size: inherit; }
+  .cv-kurz .cv-stelle, .cv-kurz .cv-zeit, .cv-kurz .cv-kontakt { font-size: inherit; }
+  .cv-kurz .cv-stelle + .cv-stelle { margin-top: 1.4mm; }
+  .cv-kurz p.cv-mehr { display: none; }
+  .cv-kurz p.cv-stand { margin-top: 3mm; }
+  .cv-felder { gap: 1.8mm 6mm; }
   .nur-druck { display: grid !important; }
 }
 
