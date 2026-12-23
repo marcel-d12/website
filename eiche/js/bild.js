@@ -35,10 +35,13 @@ const Bild = (() => {
   // X, Y in Szenenpixeln (wie scr() sie liefert), d = Tiefe
   function dot(X, Y, d, c, a = 1) { X = (X | 0) - camX; Y = (Y | 0) - camY; if (X < 0 || Y < 0 || X >= vw || Y >= vh) return; const i = Y * vw + X; if (d < zb[i]) return; if (a >= 1) { buf[i] = 0xff000000 | (c & 255) << 16 | (c & 0xff00) | c >> 16 & 255; return; } const o = buf[i], b = 1 - a; buf[i] = 0xff000000 | ((o >> 16 & 255) * b + (c & 255) * a) << 16 | ((o >> 8 & 255) * b + (c >> 8 & 255) * a) << 8 | ((o & 255) * b + (c >> 16 & 255) * a); }
   function add(X, Y, c, a, d) { X = (X | 0) - camX; Y = (Y | 0) - camY; if (X < 0 || Y < 0 || X >= vw || Y >= vh) return; const i = Y * vw + X; if (d !== undefined && d < zb[i]) return; const o = buf[i], r = (o & 255) + (c >> 16 & 255) * a, g = (o >> 8 & 255) + (c >> 8 & 255) * a, b = (o >> 16 & 255) + (c & 255) * a; buf[i] = 0xff000000 | (b > 255 ? 255 : b) << 16 | (g > 255 ? 255 : g) << 8 | (r > 255 ? 255 : r); }
-  const KERN = {}, kern = r => KERN[r] || (KERN[r] = (() => { const l = []; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const d = Math.hypot(i, j) / (r + .5); if (d < 1) l.push(i, j, r > 20 ? (1 - d) * (1 - d) : Math.ceil((1 - d) * (1 - d) * 5) / 5); } return new Float32Array(l); })());
-  function glow(X, Y, r, c, a, d = -32768) { X = Math.round(X) - camX; Y = Math.round(Y) - camY; r = Math.round(r); if (X + r < 0 || X - r > vw || Y + r < 0 || Y - r > vh) return; const l = kern(r), cr = (c >> 16 & 255) * a, cg = (c >> 8 & 255) * a, cb = (c & 255) * a; for (let n = 0; n < l.length; n += 3) { const x = X + l[n], y = Y + l[n + 1]; if (x < 0 || y < 0 || x >= vw || y >= vh) continue; const i = y * vw + x; if (d < zb[i]) continue; const k = l[n + 2], o = buf[i], R = (o & 255) + cr * k, G = (o >> 8 & 255) + cg * k, B = (o >> 16 & 255) + cb * k; buf[i] = 0xff000000 | (B > 255 ? 255 : B) << 16 | (G > 255 ? 255 : G) << 8 | (R > 255 ? 255 : R); } }
+  const KERN = {}, kern = r => KERN[r] || (KERN[r] = (() => { const l = []; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const d = Math.hypot(i, j) / (r + .5); if (d < 1) l.push([i, j, r > 20 ? (1 - d) * (1 - d) : Math.ceil((1 - d) * (1 - d) * 5) / 5]); } return new Float32Array(l.sort((a, b) => b[2] - a[2]).flat()); })());      // hellste Punkte zuerst, damit schwacher Schein früh aufhören kann
+  function glow(X, Y, r, c, a, d = -32768) { X = Math.round(X) - camX; Y = Math.round(Y) - camY; r = Math.round(r); if (X + r < 0 || X - r > vw || Y + r < 0 || Y - r > vh) return; const l = kern(r), cr = (c >> 16 & 255) * a, cg = (c >> 8 & 255) * a, cb = (c & 255) * a, aus = 1 / Math.max(cr, cg, cb, .01), drin = X - r >= 0 && Y - r >= 0 && X + r < vw && Y + r < vh; for (let n = 0; n < l.length; n += 3) { const k = l[n + 2]; if (k < aus) break; const x = X + l[n], y = Y + l[n + 1]; if (!drin && (x < 0 || y < 0 || x >= vw || y >= vh)) continue; const i = y * vw + x; if (d < zb[i]) continue; const o = buf[i], R = (o & 255) + cr * k, G = (o >> 8 & 255) + cg * k, B = (o >> 16 & 255) + cb * k; buf[i] = 0xff000000 | (B > 255 ? 255 : B) << 16 | (G > 255 ? 255 : G) << 8 | (R > 255 ? 255 : R); } }
   function schatten(x, y, z, rx, a = .3) { const T = Licht.T, sx = T.son[0] > .05 ? klemm((T.min - 780) / 500, -1, 1) * 9 : 0, X = Math.round((x - y) * 32) + OX - camX + sx, Y = Math.round((x + y) * 16 - z) + OY - camY, ry = rx * .42, d0 = Math.round(48 * (x + y) + z); for (let j = -ry | 0; j <= ry; j++) for (let i = -rx | 0; i <= rx; i++) { if (i * i / rx / rx + j * j / ry / ry > 1) continue; const u = X + i | 0, v = Y + j; if (u < 0 || v < 0 || u >= vw || v >= vh) continue; const q = v * vw + u; if (Math.abs(zb[q] - d0 - j * 3) > 14) continue; const o = buf[q], k = 1 - a; buf[q] = 0xff000000 | (o >> 16 & 255) * k << 16 | (o >> 8 & 255) * k << 8 | (o & 255) * k; } }
-  const P = { scr, blit, dot, add, glow, schatten, hash, mix, mul, get dt() { return dt; }, get zeit() { return zeit; }, get blick() { return { x: camX, y: camY, w: vw, h: vh }; }, tiefe: (X, Y) => { X = (X | 0) - camX; Y = (Y | 0) - camY; return X < 0 || Y < 0 || X >= vw || Y >= vh ? 32000 : zb[Y * vw + X]; }, get T() { return T; } };
+  function wurf(pts, a) {                                 // Schlagschatten: Liste aus X, Y, Tiefe, alles in einer Farbe
+    const m = a * 256 | 0, o = 256 - m, r = 0x14 * m, g = 0x1c * m, b = 0x30 * m; for (let n = 0; n < pts.length; n += 3) { const X = pts[n] - camX, Y = pts[n + 1] - camY; if (X < 0 || Y < 0 || X >= vw || Y >= vh) continue; const i = Y * vw + X; if (pts[n + 2] < zb[i]) continue; const c = buf[i]; buf[i] = 0xff000000 | (c >> 16 & 255) * o + b >> 8 << 16 | (c >> 8 & 255) * o + g >> 8 << 8 | (c & 255) * o + r >> 8; }
+  }
+  const P = { scr, blit, wurf, get buf() { return buf; }, get zb() { return zb; }, dot, add, glow, schatten, hash, mix, mul, get dt() { return dt; }, get zeit() { return zeit; }, get blick() { return { x: camX, y: camY, w: vw, h: vh }; }, tiefe: (X, Y) => { X = (X | 0) - camX; Y = (Y | 0) - camY; return X < 0 || Y < 0 || X >= vw || Y >= vh ? 32000 : zb[Y * vw + X]; }, get T() { return T; } };
 
   /* ---------- Kamera ---------- */
   function masse() {
@@ -46,9 +49,10 @@ const Bild = (() => {
     const w = Math.min(W, Math.ceil(bw * dpr / scale)), h = Math.min(H, Math.ceil(bh * dpr / scale)); if (w !== vw || h !== vh) { vw = w; vh = h; cv.width = vw; cv.height = vh; img = cx.createImageData(vw, vh); buf = new Uint32Array(img.data.buffer); zb = new Int16Array(vw * vh); } cv.style.width = vw * scale / dpr + 'px'; cv.style.height = vh * scale / dpr + 'px';
   }
   function kamera(dt) {
-    if (Kamera.folgt) { const s = Buch.zustand(Kamera.folgt, Uhr.tag, Uhr.t); if (!s.versteckt) { const q = scr(s.x, s.y, s.z + 50); Kamera.ziel = { x: q[0], y: q[1] + Math.min(60, vh * .08) + (Kamera.tiefer || 0) }; } }
+    let halt = null; if (Kamera.folgt) { const s = Buch.zustand(Kamera.folgt, Uhr.tag, Uhr.t); if (!s.versteckt) { halt = [(s.x - s.y) * 32 + OX, (s.x + s.y) * 16 - s.z + OY]; const q = scr(s.x, s.y, s.z + 50); Kamera.ziel = { x: q[0], y: q[1] + Math.min(60, vh * .08) + (Kamera.tiefer || 0) }; } }
     if (Kamera.ziel) { const k = Uhr.sprung && Kamera.folgt ? 1 : 1 - Math.exp(-dt * (Kamera.folgt ? 5 : 4)); Kamera.x += (Kamera.ziel.x - Kamera.x) * k; Kamera.y += (Kamera.ziel.y - Kamera.y) * k; if (!Kamera.folgt && Math.hypot(Kamera.ziel.x - Kamera.x, Kamera.ziel.y - Kamera.y) < 1) Kamera.ziel = null; }
     Kamera.x = klemm(Kamera.x, vw / 2, W - vw / 2); Kamera.y = klemm(Kamera.y, vh / 2, H - vh / 2); camX = Math.round(Kamera.x - vw / 2); camY = Math.round(Kamera.y - vh / 2);
+    if (halt) { camX = klemm(Math.round(halt[0]) - Math.round(halt[0] - Kamera.x + vw / 2), 0, W - vw); camY = klemm(Math.round(halt[1]) - Math.round(halt[1] - Kamera.y + vh / 2), 0, H - vh); }      // beim Verfolgen im Takt der Figur runden, sonst zittert sie um einen Punkt
   }
   const zuSzene = (px, py) => [px * dpr / scale + camX, py * dpr / scale + camY], zuSchirm = (X, Y) => [(X - camX) * scale / dpr, (Y - camY) * scale / dpr];
 
@@ -56,11 +60,11 @@ const Bild = (() => {
   const gemeldet = new Set(), sicher = (was, fn) => { try { return fn(); } catch (e) { if (!gemeldet.has(was)) { gemeldet.add(was); console.error(was + ': ' + e.stack); } return null; } };
 
   /* ---------- ein Bild ---------- */
-  let T = { tag: 0, min: 300, t: 0, w: Wetter.at(0, 300) };
+  const FERN = 480; let T = { tag: 0, min: 300, t: 0, w: Wetter.at(0, 300) };
   function grund() {                                      // Standbild mit wiegendem Laub und bewegtem Wasser
-    const lit = Licht.lit, wind = T.w.wind, amp = wind > .6 ? 2 : 1;
+    const lit = Licht.lit, wind = T.w.wind, amp = wind > .6 ? 2 : 1, w1 = zeit * .9 + Wetter.lauf * 1.8, w2 = (zeit * .6 + Wetter.lauf) * 2.3;
     for (let y = 0; y < vh; y++) { const s = (y + camY) * W + camX, o = y * vw; buf.set(lit.subarray(s, s + vw), o); zb.set(dep.subarray(s, s + vw), o); }
-    for (let y = 0; y < vh; y++) { const Y = y + camY, l = laub[Y]; if (!l) continue; const s = Y * W, o = y * vw - camX; for (let q = 0; q < l.length; q += 2) { let a = l[q], b = l[q + 1]; if (b <= camX || a >= camX + vw) continue; const v = Math.sin(zeit * (.9 + wind * 1.8) + a * .013 + Y * .021) + Math.sin(zeit * 2.3 * (.6 + wind) + Y * .09 + a * .03) * .5, k = Math.round(v * (.35 + wind * .9) * amp * .8); if (!k) continue; a = Math.max(a, camX, camX - k); b = Math.min(b, camX + vw, camX + vw - k); const u = Math.max(a, l[q] + k), v2 = Math.min(b, l[q + 1] + k); for (let x = a; x < u; x++) buf[o + x] = lit[s + l[q]]; if (v2 > u) buf.set(lit.subarray(s + u - k, s + v2 - k), o + u); for (let x = Math.max(v2, a); x < b; x++) buf[o + x] = lit[s + l[q + 1] - 1]; } }
+    for (let y = 0; y < vh; y++) { const Y = y + camY, l = laub[Y]; if (!l) continue; const s = Y * W, o = y * vw - camX; for (let q = 0; q < l.length; q += 2) { let a = l[q], b = l[q + 1]; if (b <= camX || a >= camX + vw) continue; const v = Math.sin(w1 + a * .013 + Y * .021) + Math.sin(w2 + Y * .09 + a * .03) * .5, k = Math.round(v * (.35 + wind * .9) * amp * .8); if (!k) continue; a = Math.max(a, camX, camX - k); b = Math.min(b, camX + vw, camX + vw - k); const u = Math.max(a, l[q] + k), v2 = Math.min(b, l[q + 1] + k); for (let x = a; x < u; x++) buf[o + x] = lit[s + l[q]]; if (v2 > u) buf.set(lit.subarray(s + u - k, s + v2 - k), o + u); for (let x = Math.max(v2, a); x < b; x++) buf[o + x] = lit[s + l[q + 1] - 1]; } }
   }
   // Figuren: Menschen kommen aus Leute, alles andere aus Wesen[art]. Ergebnis: Liste von { s: Sprite, x, y, z, bias }
   function koerper(f, z) {
@@ -75,7 +79,9 @@ const Bild = (() => {
   }
   function render() {
     grund(); liste = [];
-    for (const d of Ding.alle) { if (d.wann && !sicher('Ding ' + d.id, () => d.wann(T))) continue; const s = typeof d.bild === 'function' ? sicher('Ding ' + d.id, () => d.bild(T, d)) : d.bild, x = typeof d.x === 'function' ? d.x(T) : d.x, y = typeof d.y === 'function' ? d.y(T) : d.y, z = typeof d.z === 'function' ? d.z(T) : d.z || 0; if (s && s.w && sichtbar(s, x, y, z)) liste.push({ s, x, y, z, bias: d.bias || 0, ding: d, L: d.schein ? [1, 1, 1] : d.licht ? d.licht(T) : null, flach: d.boden }); }
+    for (const d of Ding.alle) {
+      if (d.wann && !sicher('Ding ' + d.id, () => d.wann(T))) continue; const x = typeof d.x === 'function' ? d.x(T) : d.x, y = typeof d.y === 'function' ? d.y(T) : d.y, z = typeof d.z === 'function' ? d.z(T) : d.z || 0, X = (x - y) * 32 + OX - camX, Y = (x + y) * 16 - z + OY - camY; if (X < -FERN || Y < -FERN || X > vw + FERN || Y > vh + FERN) continue;      // weit außerhalb: gar nicht erst zeichnen lassen
+      const s = typeof d.bild === 'function' ? sicher('Ding ' + d.id, () => d.bild(T, d)) : d.bild; if (s && s.w && sichtbar(s, x, y, z)) liste.push({ s, x, y, z, bias: d.bias || 0, ding: d, L: d.schein ? [1, 1, 1] : d.licht ? d.licht(T) : null, flach: d.boden }); }
     liste.sort((a, b) => (b.flach ? 1 : 0) - (a.flach ? 1 : 0)); const figs = [];
     for (const id of Buch.folge) { const f = Buch.figuren[id]; if (f.art === 'stimme') continue; const z = sicher('Figur ' + id, () => Buch.zustand(id, Uhr.tag, Uhr.t)); if (!z || z.versteckt) continue; const q = scr(z.x, z.y, z.z); if (q[0] < camX - 90 || q[0] > camX + vw + 90 || q[1] < camY - 60 || q[1] > camY + vh + 130) continue; const k = sicher('Bild von ' + id, () => koerper(f, z)); if (k) figs.push({ f, z, k }); }
     figs.sort((a, b) => (a.z.pose === 'getragen' ? 1 : 0) - (b.z.pose === 'getragen' ? 1 : 0));      // getragene Kinder nach ihren Trägern
@@ -84,7 +90,7 @@ const Bild = (() => {
     for (const e of figs) { const L = Licht.bei(e.z.x, e.z.y, e.z.z); for (const k of e.k) { blit(k.s, k.x, k.y, k.z, k.schein ? [1, 1, 1] : L, k.bias || 0, Kamera.folgt === e.f.id); liste.push({ s: k.s, x: k.x, y: k.y, z: k.z, bias: k.bias || 0, fig: e.f }); } }
     for (const d of Ding.alle) if (d.effekt && (!d.wann || d.wann(T))) sicher('Effekt ' + d.id, () => d.effekt(T, P));
     for (const e of figs) if (e.z.effekt) sicher('Effekt ' + e.f.id, () => e.z.effekt(T, P, e.z));
-    for (const n of ['Himmel', 'Wasser', 'Luft']) { const g = Szene.da(n); if (g && g.zeichnen) sicher(n, () => g.zeichnen(T, P)); }
+    for (const n of ['Himmel', 'Wasser', 'Luft', 'Lichtspiel']) { const g = Szene.da(n); if (g && g.zeichnen) sicher(n, () => g.zeichnen(T, P)); }
     // Lampenschein und Lichterketten
     for (const h of Kit.halos) { const p = h.p * Licht.helligkeit(h.g); if (p < .02) continue; const [X, Y, d] = scr(h.x, h.y, h.z); glow(X, Y, h.r, h.c, p * .8 * (h.g === 'feuer' || h.g === 'kerze' ? .85 + .15 * Math.sin(zeit * 9 + h.x * 5) : 1), d - 40); }
     for (const b of Kit.bulbs) { const p = Licht.helligkeit(b.g); const [X, Y, d] = scr(b.x, b.y, b.z); if (X < camX - 5 || Y < camY - 5 || X > camX + vw + 5 || Y > camY + vh + 5) continue; if (p < .05) { dot(X, Y, d + 12, mul(b.c, .45)); continue; } const k = p * (.78 + .22 * Math.sin(zeit * 1.7 + b.p)); dot(X, Y, d + 12, mix(b.c, 0xffffff, .55), k); dot(X + 1, Y, d + 12, b.c, k); glow(X, Y, b.s > 1.2 ? 5 : 4, b.c, .34 * k, d - 10); }
@@ -101,14 +107,14 @@ const Bild = (() => {
 
   /* ---------- Ablauf ---------- */
   const hoerer = []; const beiBild = fn => hoerer.push(fn);
-  let last = 0, rechnen = null, mess = [], traege = 0;
+  let last = 0, rechnen = null, mess = [], traege = 12, flott = 0;
   function frame(ts) {
-    requestAnimationFrame(frame); if (!bereit || ts - last < Math.max(30, traege * 1.3)) return;      // langsame Geräte bekommen etwas weniger Bilder, damit Tippen und Wischen flüssig bleiben
+    requestAnimationFrame(frame); flott = traege < (flott ? 10 : 8); if (!bereit || ts - last < (flott ? 14 : Math.max(30, traege * 1.3))) return;      // schnelle Geräte zeigen 60 Bilder je Sekunde, sonst 30; langsame Geräte bekommen etwas weniger Bilder, damit Tippen und Wischen flüssig bleiben
     dt = Math.min(.1, (ts - last) / 1000); last = ts; schritt(dt);
   }
   function schritt(d) {
     const a = performance.now(); dt = d; zeit += d; masse(); Uhr.weiter(d); const min = Buch.uhr(Uhr.t); Licht.setze(Uhr.tag, min, zeit); T = { tag: Uhr.tag, min, t: Uhr.t, w: Licht.T.w };
-    kamera(d); const blitz = T.w.blitz > 0; Licht.auffrischen(camX, camY, vw, vh, Math.min(48, 5 + 2 * Math.abs(Uhr.tempo)), Uhr.sprung || blitz && Math.random() < .5); Uhr.sprung = 0; render(); for (const h of hoerer) sicher('Bedienung', () => h(T, d));
+    kamera(d); const blitz = T.w.blitz > 0; Licht.auffrischen(camX, camY, vw, vh, Math.min(48, (traege > 30 ? 2 : 5) + 2 * Math.abs(Uhr.tempo)), Uhr.sprung || blitz && traege < 16 && Math.random() < .5); Uhr.sprung = 0; render(); for (const h of hoerer) sicher('Bedienung', () => h(T, d));
     if (rechnen) { const e = performance.now(); while (performance.now() - e < 7) if (rechnen.next().done) { rechnen = null; break; } } const da = performance.now() - a; traege += (Math.min(90, da) - traege) * .06; mess.push(da); if (mess.length > 60) mess.shift();
   }
   // Zeilenweise Abschnitte mit beweglichem Laub; nur wo ein ganzer Streifen Laub ist, damit nichts ausfranst
@@ -116,8 +122,8 @@ const Bild = (() => {
   async function start(melde = () => { }) {
     const back = typeof Gebacken !== 'undefined' ? await Gebacken.laden() : null, bauen = async fertig => { const b = Szene.bauen(fertig); let s, i = 0; do { s = b.next(); if (!s.done) { melde(s.value, ++i); await new Promise(r => setTimeout(r)); } } while (!s.done); return s.value; };
     if (back) { G = await bauen(back); if (!back.passt()) { console.warn('Gebackenes Bild passt nicht zum Code, baue neu'); location.replace(location.pathname + '?frisch' + location.hash); return new Promise(() => { }); } } else G = await bauen(null);
-    dep = G.t.dep; Weg.bauen(); if (back) for (const [k, v] of back.wege) Weg.cache.set(k, v); laubfinden(); for (const n of ['Himmel', 'Wasser', 'Luft', 'Tiere', 'Dinge']) { const g = Szene.da(n); if (g && g.init) sicher(n + '.init', () => g.init(G)); }
+    dep = G.t.dep; Weg.bauen(); if (back && back.netz === Weg.kennung()) for (const [k, v] of back.wege) Weg.cache.set(k, v); laubfinden(); for (const n of ['Himmel', 'Wasser', 'Luft', 'Tiere', 'Dinge', 'Zukunft', 'Schaukel', 'Roboter', 'Lichtspiel']) { const g = Szene.da(n); if (g && g.init) sicher(n + '.init', () => g.init(G)); }
     Licht.vorbereiten(G.t, G.h, back && back.schatten); const st = Buch.uhr(Uhr.t); if (!back) { let k = Licht.SONNE.findIndex(q => q.m > st); rechnen = Licht.schatten(k < 0 ? 6 : k); for (let q = 0; q < Orte.H / 32; q++) rechnen.next(); } masse(); bereit = 1; Licht.setze(Uhr.tag, st, 0); requestAnimationFrame(frame);
   }
-  return { start, schritt, beiBild, treffer, zuSzene, zuSchirm, P, get T() { return T; }, get G() { return G; }, get scale() { return scale / dpr; }, get blick() { return { x: camX, y: camY, w: vw, h: vh }; }, get ms() { return mess.reduce((a, b) => a + b, 0) / (mess.length || 1); }, get liste() { return liste; }, fertigRechnen() { while (rechnen && !rechnen.next().done); rechnen = null; Licht.neu(); } };
+  return { start, schritt, beiBild, get lahm() { return traege > 24; }, treffer, zuSzene, zuSchirm, P, get T() { return T; }, get G() { return G; }, get scale() { return scale / dpr; }, get blick() { return { x: camX, y: camY, w: vw, h: vh }; }, get ms() { return mess.reduce((a, b) => a + b, 0) / (mess.length || 1); }, get liste() { return liste; }, fertigRechnen() { while (rechnen && !rechnen.next().done); rechnen = null; Licht.neu(); } };
 })();

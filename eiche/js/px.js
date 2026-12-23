@@ -197,9 +197,9 @@ const PX = (() => {
   }
 
   // Konturen: außen dunkel, innen Lichtkante
-  function outline(t = T) {
+  function outline(t = T, x0 = 0, y0 = 0, x1 = t.w - 1, y1 = t.h - 1) {
     const { w, h, col, dep, id: I, face: F } = t, out = col.slice();
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const i = y * w + x, a = I[i]; if (!a) continue;
       const fl = flags[a]; if (fl & NOLINE) continue;
       let edge = 0, inner = 0, hi = 0;
@@ -219,18 +219,19 @@ const PX = (() => {
   }
   // kleines bewegliches Objekt als Sprite mit eigener Tiefe
   function model(w, h, ax, ay, fn) {
-    const old = T, st = standard; standard = 0; const t = target(w, h, ax, ay); t.model = 1; T = t; obj(); fn(); outline(t); T = old; standard = st;
+    const old = T, st = standard; standard = 0; const t = target(w, h, ax, ay); t.model = 1; T = t; obj(); fn();
     // auf den belegten Bereich zuschneiden; col -1 = durchsichtig
     let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (t.id[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    outline(t, x0, y0, x1, y1); T = old; standard = st;
     if (x1 < 0) return { w: 0, h: 0, ax: 0, ay: 0, col: new Int32Array(0), dep: new Int16Array(0) };
     const W = x1 - x0 + 1, H = y1 - y0 + 1, col = new Int32Array(W * H).fill(-1), dep = new Int16Array(W * H), self = new Uint8Array(W * H); let gl = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y + y0) * w + x + x0, k = y * W + x; if (!t.id[i]) continue; col[k] = t.col[i]; dep[k] = t.dep[i]; if (flags[t.id[i]] & GLOW || t.face[i] === LIT) self[k] = gl = 1; }
     return { w: W, h: H, ax: ax - x0, ay: ay - y0, col, dep, self: gl ? self : null };
   }
 
-  // 3x5-Pixelschrift
+  // 3x5-Pixelschrift. O und N sind eckig, sonst liest man D und ein kleines n
   const FONT = {};
-  ('A:010101111101101 B:110101110101110 C:011100100100011 D:110101101101110 E:111100110100111 F:111100110100100 G:011100101101011 H:101101111101101 I:111010010010111 J:001001001101010 K:101101110101101 L:100100100100111 M:111111101101101 N:110101101101101 O:010101101101010 P:110101110100100 Q:010101101110011 R:110101110101101 S:011100010001110 T:111010010010010 U:101101101101111 V:101101101101010 W:101101101111101 X:101101010101101 Y:101101010010010 Z:111001010100111 0:111101101101111 1:010110010010111 2:110001010100111 3:110001010001110 4:101101111001001 5:111100110001110 6:011100110101010 7:111001010010010 8:010101010101010 9:010101011001110 .:000000000000010 ,:000000000010100 -:000000111000000 +:000010111010000 !:010010010000010 &:010101010101011 ::000010000010000 Ä:101010101111101 Ö:101010101101010 Ü:101000101101111 É:011100110100111 /:001001010100100').split(' ').forEach(s => { const m = s.lastIndexOf(':'); FONT[s.slice(0, m)] = s.slice(m + 1); });
+  ('A:010101111101101 B:110101110101110 C:011100100100011 D:110101101101110 E:111100110100111 F:111100110100100 G:011100101101011 H:101101111101101 I:111010010010111 J:001001001101010 K:101101110101101 L:100100100100111 M:111111101101101 N:111101101101101 O:111101101101111 P:110101110100100 Q:010101101110011 R:110101110101101 S:011100010001110 T:111010010010010 U:101101101101111 V:101101101101010 W:101101101111101 X:101101010101101 Y:101101010010010 Z:111001010100111 0:111101101101111 1:010110010010111 2:110001010100111 3:110001010001110 4:101101111001001 5:111100110001110 6:011100110101010 7:111001010010010 8:010101010101010 9:010101011001110 .:000000000000010 ,:000000000010100 -:000000111000000 +:000010111010000 !:010010010000010 &:010101010101011 ::000010000010000 Ä:101010101111101 Ö:101000111101111 Ü:101000101101111 É:011100110100111 /:001001010100100').split(' ').forEach(s => { const m = s.lastIndexOf(':'); FONT[s.slice(0, m)] = s.slice(m + 1); });
   // hang: 1 auf Flächen, die nach rechts abfallen (sideY), -1 auf ansteigenden (sideX). Jeder Buchstabe steht dann gerade, sonst zerreißt ihn die Schräge
   function text(str, scale = 1, hang = 0) {   // -> Funktion (u,vVonOben) => bool, .w
     const f = (u, v) => {
