@@ -5,7 +5,7 @@
   // Adresse des Google-Skripts (werkzeug/termine.gs). Solange hier nichts steht, geht die Terminseite nicht online (build.py).
   var SKRIPT = 'https://script.google.com/macros/s/AKfycbyzj53kg-Zz31w-9vhNCG6qNjfTxlZd7IA-k_X6pWoJjDEyGJw0-IQ_H59OrSIcZMMvBQ/exec';
 
-  var ADRESSE = ['marcel.horstmann98', 'gmail.com'].join('@');
+  var ADRESSE = ['marcel', 'marcelhorstmann.com'].join('@');
   var EN = document.documentElement.lang === 'en', CODE = new URLSearchParams(location.search).get('k') || '';
   var T = EN ? {
     buchenTitel: 'Pick a time', buchenText: 'You have a personal link: choose a time and it goes straight into my calendar.',

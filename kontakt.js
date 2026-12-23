@@ -7,7 +7,7 @@
   var SKRIPT = 'https://script.google.com/macros/s/AKfycbxoO22S0idmHFo1zXgb2Y9WH4SjR8D8gc-MIVDLWc2BG05CDSZ9esKYcg-B8WCUXo34FA/exec';
 
   // Mailadresse erst im Browser zusammensetzen, damit Spam-Crawler sie nicht im Quelltext finden
-  var ADRESSE = ['marcel.horstmann98', 'gmail.com'].join('@');
+  var ADRESSE = ['marcel', 'marcelhorstmann.com'].join('@');
 
   var EN = document.documentElement.lang === 'en';
   var T = EN ? {
