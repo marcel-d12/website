@@ -319,17 +319,25 @@
     for (const [a, b] of [[0, 1], [1, 4], [4, 2], [3, 4], [4, 5]]) strich(g, p[a][0], p[a][1], p[b][0], p[b][1], f);
     for (const [x, y] of p) { feld(g, x - 1, y - 1, 2, 2, '#ff5a4a'); px(g, x - 1, y - 1, '#ffc2b8'); }
   }
-  function maleWimmel(g, w, h) {
-    feld(g, 0, 0, w, h, '#2c2521'); feld(g, 0, 0, w, 1, '#5b4c42'); feld(g, 3, 3, w - 6, h - 6, '#6fa552');
-    const r = zufall(2042);
-    g.save(); g.beginPath(); g.rect(3, 3, w - 6, h - 6); g.clip();
-    for (let i = 0; i < 90; i++) px(g, 3 + r() * (w - 6), 3 + r() * (h - 6), r() < 0.5 ? '#5f9446' : '#84b863');
-    eck(g, [[-2, h * 0.55], [w * 0.4, h * 0.95], [w * 0.4 + 9, h * 0.95], [-2, h * 0.38]], '#4f9ed0'); // Fluss
-    eck(g, [[w * 0.28, 0], [w + 4, h * 0.72], [w + 4, h * 0.84], [w * 0.28 - 9, 0]], '#d8c28f');       // Weg
-    const haus = (x, y, c) => { eck(g, [[x, y], [x + 6, y + 3], [x + 6, y + 9], [x, y + 6]], '#efe2c6'); eck(g, [[x + 6, y + 3], [x + 12, y], [x + 12, y + 6], [x + 6, y + 9]], '#cdbb98'); eck(g, [[x - 1, y], [x + 6, y - 4], [x + 13, y], [x + 6, y + 4]], c); px(g, x + 2, y + 4, '#5a6f8f'); px(g, x + 9, y + 4, '#ffd98a'); };
-    haus(w * 0.52, h * 0.24, '#c9493d'); haus(w * 0.72, h * 0.5, '#e08a3a'); haus(w * 0.12, h * 0.2, '#7a5aa8'); haus(w * 0.42, h * 0.62, '#c9493d');
-    for (let i = 0; i < 17; i++) { const x = 5 + r() * (w - 10), y = 6 + r() * (h - 12); oval(g, x, y, 2.6, 2.6, '#2f6b3a'); px(g, x - 1, y - 1, '#57984f'); }
-    for (let i = 0; i < 22; i++) { const x = 5 + r() * (w - 10), y = 6 + r() * (h - 11); px(g, x, y, '#f3cfae'); px(g, x, y + 1, ['#e23b3b', '#f2c14e', '#ffffff', '#3b6fd0', '#e07ab0'][i % 5]); }
+  function maleEiche(g, w, h) {   // „Was die Eiche weiß“: Lichtung mit alter Eiche, Hütte, Teich und Drohne
+    feld(g, 0, 0, w, h, '#5a3f2a'); feld(g, 0, 0, w, 1, '#8a6746'); feld(g, 2, 2, w - 4, h - 4, '#e9dfc4'); feld(g, 4, 4, w - 8, h - 8, '#a9d3e6');
+    const r = zufall(412), b = w - 8, l = 4, o = 4, u = h - 4;
+    g.save(); g.beginPath(); g.rect(l, o, b, h - 8); g.clip();
+    feld(g, l, o + 6, b, 4, '#d9ead9');
+    for (let x = l - 2; x < w; x += 4) { const t = 8 + r() * 5 | 0, c = r() < 0.5 ? '#2f6b46' : '#3b7d50'; for (let j = 0; j < t; j++) { const q = 1 + (j * 0.32 | 0); feld(g, x - q + 2, o + 15 - t + j, q * 2, 1, j % 3 === 2 ? '#275a3b' : c); } }   // Waldrand
+    feld(g, l, o + 14, b, h, '#7fb45a'); for (let i = 0; i < 80; i++) px(g, l + r() * b, o + 15 + r() * 24, r() < 0.5 ? '#6da24c' : '#98c96c');
+    eck(g, [[l, u - 3], [l + 20, u - 9], [l + 34, u], [l + 24, u], [l + 17, u - 5], [l, u + 1]], '#dcc48e');                              // Weg
+    oval(g, w - 14, u - 6, 11, 4.5, '#3f7f9c'); oval(g, w - 14, u - 6.5, 9.5, 3.4, '#63aecb'); feld(g, w - 19, u - 8, 5, 1, '#c6ecf3');   // Teich
+    eck(g, [[l + 3, o + 17], [l + 11, o + 21], [l + 11, o + 28], [l + 3, o + 24]], '#b98352'); eck(g, [[l + 11, o + 21], [l + 18, o + 17], [l + 18, o + 24], [l + 11, o + 28]], '#8f6039');   // Hütte
+    eck(g, [[l + 1, o + 18], [l + 8, o + 11], [l + 20, o + 17], [l + 12, o + 22]], '#4d5f78'); eck(g, [[l + 8, o + 11], [l + 20, o + 17], [l + 19, o + 18], [l + 7, o + 12]], '#7b93b3');
+    feld(g, l + 6, o + 22, 2, 3, '#ffd98a'); feld(g, l + 14, o + 21, 2, 3, '#ffd98a');
+    const x = Math.round(w * 0.57); oval(g, x + 1, o + 29, 14, 3.5, 'rgba(30,60,30,.35)');                                               // Eiche
+    feld(g, x - 2, o + 15, 5, 14, '#6d4a30'); feld(g, x - 2, o + 15, 2, 14, '#8c6240'); feld(g, x - 4, o + 28, 9, 1, '#5a3b26'); feld(g, x, o + 21, 2, 3, '#2a1a12');
+    for (const [dx, dy, q, c] of [[0, 9, 13, '#2f6a35'], [-9, 12, 7, '#2f6a35'], [10, 12, 7, '#2a5f30'], [-6, 7, 7, '#4b8c41'], [4, 5, 7, '#4b8c41'], [-3, 4, 5, '#72b053']]) oval(g, x + dx, o + dy, q, q * 0.62, c);
+    for (let i = 0; i < 26; i++) px(g, x - 14 + r() * 28, o + 2 + r() * 14, ['#8cc765', '#24552b', '#e6c65a'][i % 3]);
+    feld(g, l + 23, o + 25, 1, 1, '#f0c39c'); feld(g, l + 23, o + 26, 1, 3, '#d2483c'); feld(g, l + 26, o + 26, 1, 1, '#c98f68'); feld(g, l + 26, o + 27, 1, 3, '#3b6fd0');            // zwei Leute
+    feld(g, x + 9, o + 27, 3, 2, '#f2f0e6'); px(g, x + 10, o + 27, '#4fd0e0'); px(g, x + 9, o + 29, '#444a55'); px(g, x + 11, o + 29, '#444a55');                                     // Roboter
+    feld(g, l + 24, o + 5, 3, 1, '#f7f4ea'); feld(g, l + 22, o + 4, 2, 1, '#48505c'); feld(g, l + 27, o + 4, 2, 1, '#48505c'); px(g, l + 25, o + 6, '#ff7a5a');                      // Drohne
     g.restore();
   }
   function maleTuer(g, w, h) {
@@ -530,7 +538,7 @@
   const DINGE = {
     tuer: { steh: [0, 6], blick: 'NW' }, klavier: { steh: [1, 4], blick: 'NW' }, pinnwand: { steh: [1, 3], blick: 'NW' },
     tafel: { steh: [1, 2], blick: 'NW' }, rechner: { steh: [3, 1], blick: 'NW' }, regal: { steh: [3, 1], blick: 'NO' },
-    drucker: { steh: [4, 1], blick: 'NO' }, wimmelbild: { steh: [5, 2], blick: 'NO' }, automat: { steh: [6, 1], blick: 'NO' },
+    drucker: { steh: [4, 1], blick: 'NO' }, eiche: { steh: [5, 2], blick: 'NO' }, automat: { steh: [6, 1], blick: 'NO' },
     spieltisch: { steh: [2, 4], blick: 'SO' }, kopf: { steh: [6, 4], blick: 'SO' }, sport: { steh: [2, 6], blick: 'SW' },
   };
   const BELEGT = ['0,0', '1,0', '2,0', '3,0', '4,0', '5,0', '6,0', '7,0', '1,1', '2,1', '0,4', '0,5', '1,5', '3,3', '4,3', '3,4', '4,4', '7,4', '1,7', '2,7', '3,7', '4,7', '5,7'];
@@ -545,7 +553,7 @@
   const maske = leinwand(BREIT, HOCH); maske.g.drawImage(huelle.c, 0, 0);
   const wand = [
     { ding: 'fenster', ...wandbild('R', 0.72, 52, 66, 62, maleFenster(stunde())) },
-    { ding: 'wimmelbild', ...wandbild('R', 4.45, 90, 56, 36, maleWimmel) },
+    { ding: 'eiche', ...wandbild('R', 4.26, 85, 62, 42, maleEiche) },
     { ding: 'tafel', ...wandbild('L', 0.95, 50, 76, 50, maleTafel) },
     { ding: 'pinnwand', ...wandbild('L', 3.85, 72, 60, 42, malePinnwand) },
     { ding: 'tuer', ...wandbild('L', 6.3, 0, 38, 98, maleTuer) },
