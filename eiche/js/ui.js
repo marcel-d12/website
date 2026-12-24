@@ -24,14 +24,18 @@ const UI = (() => {
   /* ---------- Orte in Worten ---------- */
   const ZU = { herd: 'zum Herd', spuele: 'zur Spüle', ofen: 'zum Ofen', sessel: 'zum Sessel', tisch: 'zum Küchentisch', werkbank: 'zur Werkbank', klo: 'mal kurz weg', waschbecken: 'zum Waschbecken', fenster: 'zum Fenster', 'tuer.innen': 'in die Hütte', tuer: 'zur Hütte', bank: 'zur Bank vor der Hütte', schutz: 'in die Hütte', bett: 'ins Bett', schreibtisch: 'zum Schreibtisch', oben: 'ans Dachfenster', kammer: 'in die alte Kammer',
     saegebock: 'zum Sägebock', hackklotz: 'zum Hackklotz', stapel: 'zum Holzstapel', bruno: 'zu Brunos Ladestation', holz: 'zum Holzplatz', garten: 'in den Garten', wassertonne: 'zur Wassertonne', waesche: 'zur Wäscheleine', eiche: 'zur alten Eiche', messknoten: 'zum Messknoten', station: 'zur Wetterstation', feuer: 'zur Feuerstelle', buehne: 'zur Bühne', tafel: 'zur Tafel', platz: 'zum Festplatz', tanz: 'zum Festplatz', anschlag: 'zur Dorfanzeige', wegweiser: 'zum Wegweiser', brotrad: 'zum Lastenrad',
-    steg: 'auf den Steg', boot: 'zum Boot', ufer: 'ans Ufer', haengematte: 'zur Hängematte', 'zelt.innen': 'ins Zelt', zelt: 'zum Zelt', kocher: 'zum Kocher', bienen: 'zu den Bienen', honigregal: 'zum Honigregal', hochsitz: 'zum Hochsitz', bau: 'zum Fuchsbau', 'rand.links': 'zurück ins Dorf', 'rand.hinten': 'auf den Forstweg', 'rand.rechts': 'nach Moorbach', 'rand.vorn': 'auf den Wanderweg', 'luft.eiche': 'in die Krone der Eiche', 'luft.hoehle': 'zur Höhle in der Eiche', 'luft.first': 'auf den Dachfirst', 'luft.buche': 'in die Buche', 'luft.station': 'auf die Wetterstation', luft: 'über den Wald' };
+    steg: 'auf den Steg', boot: 'zum Boot', ufer: 'ans Ufer', haengematte: 'zur Hängematte', 'zelt.innen': 'ins Zelt', zelt: 'zum Zelt', kocher: 'zum Kocher', bienen: 'zu den Bienen', honigregal: 'zum Honigregal', hochsitz: 'zum Hochsitz', bau: 'zum Fuchsbau', halt: 'zum Haltepunkt', 'halt.bank': 'zur Bank am Haltepunkt', acker: 'zum Acker', 'acker.wagen': 'zum Bauwagen', laube: 'zur Laube', still: 'in die Stille Zone', nebel: 'zu den Nebelfängern', 'rand.links': 'zurück ins Dorf', 'rand.hinten': 'auf den Forstweg', 'rand.rechts': 'zur Waldbahn', 'rand.vorn': 'auf den Wanderweg', 'luft.eiche': 'in die Krone der Eiche', 'luft.hoehle': 'zur Höhle in der Eiche', 'luft.first': 'auf den Dachfirst', 'luft.buche': 'in die Buche', 'luft.station': 'auf die Wetterstation', luft: 'über den Wald' };
   const zuOrt = n => { if (typeof n !== 'string') return ''; let s = n; while (s) { if (ZU[s]) return ZU[s]; const i = s.lastIndexOf('.'); if (i < 0) return ''; s = s.slice(0, i); } return ''; };
 
   /* ---------- Fäden der Woche ---------- */
   const FAEDEN = [
     { f: '#3f6d9c', name: () => 'Was glänzt, verschwindet', l: [[0, '6:50', 'Jorins Ohrstück ist weg.'], [1, '11:20', 'Die silberne Bohrspitze fehlt.'], [2, '10:35', 'Hanne sucht ihren Schlüssel.'], [3, '14:10', 'Aylas Lupe ist verschwunden.'], [4, '16:20', 'Kein Glöckchen für die Versammlung.'], [5, '13:15', 'Ole vermisst seine Stimmgabel.'], [6, '10:18', 'Alles lag in der Eiche. Frau Glitz hat gesammelt.']] },
     { f: '#b98247', name: () => 'Der Käufer und die Eiche', l: [[0, '9:50', '60.000 Euro bietet Kernholz für die Alte.'], [1, '17:30', 'An der Alten wird nicht gebohrt. Sagt eine Regel von 2028.'], [3, '17:18', 'Innen hohl, aber standfest. Klinge senkt den Preis.'], [4, '18:16', 'Elf zu neun für den Verkauf.'], [5, '20:42', 'Der Blitz trifft die Buche. Die Eiche steht.'], [6, '12:02', '214 Nachrichten vor der Abstimmung, alle von Klinge.'], [6, '15:10', 'Viktor spricht selbst. Die Eiche bleibt.']] },
-    { f: '#4f8f63', name: () => weit[6] > sek('7:15') ? 'Heimkehr' : 'Die Frau am Teich', l: [[0, '18:40', 'Suppe am Zelt. Bis Sonntag darf sie bleiben.'], [1, '17:30', 'Sie findet, warum Bruno stillsteht.'], [2, '21:00', 'Zwei am Feuer, und keiner muss reden.'], [3, '23:00', 'Eine Laterne an der Eiche. Jemand sieht zu.'], [4, '19:20', 'Streit nach der Abstimmung.'], [5, '21:16', 'Eine gepfiffene Melodie, und Jorin begreift.'], [6, '7:15', 'Milch, kein Zucker.'], [6, '13:15', 'Der Grund heißt Svea. Und Rike heißt Runa.'], [6, '22:19', '3.650 Briefe, und Runa hat Zeit.']] }];
+    { f: '#4f8f63', name: () => weit[6] > sek('7:15') ? 'Heimkehr' : 'Die Frau am Teich', l: [[0, '18:40', 'Suppe am Zelt. Bis Sonntag darf sie bleiben.'], [1, '17:30', 'Sie findet, warum Bruno stillsteht.'], [2, '21:00', 'Zwei am Feuer, und keiner muss reden.'], [3, '23:00', 'Eine Laterne an der Eiche. Jemand sieht zu.'], [4, '19:20', 'Streit nach der Abstimmung.'], [5, '21:16', 'Eine gepfiffene Melodie, und Jorin begreift.'], [6, '7:15', 'Milch, kein Zucker.'], [6, '13:15', 'Der Grund heißt Svea. Und Rike heißt Runa.'], [6, '22:19', '3.650 Briefe, und Runa hat Zeit.']] },
+    { f: '#8a7a2f', name: () => 'Wozu brauchst du mich?', l: [[0, '13:20', 'Enno hütet zwölf Roboter. Viel zu tun ist da nicht.'], [1, '12:17', 'Seine Strichliste hat keinen Strich.'], [3, '9:36', 'Hain bietet ihm höflich eine Umschulung an.'], [4, '10:02', 'Alle zwölf stehen still und warten auf ihn.'], [5, '17:10', 'Er ruft jede einzeln heim, mit Namen.'], [6, '9:32', 'Piet setzt sich neben seinen Sohn.']] },
+    { f: '#3b8c93', name: () => 'Die Firma kommt klar', l: [[0, '10:57', 'Samira hat heute vierzig Besprechungen.'], [1, '17:12', 'Die Hälfte davon gibt es nur aus Nettigkeit.'], [2, '14:17', 'Vierzig zu null: Sie muss in den Urlaub.'], [5, '15:06', 'Kein Netz, zwei Hände. Sie trägt.'], [6, '18:28', 'Sie stellt den ersten Menschen ein.']] },
+    { f: '#a2564b', name: () => 'Früher war Stau', l: [[0, '14:13', 'Emil erklärt Ida, was ein Führerschein war.'], [1, '13:21', 'Honigbrot war mal ein Passwort.'], [2, '14:06', 'Er vermisst sogar den Stau.'], [3, '11:06', 'Emil sucht einen Fahrschüler. Rosa sagt: Ich.'], [4, '15:07', 'Einparken, mit dem Rollator.'], [6, '18:04', 'Rosa fährt.']] },
+    { f: '#6a5b8f', name: () => 'Hier hört keiner mit', l: [[0, '8:18', 'Zwei Geheimnisse stecken in einem Kasten.'], [1, '20:46', 'Bernd redet mit seiner Frau.'], [2, '14:04', 'Was sagt man, wenn es keiner speichert?'], [3, '19:46', 'Viktor ohne Klinge. Ihm fällt lange nichts ein.'], [4, '19:26', 'Hanne und Gerold reden endlich ehrlich.'], [6, '16:41', 'Eine Brille liegt jetzt im Kasten.']] }];
   const kennt = (d, z) => weit[d] >= sek(z);
 
   /* ---------- Figuren ---------- */
@@ -69,6 +73,8 @@ const UI = (() => {
   /* ---------- Gerüst ---------- */
   const TIPPS = [
     { wann: 'Zur Mittagszeit', text: 'Folge Ida über die Wiese. Sie sieht mehr als du.', d: () => Uhr.tag < 5 ? Uhr.tag : 0, z: '12:42', wer: 'ida' },
+    { wann: 'Montag, 13:20', text: 'Was macht eigentlich ein Feldhirt? Enno überlegt noch.', d: 0, z: '13:20', wer: 'enno' },
+    { wann: 'Donnerstag, 11:06', text: 'Emil sucht jemanden, der Auto fahren lernen will.', d: 3, z: '11:06', wer: 'emil' },
     { wann: 'Samstag, 11:00', text: 'Zwei Ringer aus Blech und einer, der sich verläuft.', d: 5, z: '11:02', wer: 'ring.mitte' },
     { wann: 'Samstag, 20:36', text: 'Das Gewitter ist gleich da.', d: 5, z: '20:36', wer: 'eiche.vor' },
     { wann: 'Sonntag, 21:48', text: 'Alle schauen nach oben. Schau mit.', d: 6, z: '21:49', wer: () => Orte.P.schwarm ? 'schwarm' : { x: 31, y: 22, z: 380 } }];
@@ -215,14 +221,12 @@ ${[['musik', 'Musik', ''], ['geraeusch', 'Geräusche', ''], ['bremse', 'Bei Gesp
   function auftakt(sofort) { const d = Uhr.tag; if (auftaktTag === d && !sofort) return; auftaktTag = d; const f = Buch.faelle[d], a = $('auftakt'), [b, s, p] = a.children; b.textContent = `${Buch.TAGE[d]}, ${4 + d}. August 2042`; s.textContent = f ? f.titel : 'Eine Lichtung im Wald'; p.textContent = f ? f.frage : ''; $('block').querySelector('span').textContent = f ? f.frage : 'Notizblock'; if (still() || Kamera.folgt && Uhr.t > 60) { a.classList.remove('da'); return; } a.classList.add('da'); clearTimeout(auftaktUhr); auftaktUhr = setTimeout(() => a.classList.remove('da'), 5500); }
 
   /* ---------- Sprechblasen ---------- */
-  const KIFARBE = { linde: '#9ed46f', klinge: '#7fd0ea', hain: '#f2b95a', funk: '#ef9a86' }; let blasen = [], pool = [], punkteZ = 0, gruppen = [];
-  const obenFrei = s => { if (s.obenFrei === undefined) { let j = 0; if (s.v0) while (j < s.h - 1 && s.v1[j] <= s.v0[j]) j++; if (!s.v0) return 0; s.obenFrei = j; } return s.obenFrei; };
+  const KIFARBE = { linde: '#9ed46f', klinge: '#7fd0ea', hain: '#f2b95a', funk: '#ef9a86', sieben: '#7fd8c0' }; let blasen = [], pool = [], punkteZ = 0, gruppen = [];
   // Scheitel einer Figur (oder ein Ort) auf dem Bildschirm. bx, by: ruhiger Bezugspunkt am Boden, der beim Gestikulieren nicht wackelt
   function kopf(id) {
     if (Orte.P[id]) { const p = Orte.P[id], [X, Y] = Orte.scr(p.x, p.y, (p.z || 0) + 74 + (p.l === 1 ? Orte.Z1 : 0)); const [x, y] = Bild.zuSchirm(X, Y); return { x, y, bx: x, by: y, da: 1, ort: 1 }; }
     const z = zustand(id); if (z.versteckt || !z.seg) return null; const b = Orte.scr(z.x, z.y, z.z), [bx, by] = Bild.zuSchirm(b[0], b[1]);
-    let X = 0, Y = 1e9; for (const e of Bild.liste) if (e.fig && e.fig.id === id) { const y = (e.x + e.y) * 16 - e.z + Orte.OY - e.s.ay + obenFrei(e.s); if (y < Y) { Y = y; X = Math.round((e.x - e.y) * 32) + Orte.OX; if (z.pose === 'lieg') X += (z.dir & 1 ? .5 : -.5) * Math.max(0, e.s.w - 34) * .7; } }
-    if (Y < 1e9) { const [x, y] = Bild.zuSchirm(X, Y); return { x, y, bx, by, da: 1 }; } const [x, y] = Bild.zuSchirm(b[0], b[1] - 88); return { x, y, bx, by, da: 0 };
+const k = Bild.koepfe.get(id); if (k) { const [x, y] = Bild.zuSchirm(k[0], k[1]); return { x, y, bx, by, da: 1 }; } const [x, y] = Bild.zuSchirm(b[0], b[1] - 88); return { x, y, bx, by, da: 0 };
   }
   const traegerVon = z => z.art === 'ki' ? wert(fig(z.wer).traeger) || z.alle.find(w => fig(w).art !== 'stimme') : z.wer;
   const ZIPFEL = { sag: '<path fill="#17110f" d="M0-1h10v3h-2v2h-2v2h-2v2h-2v2h-2z"/><path fill="#fffdf5" d="M1-2h8v3h-2v2h-2v2h-2v2h-2z"/>', denk: '<path fill="#17110f" d="M2 1h4v1h1v3h-1v1h-4v-1h-1v-3h1zM0 7h3v3h-3z"/><path fill="#eef1f4" d="M2 2h4v3h-4zM1 8h1v1h-1z"/>', ki: '<path fill="#17110f" d="M0 1h8v3h-8zM1 5h6v3h-6zM2 9h4v3h-4z"/><path fill="var(--ki)" d="M1 2h6v1h-6zM2 6h4v1h-4zM3 10h2v1h-2z"/>' };
@@ -234,7 +238,7 @@ ${[['musik', 'Musik', ''], ['geraeusch', 'Geräusche', ''], ['bremse', 'Bei Gesp
   const deck = (x, y, w, h, g) => Math.max(0, Math.min(x + w, g.x + g.w) - Math.max(x, g.x)) * Math.max(0, Math.min(y + h, g.y + g.h) - Math.max(y, g.y)) / (g.w * g.h);
   // Gesichter im Bild: wer spricht und wem man folgt, zählt am meisten
   function gesichter(b, wer) {
-    const s = Bild.scale, ids = new Set(Bild.liste.filter(e => e.fig).map(e => e.fig.id)), l = []; for (const id of ids) { const k = kopf(id); if (!k || k.x < -30 || k.x > innerWidth + 30 || k.y < -60 || k.y > innerHeight) continue; l.push({ id, k, x: k.x - 14 * s - 2, y: k.y - 3, w: 28 * s + 4, h: (fig(id).art === 'mensch' ? 32 : 26) * s + 3, g: id === wer || id === Kamera.folgt ? 900 : b.z.alle.includes(id) ? 420 : 110 }); } return l;
+    const s = Bild.scale, ids = Bild.koepfe.keys(), l = []; for (const id of ids) { const k = kopf(id); if (!k || k.x < -30 || k.x > innerWidth + 30 || k.y < -60 || k.y > innerHeight) continue; l.push({ id, k, x: k.x - 14 * s - 2, y: k.y - 3, w: 28 * s + 4, h: (fig(id).art === 'mensch' ? 32 : 26) * s + 3, g: id === wer || id === Kamera.folgt ? 900 : b.z.alle.includes(id) ? 420 : 110 }); } return l;
   }
   /* Wohin mit der Blase? Über den Kopf, daneben, höher mit Stiel oder unter die Füße: der Platz, der am wenigsten Gesichter verdeckt.
      art: o oben, l und r neben dem Gesicht, u unten. Der bisherige Platz bekommt einen Bonus, damit nichts hin und her springt */
@@ -290,26 +294,41 @@ ${[['musik', 'Musik', ''], ['geraeusch', 'Geräusche', ''], ['bremse', 'Bei Gesp
   }
 
   /* ---------- Zeiger ---------- */
-  const lupenMin = () => { const p = Math.min(3, devicePixelRatio || 1); return Math.max(1, Math.ceil(Math.max(innerWidth * p / W, innerHeight * p / H))); };
-  function zoom(z, px = innerWidth / 2, py = innerHeight / 2) { const lo = lupenMin(), p = Math.min(3, devicePixelRatio || 1); z = klemm(Math.round(z), lo, Math.max(lo, Math.round(5 * Math.max(1, p * .75)))); if (z === Kamera.zoom) return; const [X, Y] = Bild.zuSzene(px, py); Kamera.zoom = z; if (!Kamera.folgt) { Kamera.ziel = null; Kamera.x = X + (innerWidth / 2 - px) * p / z; Kamera.y = Y + (innerHeight / 2 - py) * p / z; } }
+  /* Stufen: ganze Zahlen (scharfe Pixel) und ganz außen die ganze Höhe oder Breite der Karte. Dazwischen läuft das Zoomen weich */
+  const lupenMin = () => Bild.kleinst(), lupenMax = () => Math.max(lupenMin(), Math.round(5 * Math.max(1, (devicePixelRatio || 1) * .75))), stufen = () => { const lo = lupenMin(), hi = lupenMax(), l = [lo]; for (let i = Math.ceil(lo + .12); i <= hi; i++) l.push(i); return l; };
+  let gleite = null;                                      // laufende Zoomfahrt: { von, zu, u, x, y }
+  function zoom(z, px = innerWidth / 2, py = innerHeight / 2) { z = stufen().reduce((a, b) => Math.abs(b - z) < Math.abs(a - z) ? b : a); if (Math.abs(z - Kamera.zoom) < .001) return; if (!sanft || !los) { gleite = null; Bild.lupe(z, px, py); return; } gleite = { von: Kamera.zoom, zu: z, u: 0, x: px, y: py }; }
+  const stufe = r => { const l = stufen(), z = gleite ? gleite.zu : Kamera.zoom; return r > 0 ? l.find(q => q > z + .01) || l[l.length - 1] : [...l].reverse().find(q => q < z - .01) || l[0]; };
+  function takt60(dt) {                                   // in jedem Bildschirmtakt: Zoomfahrt und Ausrollen nach dem Wischen
+    if (gleite) { const g = gleite; g.u = Math.min(1, g.u + dt / .2); const k = 1 - (1 - g.u) ** 3; Bild.lupe(g.u < 1 ? g.von * Math.pow(g.zu / g.von, k) : g.zu, g.x, g.y); if (g.u >= 1) gleite = null; }
+    if (UI.schwung && !Kamera.folgt) { const s = UI.schwung, k = Math.exp(-dt * 6); schiebe(s.x * dt * 45, s.y * dt * 45); s.x *= k; s.y *= k; if (Math.hypot(s.x, s.y) < .3) UI.schwung = null; }
+    Kamera.griff = finger > 1 || gleite ? 2 : finger && ziehtBild || UI.schwung ? 1 : 0;
+  }
+  let finger = 0, ziehtBild = false;
   function zeiger() {
-    const w = $('w'), P = new Map(); let start = null, kneif = null, schwung = null, rad = 0, radZeit = 0, spitz = 0;
-    w.addEventListener('contextmenu', e => e.preventDefault());
-    w.addEventListener('pointerdown', e => { if (e.button > 0) return; w.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); UI.schwung = null; if (P.size === 1) start = { x: e.clientX, y: e.clientY, t: performance.now(), weit: 0, l: [] }; else if (P.size === 2) { const [a, b] = [...P.values()]; kneif = { d: Math.hypot(a.x - b.x, a.y - b.y), z: Kamera.zoom, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; if (start) start.weit = 99; } });
+    const w = $('w'), P = new Map(); let start = null, kneif = null, rad = 0, radZeit = 0, spitz = 0;
+    const paar = () => { const [a, b] = [...P.values()]; return { d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    const runter = e => { if (e.button > 0 || P.size > 1) return; try { w.setPointerCapture(e.pointerId); } catch (x) { } P.set(e.pointerId, { x: e.clientX, y: e.clientY }); finger = P.size; UI.schwung = null; gleite = null; if (P.size === 1) start = { x: e.clientX, y: e.clientY, t: performance.now(), weit: 0, l: [] }; else { const q = paar(); kneif = { d: q.d, z: Kamera.zoom, mx: q.x, my: q.y, weg: 0 }; if (start) start.weit = 99; } };
+    w.addEventListener('contextmenu', e => e.preventDefault()); w.addEventListener('pointerdown', runter);
+    // Landet der zweite Finger auf einer Leiste, gehört er trotzdem zum Zoomen
+    addEventListener('pointerdown', e => { if (P.size === 1 && e.pointerType === 'touch' && !w.contains(e.target)) { e.stopPropagation(); e.preventDefault(); runter(e); } }, true);
     w.addEventListener('pointermove', e => {
-      const q = P.get(e.pointerId); if (!q) { if (e.pointerType === 'mouse' && performance.now() - spitz > 110) { spitz = performance.now(); let h = null; try { h = Bild.treffer(e.clientX, e.clientY); } catch (x) { } w.classList.toggle('trifft', !!h); } return; }
+      const q = P.get(e.pointerId); if (!q) { if (e.pointerType === 'mouse' && performance.now() - spitz > 110) { spitz = performance.now(); Bild.frage(e.clientX, e.clientY).then(h => w.classList.toggle('trifft', !!h)); } return; }
       const dx = e.clientX - q.x, dy = e.clientY - q.y; q.x = e.clientX; q.y = e.clientY;
-      if (P.size === 2 && kneif) { const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; schiebe(mx - kneif.mx, my - kneif.my); kneif.mx = mx; kneif.my = my; zoom(kneif.z * d / kneif.d, mx, my); return; }
-      if (!start) return; start.weit = Math.max(start.weit, Math.hypot(e.clientX - start.x, e.clientY - start.y)); if (start.weit < 8) return; if (!start.frei) { start.frei = 1; w.classList.add('zieht'); schiebe(e.clientX - start.x, e.clientY - start.y); } else schiebe(dx, dy); start.l.push([performance.now(), dx, dy]); if (start.l.length > 6) start.l.shift();
+      if (P.size === 2 && kneif) { const m = paar(), sx = m.x - kneif.mx, sy = m.y - kneif.my; if (Kamera.folgt) { kneif.weg = Math.hypot(kneif.weg, sx, sy); if (kneif.weg > 60) schiebe(sx, sy); } else schiebe(sx, sy); kneif.mx = m.x; kneif.my = m.y; Bild.lupe(Math.min(lupenMax(), kneif.z * m.d / kneif.d), m.x, m.y); return; }
+      if (!start) return; start.weit = Math.max(start.weit, Math.hypot(e.clientX - start.x, e.clientY - start.y)); if (start.weit < 8) return; if (!start.frei) { start.frei = 1; ziehtBild = true; w.classList.add('zieht'); if (start.weit < 60) schiebe(e.clientX - start.x, e.clientY - start.y); } else schiebe(dx, dy); start.l.push([performance.now(), dx, dy]); if (start.l.length > 6) start.l.shift();
     });
-    const hoch = e => { if (!P.delete(e.pointerId)) return; if (P.size < 2) kneif = null; if (P.size) { return; } w.classList.remove('zieht'); const s = start; start = null; if (!s || e.type === 'pointercancel') return; if (s.weit < 8) { if (performance.now() - s.t < 700) tippe(e.clientX, e.clientY); return; } const jz = performance.now(), l = s.l.filter(q => jz - q[0] < 90); if (l.length > 1) UI.schwung = { x: l.reduce((a, q) => a + q[1], 0) / l.length, y: l.reduce((a, q) => a + q[2], 0) / l.length }; }; w.addEventListener('pointerup', hoch); w.addEventListener('pointercancel', hoch);
-    w.addEventListener('wheel', e => { e.preventDefault(); const jz = performance.now(); if (jz - radZeit > 250) rad = 0; radZeit = jz; rad += e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 4 : 1); if (Math.abs(rad) >= 60) { zoom(Kamera.zoom - Math.sign(rad), e.clientX, e.clientY); rad = 0; radZeit = jz; } }, { passive: false });
+    const hoch = e => {
+      if (!P.delete(e.pointerId)) return; finger = P.size; if (kneif && P.size < 2) { zoom(Kamera.zoom, kneif.mx, kneif.my); kneif = null; if (start) { start.frei = 1; start.l = []; } } if (P.size) return; ziehtBild = false; w.classList.remove('zieht'); const s = start; start = null; if (!s || e.type === 'pointercancel') return;
+      if (s.weit < 8) { if (performance.now() - s.t < 700) tippe(e.clientX, e.clientY); return; } const jz = performance.now(), l = s.l.filter(q => jz - q[0] < 90); if (l.length > 1) UI.schwung = { x: l.reduce((a, q) => a + q[1], 0) / l.length, y: l.reduce((a, q) => a + q[2], 0) / l.length };
+    }; w.addEventListener('pointerup', hoch); w.addEventListener('pointercancel', hoch);
+    w.addEventListener('wheel', e => { e.preventDefault(); const jz = performance.now(); if (jz - radZeit > 250) rad = 0; radZeit = jz; rad += e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 4 : 1); if (Math.abs(rad) >= 60) { zoom(stufe(-rad), e.clientX, e.clientY); rad = 0; radZeit = jz; } }, { passive: false });
     for (const t of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
   }
   function schiebe(dx, dy) { if (Kamera.folgt) { Kamera.frei(); karteNeu = 1; } Kamera.ziel = null; Kamera.x -= dx / Bild.scale; Kamera.y -= dy / Bild.scale; }
-  function tippe(x, y) {
+  async function tippe(x, y) {
     if (ui.classList.contains('nur')) return nurBild(false); if (!los) return; for (const p of pool) if (!p.hidden && Math.abs(p.px - x) < 22 && Math.abs(p.py - y) < 18) return folge(p.wer[0]);
-    const h = Bild.treffer(x, y); if (h && h.fig) return folge(h.fig.id); if (h && h.name) return zettel(h.name, h.text, x, y); if (!$('ding').hidden) { $('ding').hidden = true; return; } if (offen) return klappe(null); if (karteId) schliesseKarte();
+    const h = await Bild.frage(x, y); if (h && h.fig) return folge(h.fig.id); if (h && h.name) return zettel(h.name, h.text, x, y); if (!$('ding').hidden) { $('ding').hidden = true; return; } if (offen) return klappe(null); if (karteId) schliesseKarte();
   }
   function zettel(n, t, x, y) { if (offen) klappe(null); $('auftakt').classList.remove('da'); const d = $('ding'); d.querySelector('h3').textContent = n; d.querySelector('p').textContent = t || ''; d.hidden = false; const w = d.offsetWidth, h = d.offsetHeight, u = (!$('karte').hidden && klein() ? $('karte') : $('leiste')).getBoundingClientRect().top; d.style.left = klemm(x + 14, 12, innerWidth - w - 12) + 'px'; d.style.top = klemm(y - h - 16 < 62 ? y + 18 : y - h - 16, 62, Math.max(62, u - h - 12)) + 'px'; }
 
@@ -317,7 +336,7 @@ ${[['musik', 'Musik', ''], ['geraeusch', 'Geräusche', ''], ['bremse', 'Bei Gesp
     addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, feld = e.target.tagName === 'INPUT'; if (k === 'Escape') { if (ui.classList.contains('nur')) return nurBild(false); if (feld) e.target.blur(); if (!$('ding').hidden) $('ding').hidden = true; else if (offen) klappe(null); else if (karteId) schliesseKarte(); return; }
       if (!los) { if ((k === 'Enter' || k === ' ') && startKnopf) { e.preventDefault(); startKnopf.click(); } return; } if (feld) return; if (k === ' ') { if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); if (!e.repeat) pause(); } else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); schritt15(k === 'ArrowLeft' ? -1 : 1); } else if (/^[1-7]$/.test(k)) springe(k - 1, Uhr.tag === k - 1 ? sek('5:55') : Uhr.t);
-      else if (k === '+' || k === '=') zoom(Kamera.zoom + 1); else if (k === '-') zoom(Kamera.zoom - 1); else if (k === 'h' || k === 'H') nurBild(!ui.classList.contains('nur')); else if (k === 'm' || k === 'M') { const an = !(wahl.musik || wahl.geraeusch); schalte('musik', an); schalte('geraeusch', an); hinweis(an ? 'Ton an' : 'Ton aus', 1.5); } else if (k === 'n' || k === 'N') klappe('notiz');
+      else if (k === '+' || k === '=') zoom(stufe(1)); else if (k === '-') zoom(stufe(-1)); else if (k === 'h' || k === 'H') nurBild(!ui.classList.contains('nur')); else if (k === 'm' || k === 'M') { const an = !(wahl.musik || wahl.geraeusch); schalte('musik', an); schalte('geraeusch', an); hinweis(an ? 'Ton an' : 'Ton aus', 1.5); } else if (k === 'n' || k === 'N') klappe('notiz');
     });
   }
 
@@ -331,7 +350,6 @@ ${[['musik', 'Musik', ''], ['geraeusch', 'Geräusche', ''], ['bremse', 'Bei Gesp
     const d = Uhr.tag, t = Uhr.t; if (vor && vor.d === d && t >= vor.t && t - vor.t < 14) for (const m of punkteDes(d)) if (m.t > vor.t && m.t <= t || m.t <= t && t - m.t < 6) if (merke(m.k)) { if (m.loesung) { $('block').classList.add('neu'); setTimeout(() => $('block').classList.remove('neu'), 1600); } } if (t > weit[d]) { weit[d] = t; schmutzig = 1; } vor = { d, t };
   }
   function bild(T, dt) {
-    if (UI.schwung && !Kamera.folgt) { const s = UI.schwung, k = Math.exp(-dt * 6); schiebe(s.x * dt * 45, s.y * dt * 45); s.x *= k; s.y *= k; if (Math.hypot(s.x, s.y) < .3) UI.schwung = null; }
     if (typeof Ton !== 'undefined' && Ton.bild) Ton.bild(T, dt); bremse(); ausweichen(dt); himmel(dt); sprechen(dt); redepunkte(dt);
     if (!los && !still()) { return; } erleben(); if (auftaktTag !== Uhr.tag) { auftakt(); listeZeit = 0; leisteNeu = 1; karteNeu = 1; zeitNeu = 1; if (karteId) portraet(karteId, $('bildnis')); }
     const u = Buch.uhrzeit(Uhr.t); if (u !== uhrAlt) { uhrAlt = u; $('uhr').textContent = u; $('lineal').setAttribute('aria-valuenow', Math.round(Buch.uhr(Uhr.t))); $('lineal').setAttribute('aria-valuetext', u + ' Uhr'); }
@@ -355,8 +373,8 @@ ${[['musik', 'Musik', ''], ['geraeusch', 'Geräusche', ''], ['bremse', 'Bei Gesp
   /* ---------- Start ---------- */
   let startKnopf = null; function beginne() { if (los) return; los = true; eingabe = performance.now(); if (!still()) Uhr.pause = false; auftaktTag = -1; const s = $('start'); if (s) { s.classList.add('weg'); setTimeout(() => s.remove(), 900); } for (const e of ui.querySelectorAll('.eck,#leiste')) e.hidden = false; if (typeof Ton !== 'undefined' && Ton.start && !still()) { Ton.stelle && Ton.stelle(wahl); if (wahl.musik || wahl.geraeusch) Ton.start(); } }
   function start() {
-    const a = liesAdresse(); Uhr.setze(a ? a.tag : 0, a ? a.t : sek('5:55')); zeiger(); tasten(); if (lager('klein') !== false && klein() || lager('klein')) $('karte').classList.add('klein'); klappZeichen(); Bild.beiBild(bild);
-    if (klein()) Kamera.zoom = Math.max(lupenMin(), Math.ceil(.62 * Math.min(3, devicePixelRatio || 1)));
+    const a = liesAdresse(); Uhr.setze(a ? a.tag : 0, a ? a.t : sek('5:55')); zeiger(); tasten(); if (lager('klein') !== false && klein() || lager('klein')) $('karte').classList.add('klein'); klappZeichen(); Bild.beiBild(bild); Bild.beiTakt(takt60);
+    if (klein()) Kamera.zoom = Math.max(lupenMin(), Math.ceil(.62 * (devicePixelRatio || 1)));
     for (const t of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'input']) addEventListener(t, () => { eingabe = performance.now(); }, { passive: true, capture: true }); addEventListener('resize', () => { leisteNeu = 1; zeitNeu = 1; klappZeichen(); karteSicht(); for (const b of blasen) { messe(b); b.wahl = null; } });
     addEventListener('hashchange', () => { const n = liesAdresse(); if (n) { springe(n.tag, n.t); if (n.wer) folge(n.wer); } }); if (document.fonts && document.fonts.load) document.fonts.load('20px Jersey').catch(() => { });
     if (still()) { beginne(); return; }
