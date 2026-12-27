@@ -5,24 +5,114 @@
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marcel Horstmann</title>
+  <meta name="description" content="Marcel Horstmann – Physiker und Consultant in Jena, arbeitet an Daten und KI in der Finanzbranche.">
+  <meta property="og:title" content="Marcel Horstmann">
+  <meta property="og:description" content="Physiker und Consultant in Jena, arbeitet an Daten und KI in der Finanzbranche.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://marcelhorstmann.com/img/marcel.jpg">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>
-    :root { color-scheme: dark }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1c1f23; color: #ece8df; font: 17px/1.6 system-ui, sans-serif }
-    main { max-width: 34rem; padding: 2rem }
-    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5rem }
-    h2 { font-size: 1.1rem; font-weight: 400; margin: 0 0 1rem }
-    p { margin: 0 0 1.5rem }
-    a { color: inherit; display: inline-block; padding: .5rem 1rem .5rem 0 }
-    a:focus-visible { outline: 2px solid }
-  </style>
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Wer im Browser kein Deutsch eingestellt hat, landet beim ersten Aufruf auf der englischen Startseite. „Deutsch“ führt von dort zu /#de und bleibt hier.
+    if (location.hash === '#de') history.replaceState(null, '', location.pathname);
+    else if (document.referrer.indexOf(location.origin + '/') !== 0 && !(navigator.languages || [navigator.language]).some(function (s) { return /^de/i.test(s); })) location.replace('/en/');
+  </script>
 </head>
-<body>
-  <main>
-    <h1>Marcel Horstmann</h1>
-    <h2>Hier wird gerade umgebaut.</h2>
-    <p>Die Startseite ist in Kürze wieder da. Direkte Links zu einzelnen Projekten funktionieren weiter.</p>
-    <a href="/kontakt/">Schreib mir</a> <a href="/impressum/">Impressum und Datenschutz</a> <a href="/en/" lang="en">English</a>
+<body class="seite-start">
+  <main class="page">
+
+    <nav class="nav" aria-label="Seiten">
+      <a class="nav-link" href="/" aria-current="page">Start</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV">Lebenslauf</a>
+      <a class="nav-link" href="/projekte/">Projekte</a>
+      <a class="nav-link" href="/zimmer/">Zimmer</a>
+      <a class="nav-link" href="/kontakt/">Kontakt</a>
+      <a class="sprache" href="/en/" hreflang="en" lang="en">English</a>
+    </nav>
+
+    <header class="hero">
+      <figure class="photo cut tilt-l">
+        <div class="paper photo-paper">
+          <picture>
+            <source srcset="/img/marcel.webp" type="image/webp">
+            <img src="/img/marcel.jpg" width="640" height="800" alt="Porträt von Marcel Horstmann">
+          </picture>
+        </div>
+        <span class="tape tape-a" aria-hidden="true"></span>
+        <span class="tape tape-b" aria-hidden="true"></span>
+      </figure>
+
+      <div class="hero-name">
+        <p class="note">hi, ich bin</p>
+        <h1><span class="strip">Marcel Horstmann</span></h1>
+      </div>
+      <div class="hero-text">
+        <p class="lead">Physiker, jetzt Consultant. Ich arbeite an Daten und KI in der Finanzbranche und baue gern Dinge, die in der echten Welt bestehen.</p>
+        <p class="meta">Jena · Consultant bei <span class="nowrap">d-fine GmbH</span></p>
+      </div>
+    </header>
+
+    <section class="tueren-bereich" aria-labelledby="frage">
+      <h2 class="frage" id="frage">Was führt dich her?</h2>
+      <div class="tueren" style="--figuren: url('/img/figuren.png'); --zimmer: url('/img/zimmer.png')">
+        <a class="tuer tuer-beruf" href="/lebenslauf/">
+          <span class="tuer-bild" aria-hidden="true">
+            <span class="mini-cv"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+            <span class="figur"></span>
+          </span>
+          <span class="tuer-text">
+            <strong>Beruf</strong>
+            <span>Kurzer Lebenslauf, Kenntnisse und KI-Projekte.</span>
+          </span>
+        </a>
+        <a class="tuer tuer-hobby" href="/zimmer/">
+          <span class="tuer-bild" aria-hidden="true">
+            <span class="figur"></span>
+          </span>
+          <span class="tuer-text">
+            <strong>Hobby</strong>
+            <span>Komm in mein Zimmer: Projekte und Hobbys zum Anklicken.</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cut tilt-r" aria-labelledby="about">
+      <div class="paper card">
+        <h2 id="about">Über mich</h2>
+        <div class="ueber-text">
+          <p>Ich habe in Jena und Heidelberg Physik studiert, zum Schluss mit einer Masterarbeit über schwere Quarks. Seit 2023 bin ich Consultant bei der <span class="nowrap">d-fine GmbH</span> und arbeite in Daten-, Software- und Regulatorikprojekten für die Finanzbranche, von der Entwicklung bis zum Testmanagement.</p>
+          <p>Mit KI-Agenten arbeite ich jeden Tag, und am meisten interessiert mich KI, die wirklich bei den Menschen ankommt, die sie nutzen.</p>
+          <p>In meiner Freizeit baue ich mit Claude Code eigene Projekte: zuletzt ein Ermittlungswerkzeug für Prüfer, KI-Spieler für Blood on the Clocktower und den Prototyp eines 3D-Kopfs, an dem HNO-Ärzte Eingriffe erklären können. Alles dazu unter <a href="/projekte/">Projekte</a>.</p>
+          <p>Außerhalb davon findest du mich beim CrossFit oder im Run Club.</p>
+        </div>
+        <ul class="socials" aria-label="Kontakt">
+          <li><a class="chip" href="/kontakt/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 20l1.2-4.6L16.6 4 20 7.4 8.6 18.8z M14 6.6l3.4 3.4"/></svg>
+            Nachricht schreiben</a></li>
+          <li><a class="chip" data-mail href="/impressum/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M2.5 5.5h19v13h-19z M2.8 6l9.2 7 9.2-7"/></svg>
+            E-Mail</a></li>
+          <li><a class="chip" href="https://www.linkedin.com/in/marcel-horstmann/" rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn</a></li>
+          <li><a class="chip" href="https://github.com/marcel-d12" rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · aus Papier, Pixeln und Code · <a href="/impressum/">Impressum und Datenschutz</a></p>
+    </footer>
+
   </main>
+
+  <script src="/kontakt.js"></script>
+
 </body>
 </html>

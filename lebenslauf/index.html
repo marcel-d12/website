@@ -4,25 +4,141 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marcel Horstmann</title>
+  <title>Lebenslauf – Marcel Horstmann</title>
+  <meta name="description" content="Kurzer Lebenslauf von Marcel Horstmann: Consultant, M. Sc. Physik, KI und Data Engineering. Die ausführliche Fassung gibt es auf Anfrage.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="alternate" hreflang="de" href="https://marcelhorstmann.com/lebenslauf/">
+  <link rel="alternate" hreflang="en" href="https://marcelhorstmann.com/en/cv/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>
-    :root { color-scheme: dark }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1c1f23; color: #ece8df; font: 17px/1.6 system-ui, sans-serif }
-    main { max-width: 34rem; padding: 2rem }
-    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .5rem }
-    h2 { font-size: 1.1rem; font-weight: 400; margin: 0 0 1rem }
-    p { margin: 0 0 1.5rem }
-    a { color: inherit; display: inline-block; padding: .5rem 1rem .5rem 0 }
-    a:focus-visible { outline: 2px solid }
-  </style>
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <main>
-    <h1>Marcel Horstmann</h1>
-    <h2>Hier wird gerade umgebaut.</h2>
-    <p>Die Startseite ist in Kürze wieder da. Direkte Links zu einzelnen Projekten funktionieren weiter.</p>
-    <a href="/kontakt/">Schreib mir</a> <a href="/impressum/">Impressum und Datenschutz</a> <a href="/en/" lang="en">English</a>
+<body class="seite-cv">
+  <main class="page">
+
+    <nav class="nav" aria-label="Seiten">
+      <a class="nav-link" href="/">Start</a>
+      <a class="nav-link" href="/lebenslauf/" data-kurz="CV" aria-current="page">Lebenslauf</a>
+      <a class="nav-link" href="/projekte/">Projekte</a>
+      <a class="nav-link" href="/zimmer/">Zimmer</a>
+      <a class="nav-link" href="/kontakt/">Kontakt</a>
+      <a class="sprache" href="/en/cv/" hreflang="en" lang="en">English</a>
+    </nav>
+
+    <p class="cv-anfrage">Das ist die Kurzfassung. Den ausführlichen Lebenslauf schicke ich gern auf Anfrage, <a data-mail="lebenslauf" href="/impressum/">per Mail</a> oder <a href="/kontakt/?anliegen=lebenslauf">über das Formular</a>.</p>
+
+    <article class="blatt cv-kurz" aria-labelledby="cv-name">
+
+      <header class="cv-kopf">
+        <div>
+          <h1 id="cv-name">Marcel Horstmann</h1>
+          <p class="cv-titel">KI und Data Engineering</p>
+          <p class="cv-unter">Consultant, M. Sc. Physik</p>
+          <dl class="cv-kontakt">
+            <div><dt>Ort</dt><dd>Jena</dd></div>
+            <div><dt>E-Mail</dt><dd><a data-mail="adresse" href="/impressum/">E-Mail schreiben</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/marcel-horstmann/" rel="me">linkedin.com/in/marcel-horstmann</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/marcel-d12" rel="me">github.com/marcel-d12</a></dd></div>
+            <div><dt>Sprachen</dt><dd>Deutsch (Muttersprache), Englisch (fließend)</dd></div>
+          </dl>
+        </div>
+        <img class="cv-foto" src="/img/marcel.jpg" width="640" height="800" alt="Porträt von Marcel Horstmann">
+      </header>
+
+      <section aria-labelledby="cv-arbeit">
+        <h2 id="cv-arbeit">Berufserfahrung</h2>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>Consultant</strong>, <a href="https://www.d-fine.com/">d-fine GmbH</a></p>
+            <p class="cv-zeit">seit 2023</p>
+          </div>
+          <p>Daten-, Software- und Regulatorikprojekte für die Finanzbranche, von der Entwicklung bis zum Testmanagement.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-kenntnisse">
+        <h2 id="cv-kenntnisse">Kenntnisse</h2>
+        <dl class="cv-felder">
+          <div><dt>KI und Agenten</dt><dd>Tägliche Arbeit mit KI-Agenten (Claude Code, MCP), LLM-Integration per API, Schutz vor Prompt Injection</dd></div>
+          <div><dt>Evaluation und Test</dt><dd>Evals, Teststrategie, automatisierte Tests, Ursachenanalyse, nachvollziehbare Dokumentation</dd></div>
+          <div><dt>Data Engineering</dt><dd>Python, SQL, PySpark, Datenmodellierung, ETL-Pipelines, Schnittstellen</dd></div>
+          <div><dt>Softwareentwicklung</dt><dd>JavaScript, Java, C++, Git, CI/CD, Docker</dd></div>
+          <div><dt>Plattformen</dt><dd>Databricks, Palantir Foundry, Google Cloud, Azure, PostgreSQL, ClickHouse</dd></div>
+          <div><dt>Beratung</dt><dd>Anforderungsanalyse, Fachkonzepte, verständliche Aufbereitung von Ergebnissen, Arbeit in Scrum-Teams</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="cv-ki">
+        <h2 id="cv-ki">Eigene KI-Projekte</h2>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>Paper Trail</strong></p>
+            <p class="cv-dazu">Ermittlungswerkzeug für Prüfer, allein gebaut beim BIG BERLIN HACK 2026</p>
+            <p class="cv-links"><a href="https://github.com/marcel-d12/paper-trail">Code</a>, <a href="https://youtu.be/cNMWIujyPIc">Demo-Video</a></p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>HNO erklärt</strong></p>
+            <p class="cv-dazu">Zeigt Patienten ihren HNO-Eingriff am 3D-Kopf, in fünf Sprachen</p>
+            <p class="cv-links"><a href="/hno/">Prototyp</a>, <a href="https://github.com/marcel-d12/hno_tool">Code</a></p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>KI spielt Blood on the Clocktower</strong></p>
+            <p class="cv-dazu">Claude-Agenten spielen das Deduktionsspiel, mit schriftlicher Erlaubnis des Verlags</p>
+            <p class="cv-links"><a href="/botc/">Videos</a></p>
+          </div>
+          <p class="cv-mehr"><a href="/projekte/">Alle Projekte</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-ausbildung">
+        <h2 id="cv-ausbildung">Ausbildung</h2>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>M. Sc. Physik</strong>, Universität Heidelberg</p>
+            <p class="cv-zeit">2020 – 2023</p>
+            <p class="cv-dazu">Schwerpunkt theoretische Teilchenphysik. Masterarbeit: The Heavy Quark Diffusion Coefficient in Functional QCD</p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>B. Sc. Physik</strong>, Friedrich-Schiller-Universität Jena</p>
+            <p class="cv-zeit">2017 – 2020</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cv-zertifikate">
+        <h2 id="cv-zertifikate">Zertifikate und Auszeichnungen</h2>
+        <ul class="cv-liste">
+          <li>Databricks Certified Data Engineer Associate</li>
+          <li>Palantir Foundry Data Engineer Associate</li>
+          <li>Google Cloud Associate Cloud Engineer</li>
+          <li>Microsoft Power Platform Fundamentals</li>
+          <li>Deutschlandstipendium</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="cv-engagement">
+        <h2 id="cv-engagement">Engagement</h2>
+        <div>
+          <div class="cv-stelle">
+            <p><strong>Jena Digital e. V.</strong>, persönliches Mitglied</p>
+            <p class="cv-zeit">seit 2026</p>
+          </div>
+          <div class="cv-stelle">
+            <p><strong>Studierendenrat der Universität Jena</strong>, Leiter Referat Inneres</p>
+            <p class="cv-zeit">2018 – 2020</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="cv-stand">Stand Dezember 2026</p>
+    </article>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · aus Papier, Pixeln und Code · <a href="/impressum/">Impressum und Datenschutz</a></p>
+    </footer>
+
   </main>
+
+  <script src="/kontakt.js"></script>
+
 </body>
 </html>
