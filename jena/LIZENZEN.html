@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LIZENZEN</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #1c1f23; --paper: #2b3036; --ink: #ece6d8; --soft: #b9b2a3; --accent: #e3a63b; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1, h2, h3, h4 { line-height: 1.25; } h1 { font-size: 1.8rem; }
+  a { color: var(--accent); } code { background: var(--paper); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--paper); padding: 12px; overflow-x: auto; } pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95rem; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #444b53; padding: 6px 8px; text-align: left; vertical-align: top; } th { background: var(--paper); }
+  blockquote { margin: 1em 0; padding: 4px 14px; border-left: 4px solid var(--accent); color: var(--soft); }
+  footer { margin-top: 48px; color: var(--soft); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Jena in 3D</h1>
+<p>Interaktives 3D-Modell von Jena (9 × 11 km) für den Browser, mit simuliertem Verkehr. Statische Dateien, kein Server-Code.</p>
+<table><thead><tr><th>Ordner</th><th>Inhalt</th></tr></thead><tbody>
+<tr><td><code>fertig/</code></td><td>Das fertige Modell. Nur dieser Ordner kommt auf die Website.</td></tr>
+<tr><td><code>web/</code></td><td>Quellcode (three.js, Vite)</td></tr>
+<tr><td><code>build/</code></td><td>Aufbereitung der Geodaten (Node.js)</td></tr>
+<tr><td><code>quellen/</code></td><td>Heruntergeladene Rohdaten</td></tr>
+</tbody></table>
+<h2>Ansehen</h2>
+<p><code>index.html</code> lässt sich nicht per Doppelklick öffnen, es braucht einen kleinen Webserver:</p>
+<p>cd web npm run preview</p>
+<p>Dann <a href="http://127.0.0.1:5179/">http://127.0.0.1:5179/</a> öffnen.</p>
+<h2>Auf die Website bringen</h2>
+<p>Den Inhalt von <code>fertig/</code> in einen eigenen Ordner der Website legen, zum Beispiel <code>jena/</code>. Alle Pfade sind relativ. In eine andere Seite einbetten:</p>
+<p>&lt;iframe src="/jena/?ui=0" title="Jena in 3D" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy"&gt;&lt;/iframe&gt;</p>
+<p>Parameter: <code>ansicht</code> (innenstadt, paradies, westviertel, lobeda, saaletal, fuchsturm), <code>zeit</code> (0 bis 24), <code>verkehr</code> (0 bis 4000), <code>drehen=1</code> (Rundflug), <code>namen=0</code> (ohne Ortsnamen), <code>ui=0</code> (ohne Bedienfeld).</p>
+<h2>Neu bauen</h2>
+<p>node build/1_laden.mjs osm        (ebenso: gelaende, dop-uebersicht, dop-mittel, dop-cir) node build/fein_auswahl.mjs node build/1_laden.mjs dop-fein node build/2_gelaende.mjs node build/3_luftbilder.mjs umland   (ebenso: stadt, mittel, fein) node build/4_gebaeude.mjs node build/5_verkehr.mjs node build/6_baeume.mjs cd web &amp;&amp; npm run build</p>
+<p>LoD2-Kacheln vorher von Hand beim Geoportal Thüringen laden und die GML-Dateien nach <code>quellen/lod2/gml/</code> entpacken.</p>
+<h2>Echt und geschätzt</h2>
+<ul>
+<li>Amtlich: Gelände, Luftbild, Gebäudeform und Dachform (LoD2). Außerhalb der LoD2-Kacheln am Rand: OpenStreetMap mit teils geschätzten Höhen.</li>
+<li>OpenStreetMap: Straßen, Schienen, Ampelstandorte, Brücken, ein Teil der Bäume.</li>
+<li>Erfunden: Fassaden und Fenster, Wandfarben ohne OSM-Angabe, Baumhöhen, Ampelphasen und der gesamte Verkehr (Simulation, keine Echtzeitdaten).</li>
+</ul>
+<h2>Quellen und Lizenzen</h2>
+<p>Der Quellenhinweis unten im Bild muss stehen bleiben.</p>
+<ul>
+<li>Gebäude (LoD2), Luftbilder (DOP20): © GDI-Th, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, verändert</li>
+<li>Gelände: DGM1 © GDI-Th, über <a href="https://mapterhorn.com/attribution">Mapterhorn</a> (dort als Datenlizenz Deutschland Namensnennung 2.0 geführt), verändert</li>
+<li>Straßen, Schienen, Randgebäude, Bäume: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, ODbL. Die daraus abgeleiteten Dateien <code>netz.bin</code>, <code>gebaeude.bin</code> und <code>baeume.bin</code> stehen ebenfalls unter der ODbL.</li>
+<li>three.js: MIT. Schriften Atkinson Hyperlegible und Bricolage Grotesque: SIL OFL.</li>
+</ul>
+<footer>Marcel Horstmann · marcelhorstmann.com</footer>
+</main>
+</body>
+</html>

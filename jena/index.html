@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jena in 3D</title>
+<meta name="description" content="Interaktives 3D-Modell der Stadt Jena mit animiertem Verkehr">
+  <script type="module" crossorigin src="./assets/index-CJVNtTuU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C1i3Fpeb.css">
+</head>
+<body>
+<div id="jena">
+  <canvas id="szene" tabindex="0" aria-label="3D-Ansicht der Stadt Jena. Ziehen zum Verschieben, rechte Maustaste zum Drehen, Mausrad zum Zoomen."></canvas>
+  <div id="orte" aria-hidden="true"></div>
+  <nav id="ansichten" aria-label="Ansichten"></nav>
+  <div id="regler">
+    <label><span>Uhrzeit</span><output id="zeitwert">13:00</output><input id="zeit" type="range" min="0" max="24" step="0.05" value="13"></label>
+    <label><span>Verkehr</span><output id="verkehrwert"></output><input id="verkehr" type="range" min="0" max="4000" step="100" value="2400"></label>
+    <div class="knoepfe">
+      <button id="mitfahren" type="button">Mitfahren</button>
+      <button id="drehen" type="button" aria-pressed="false">Rundflug</button>
+      <button id="namen" type="button" aria-pressed="true">Ortsnamen</button>
+    </div>
+  </div>
+  <p id="quellen">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> · Gebäude, Luftbild, Gelände: © GDI-Th, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, verändert · Höhenkacheln: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a></p>
+  <div id="laden" role="status"><strong>Jena</strong><span id="ladetext">Stadt wird geladen</span><i><b id="ladebalken"></b></i></div>
+</div>
+</body>
+</html>
