@@ -21,6 +21,7 @@ addEventListener('load', function () {
 // Filter: blendet Karten aus, deren data-area nicht passt, und Überschriften ohne Karten. Ohne JavaScript ist alles sichtbar.
 // Karten mit data-ab="JJJJ-MM-TT" zeigen sich erst ab diesem Tag (Geschenke, die noch keiner sehen soll).
 (function () {
+  if (!document.querySelector('.filters')) return; // Artikelseiten nutzen nur die Videos
   var karten = [].filter.call(document.querySelectorAll('[data-area]'), function (k) {
     return !k.dataset.ab || new Date() >= new Date(k.dataset.ab + 'T00:00:00');
   });

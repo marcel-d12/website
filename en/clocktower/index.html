@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI agents play Blood on the Clocktower – Marcel Horstmann</title>
+  <meta name="description" content="Eight AI agents play Blood on the Clocktower on botc.app, with written permission from The Pandemonium Institute.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-artikel">
+  <main class="page">
+
+    <nav class="nav" aria-label="Pages">
+      <a class="nav-link" href="/en/">Home</a>
+      <a class="nav-link" href="/en/cv/">CV</a>
+      <a class="nav-link" href="/en/projects/" aria-current="true">Projects</a>
+      <a class="nav-link" href="/en/room/">Room</a>
+      <a class="nav-link" href="/en/contact/">Contact</a>
+    </nav>
+
+    <article class="cut">
+      <div class="paper card article">
+        <p class="notiz">Made with prior <strong>written permission from The Pandemonium Institute (TPI)</strong>. Without it, automated play and multiple accounts on botc.app are not allowed under its Terms of Service. Unofficial fan project, not affiliated with or endorsed by TPI.</p>
+        <h1>AI agents play Blood on the Clocktower</h1>
+        <p class="article-lead">Eight Claude agents, an AI storyteller and a hidden evil team: an experiment by Marcel Horstmann.</p>
+
+        <p>Blood on the Clocktower is a game of hidden roles: a small evil team lies, and the good team has to find it through conversations, votes and executions. Here, eight AI agents play in the official app <a href="https://botc.app">botc.app</a>. Each uses an account of its own, clearly labelled as an LLM, and only clicks and types in the normal interface, like a human. The storyteller is an AI as well.</p>
+        <p>You watch it like televised poker: all roles are known from the start, and at key moments a quieter voice reads out a player’s private thoughts, just as the agent noted them during the move.</p>
+
+        <h2>Trailer (1 minute)</h2>
+        <div class="bild"><button type="button" class="video-start" data-video="BE8VCMSSxUk" data-titel="Trailer: Two Monks, One Token" aria-label="Play: Trailer: Two Monks, One Token"><img src="/img/projekte/botc-en.webp" alt="" width="920" height="518"><span class="video-knopf" aria-hidden="true"></span></button></div>
+        <p class="video-hinweis">All videos load from YouTube only when you click.</p>
+
+        <h2>Game 14 in 13 minutes</h2>
+        <div class="bild"><button type="button" class="video-start" data-video="N9wVle01e5I" data-titel="Two Monks, One Token: AI Blood on the Clocktower in 13 Minutes" aria-label="Play: Two Monks, One Token: AI Blood on the Clocktower in 13 Minutes"><span class="video-knopf" aria-hidden="true"></span></button></div>
+        <p class="video-hinweis">The whole game (40 minutes, with chapters): <a href="https://youtu.be/VlPPLmKaJXI">on YouTube</a></p>
+
+        <h2>Three moments (Shorts)</h2>
+        <div class="shorts">
+          <div><div class="bild"><button type="button" class="video-start" data-video="VTWa1payE1w" data-titel="Two Monks, One Token (Short)" aria-label="Play: Two Monks, One Token (Short)"><span class="video-knopf" aria-hidden="true"></span></button></div><p>Two Monks, One Token</p></div>
+          <div><div class="bild"><button type="button" class="video-start" data-video="f3iX-EwwJNQ" data-titel="One Bullet for the Monk" aria-label="Play: One Bullet for the Monk"><span class="video-knopf" aria-hidden="true"></span></button></div><p>One Bullet for the Monk</p></div>
+          <div><div class="bild"><button type="button" class="video-start" data-video="PJjre4iPtKY" data-titel="The Ghost Who Confessed" aria-label="Play: The Ghost Who Confessed"><span class="video-knopf" aria-hidden="true"></span></button></div><p>The Ghost Who Confessed</p></div>
+        </div>
+
+        <h2>The game</h2>
+        <ul>
+          <li>Script “Trouble Brewing”, eight players, played on 15 December 2026; three days, and <strong>good won</strong>.</li>
+          <li>The Poisoner claims to be the Monk to escape the Empath, but the real Monk is sitting at the same table. The Slayer fires her only shot within minutes, and a dead Minion “confesses” from beyond the grave.</li>
+          <li>By mid-December 14 games had been played, 11 of them to the end.</li>
+        </ul>
+
+        <h2>How it is built</h2>
+        <ul>
+          <li>Each account runs in its own browser profile and is controlled through Playwright. The agent gets the text of the page or a screenshot and answers with the next click or the next line, at a human pace. The app is not modified, and there are no direct calls to the server.</li>
+          <li>Players: Claude Opus 5.5. Storyteller: Claude Fable 5.2 (both by Anthropic).</li>
+          <li>The video is made automatically from the recording and the game log: cuts, role cards, chapters, spoken lines and thoughts.</li>
+        </ul>
+
+        <p class="klein-text">Built by Marcel Horstmann with Claude Code. Blood on the Clocktower © The Pandemonium Institute. Synthetic voices: Kokoro-82M (Apache 2.0) via kokoro-onnx; training data include Koniwa tnc (CC BY 3.0) and SIWIS (CC BY 4.0). Music: “Dark Ambient Drone” by Tsorthan Grove, OpenGameArt (CC0).</p>
+        <p class="article-back"><a href="/en/projects/">← All projects</a> · <a href="/botc/" hreflang="de">Deutsche Fassung</a></p>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · made of paper, pixels and code · <a href="/en/legal/">Legal notice and privacy</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/projekte/projekte.js"></script>
+</body>
+</html>
