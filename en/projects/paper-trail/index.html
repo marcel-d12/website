@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Trail: naming nobody without proof – Marcel Horstmann</title>
+  <meta name="description" content="How Paper Trail searched a company’s ledger of 1.08 million lines, found 16 of 20 people behind the fraud and accused nobody wrongly.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-artikel">
+  <main class="page">
+
+    <nav class="nav" aria-label="Pages">
+      <a class="nav-link" href="/en/">Home</a>
+      <a class="nav-link" href="/en/cv/">CV</a>
+      <a class="nav-link" href="/en/projects/" aria-current="true">Projects</a>
+      <a class="nav-link" href="/en/room/">Room</a>
+      <a class="nav-link" href="/en/contact/">Contact</a>
+    </nav>
+
+    <article class="cut">
+      <div class="paper card article">
+        <p class="post-date">BIG BERLIN HACK, 28 and 29 November 2026</p>
+        <h1>Paper Trail: naming nobody without proof</h1>
+<p class="article-lead">An investigation tool for auditors. It reads a company’s entire ledger, picks the few documents worth requesting, and names a person only when a document proves it. I built it alone in about 26 hours, with Claude Code writing the code.</p>
+<div class="bild"><button type="button" class="video-start" data-video="cNMWIujyPIc" data-titel="Paper Trail: demo video" aria-label="Play the Paper Trail demo video"><img src="/img/projekte/paper-trail.webp" alt="" width="920" height="518"><span class="video-knopf" aria-hidden="true"></span></button></div>
+<p class="video-hinweis">Demo video, 2 minutes. Loads from YouTube only when you click.</p>
+
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Final case</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People found</td>
+<td>16 of 20</td>
+</tr>
+<tr>
+<td>Wrong accusations</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Document requests</td>
+<td>151</td>
+</tr>
+<tr>
+<td>Leaderboard of the track</td>
+<td>row 3 of 13 teams</td>
+</tr>
+</tbody>
+</table></div>
+<p>The leaderboard ranks by people found minus wrong accusations; on a tie, fewer requests win. The track prize was decided separately and went to another team.</p>
+<h2>The problem</h2>
+<p>The track, set by the audit start-up Cortea, was called “Who Cooked the Books?”. For the final you get a test case prepared by the organisers: the ledger of a manufacturer, 1.08 million lines over 13 months. Somewhere in it are 20 people who committed fraud. The ledger is free to read, but every document behind an entry has to be requested, and every request counts against you. So does every innocent person you accuse.</p>
+<p>That makes it two problems. Which of a million lines deserves a question? And when do you know enough to put a name to it?</p>
+<h2>The idea: suspicion is not proof</h2>
+<p>Most of the design follows from keeping these two apart.</p>
+<p><strong>Suspicion</strong> comes from the free data. Thirty SQL rules flag unusual patterns, and each multiplies the odds of a case by a named factor. The result only decides which document to request next. When one more request is no longer expected to pay off, the tool stops proposing.</p>
+<p><strong>Proof</strong> comes only from documents. For each kind of case, a table says when the innocent explanation holds and when it is refuted. A person can be accused only if it is refuted for that person.</p>
+<figure><a href="/img/artikel/paper-trail-measures.webp"><img src="/img/artikel/paper-trail-measures.webp" alt="Suspicion from 0 to 100 per cent steers the next request; a proof level from 0 to 4 decides whom to accuse. An accusation needs both." width="1280" height="720" loading="lazy"></a><figcaption>Suspicion from 0 to 100 per cent steers the next request; a proof level from 0 to 4 decides whom to accuse. An accusation needs both.</figcaption></figure>
+<p>No number in it is a language model’s opinion. Where documents are text, code reads them. A vision model reads only scans and photos, and a value it reads counts only if it equals an amount in the ledger or a second, independent read agrees.</p>
+<h2>The lesson that shaped it: innocent twins</h2>
+<p>On the practice case the tool sent 36 test accusations to the organisers’ practice interface, 11 of them controls that were expected to fail. 28 came back “not established”.</p>
+<p>The reason: almost every pattern of fraud has an innocent twin that looks the same in the ledger. An invoice entered twice may be a supplier billing two stages at the same price. Pay after somebody has left may be a severance agreement. Overriding a check may simply be someone’s job.</p>
+<p>So every candidate gets a test that could clear them. In the final case, 43 of the 120 cases I asked about were cleared by a document. They stay visible, with the reason.</p>
+<h2>What the machine may not do</h2>
+<p>Everything up to the ranked proposal runs by itself. Two decisions stay with a human: spending a request and accusing a person. That is enforced in code. Only one module can reach the organisers’ interface, and it refuses to send without explicit approval. A hook also blocks any attempt by a coding agent to get around it.</p>
+<figure><a href="/img/artikel/paper-trail-workflow.webp"><img src="/img/artikel/paper-trail-workflow.webp" alt="The workflow: load, rules, rank, read, prove, decide. The auditor releases every request and sends every accusation." width="1280" height="720" loading="lazy"></a><figcaption>The workflow: load, rules, rank, read, prove, decide. The auditor releases every request and sends every accusation.</figcaption></figure>
+<p>In the final I released every request and sent all 16 accusations myself.</p>
+<h2>How I checked it</h2>
+<ul>
+<li><strong>A practice case</strong> with six people to find. The tool proves five of them and nobody else. The sixth it does not find.</li>
+<li><strong>Six invented companies</strong> with 31 hidden culprits, written by a separate Claude session that saw the task and the data format but never the detection code.</li>
+<li><strong>676 automated tests.</strong> Every change to the engine had to pass the tests, the practice case and the invented companies, even during the final.</li>
+</ul>
+<figure><a href="/img/artikel/paper-trail-result.webp"><img src="/img/artikel/paper-trail-result.webp" alt="People accused against documents requested in the final case. The dashed line shows random picks among the flagged entries." width="1280" height="720" loading="lazy"></a><figcaption>People accused against documents requested in the final case. The dashed line shows random picks among the flagged entries.</figcaption></figure>
+<p>The chart says 152 requests, the leaderboard 151. One request was sent and never answered, which is most likely the difference.</p>
+<h2>What it missed</h2>
+<p><strong>Four of the 20 people.</strong> The organisers’ interface gave no feedback during the final, so I cannot say what gave those four cover. What I do know is that the requests ended because time was up, with 69 proposals still open.</p>
+<p><strong>Most of the culprits in the invented companies.</strong> There it found only 9 of 31, again without a false accusation. Accusing whoever is named on the same ledger lines would have found 6 and accused 123 people wrongly. The tool is precise, but far from complete.</p>
+<p><strong>A trap I nearly walked into.</strong> One clerk had keyed the payments of three suppliers to the same private account, and the assistant already called the case proven. Then an email turned up in which a manager had asked for exactly these payments. The clerk was never accused, the manager was.</p>
+<h2>How it was built</h2>
+<p>Claude Code wrote nearly all of the code, in parallel sessions that shared a fixed data format. I decided the method, the order of work and what got merged. In the night, a second coding assistant reviewed the proof table and found ten ways in which it could still have accused somebody wrongly. All ten were closed before the final.</p>
+<p>Before the event I had prepared the working rules for the agents and the hook that guards the interface. The rest was written over the weekend.</p>
+<p><a href="https://github.com/marcel-d12/paper-trail">Code, method and full results on GitHub</a> · Python, ClickHouse, Gemini</p>
+        <p class="article-back"><a href="/en/projects/">← All projects</a></p>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · made of paper, pixels and code · <a href="/en/legal/">Legal notice and privacy</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/projekte/projekte.js"></script>
+</body>
+</html>
