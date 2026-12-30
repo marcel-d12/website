@@ -4,7 +4,7 @@
 
 - Amtlich: Gelände, Luftbild, Gebäudeform und Dachform (LoD2). Außerhalb der LoD2-Kacheln am Rand: OpenStreetMap mit teils geschätzten Höhen.
 - Amtlich auch: Geschosszahlen, soweit im LoD2 enthalten.
-- Von Hand nach Fotos gebaut: Physikalisch-Astronomische Fakultät (Max-Wien-Platz 1), JenTower, Universitätshauptgebäude, Rathaus, Hanfried, Turm der Stadtkirche St. Michael, Johannistor, Volkshaus, Phyletisches Museum, Ernst-Abbe-Denkmal, Bismarckturm und das Planetarium. Maße und Details sind geschätzt. Die Fotos (Wikimedia Commons) dienten nur als Vorlage und sind nicht enthalten.
+- Von Hand nach Fotos gebaut: Physikalisch-Astronomische Fakultät (Max-Wien-Platz 1), JenTower, Universitätshauptgebäude, Rathaus, Hanfried, Turm der Stadtkirche St. Michael, Johannistor, Volkshaus, Phyletisches Museum, Ernst-Abbe-Denkmal, Bismarckturm und das Planetarium. Farbe und Fensterraster nach Fotos: Zeiss-Hochhäuser Bau 36 und Bau 59, Goethe-Galerie, Universitätsbibliothek, Alter Paradiesbahnhof, Villa Schott. Maße und Details sind geschätzt. Die Fotos (Wikimedia Commons) dienten nur als Vorlage und sind nicht enthalten.
 - OpenStreetMap: Läden, Eingänge, Parkplätze, Hecken, Bänke, Wegebeläge, Straßen, Schienen, Ampelstandorte, Brücken, ein Teil der Bäume.
 - Erfunden: Fußgänger, Räder und parkende Autos (nur die Parkflächen sind echt), Fassaden und Fenster, Wandfarben ohne OSM-Angabe, Baumhöhen, Ampelphasen und der gesamte Verkehr (Simulation, keine Echtzeitdaten).
 
