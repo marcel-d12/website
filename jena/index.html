@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jena in 3D</title>
 <meta name="description" content="Interaktives 3D-Modell der Stadt Jena mit animiertem Verkehr">
-  <script type="module" crossorigin src="./assets/index-C4jhzwNp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C1i3Fpeb.css">
+
+  <script type="module" crossorigin src="./assets/index-DrKK4oqy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BRcYKUJ3.css">
 </head>
 <body>
 <div id="jena">
@@ -19,6 +20,7 @@
     <label><span>Verkehr</span><output id="verkehrwert"></output><input id="verkehr" type="range" min="0" max="4000" step="100" value="2400"></label>
     <div class="knoepfe">
       <button id="mitfahren" type="button">Mitfahren</button>
+      <button id="fahrersicht" type="button" aria-pressed="false" hidden>Fahrersicht</button>
       <button id="drehen" type="button" aria-pressed="false">Rundflug</button>
       <button id="namen" type="button" aria-pressed="true">Ortsnamen</button>
     </div>
@@ -26,5 +28,6 @@
   <p id="quellen">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> · Gebäude, Luftbild, Gelände: © GDI-Th, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, verändert · Höhenkacheln: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a> · <a href="./LIZENZEN.html">Alle Quellen</a></p>
   <div id="laden" role="status"><strong>Jena</strong><span id="ladetext">Stadt wird geladen</span><i><b id="ladebalken"></b></i></div>
 </div>
+
 </body>
 </html>
