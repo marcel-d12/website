@@ -23,6 +23,14 @@ Icons made by:
 - HeavenlyDog: catapult
 - Sbed: death-skull, falling
 
+## Regelwerte der Werkstatt
+
+Erfahrungspunkte je Herausforderungsgrad, EP-Budget für Begegnungen, Übungsbonus, Trefferwürfel, Rettungswürfe und die Zuordnung der Fertigkeiten in `src/js/werkstatt-daten.js`:
+
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <https://www.dndbeyond.com/srd>. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at <https://creativecommons.org/licenses/by/4.0/legalcode>.
+
+Änderungen: übersetzt, gekürzt, als Tabellen umgesetzt. Die Texte zu Wesen, Gegenständen, Zaubern, Personen, Handouts und Zufallstabellen (`src/js/werkstatt-vorrat.js`) sowie die Richtwerte für Gegner sind eigene Arbeit.
+
 ## Schriften
 
 Eingebettet unter der SIL Open Font License 1.1 (<https://openfontlicense.org>):
