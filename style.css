@@ -990,3 +990,7 @@ html:not(.zimmer-an) .tafel { margin-top: 18px; }
   .zettel, .zettel .poststempel { animation: none; }
   .tag-zahl { transition: none; }
 }
+
+/* Startseite ohne Pixelfiguren (30.12.2026): Lebenslaufblatt mittig, vom Zimmer nur das Bild */
+.tuer-beruf .mini-cv { left: 50%; margin-left: -86px; }
+@media (max-width: 640px) { .tuer-beruf .mini-cv { margin-left: -52px; } }
