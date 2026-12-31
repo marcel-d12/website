@@ -5,7 +5,7 @@ body{display:flex;flex-direction:column;height:100dvh}iframe{border:0;position:a
 .leiste{display:flex;gap:6px;padding:6px;flex:none;background:#0b1636}select,button,input{font:inherit;min-height:44px;border-radius:10px;border:1px solid #3a6fc8;background:#13265c;color:#fff;padding:0 10px;min-width:0}select{flex:1}.reiter button{flex:1;font-weight:600}.an{background:#ffc53d!important;color:#2a1800!important;border-color:#ffc53d!important}button:disabled{opacity:.4}
 #handys{position:relative;flex:1;min-height:0;overflow:hidden}#handys div{position:absolute;inset:0;visibility:hidden}#handys div.da{visibility:visible}
 #pw{position:fixed;inset:0;z-index:9;background:#060a1c;display:grid;place-content:center;gap:12px;padding:24px;text-align:center}#pw[hidden]{display:none}#pw p{margin:0;max-width:34ch}
-@media(orientation:landscape){body{display:grid;grid-template:auto auto 1fr/1.5fr 1fr}#lw{grid-row:1/4;max-height:none;height:100dvh;aspect-ratio:auto}}</style><script>globalThis.V='mybewpfd';globalThis.FASSUNG='31.12., 11:19';/* GitHub Pages hält Seiten bis zu 10 Minuten fest: Gibt es eine neuere Fassung, gleich dorthin */
+@media(orientation:landscape){body{display:grid;grid-template:auto auto 1fr/1.5fr 1fr}#lw{grid-row:1/4;max-height:none;height:100dvh;aspect-ratio:auto}}</style><script>globalThis.V='mybg34im';globalThis.FASSUNG='31.12., 11:52';/* GitHub Pages hält Seiten bis zu 10 Minuten fest: Gibt es eine neuere Fassung, gleich dorthin */
 (async()=>{try{const n=(await(await fetch('../version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),q=new URLSearchParams(location.search);if(/^[a-z0-9]{6,12}$/.test(n)&&n>V&&q.get('v')!==n){q.set('v',n);location.replace(location.pathname+'?'+q+location.hash)}}catch{}})()</script></head><body>
 <form id="pw" hidden><b>Silvester Show: Testseite</b><p>Hier siehst du Leinwand und Handy zusammen und kannst jede Frage einzeln ausprobieren.</p><input id="p" placeholder="Passwort" autocapitalize="off" autocomplete="off" aria-label="Passwort"><button class="an">Los</button></form>
 <div id="lw"></div>
@@ -13,7 +13,7 @@ body{display:flex;flex-direction:column;height:100dvh}iframe{border:0;position:a
 <div class="leiste reiter"><button type="button" data-h="0" class="an">Spieler 1</button><button type="button" data-h="1">Spieler 2</button><button type="button" data-h="2">Spielleitung</button></div>
 <div id="handys"></div>
 <script>
-const $=(s)=>document.querySelector(s),schutz=''==='1',KEY='silvester-pw',CODE='TEST';
+const $=(s)=>document.querySelector(s),schutz='1'==='1',KEY='silvester-pw',CODE='TEST';
 const handys=[['Spieler 1',''],['Spieler 2',''],['Leitung','&host']];
 const lies=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 function passe(d){const f=d.firstChild;if(!f)return;const w=d.clientWidth,h=d.clientHeight,k=Math.min(1,w/360,h/600);f.style.width=w/k+'px';f.style.height=h/k+'px';f.style.transform=`scale(${k})`}
@@ -27,7 +27,7 @@ function los(){
   document.querySelector('.reiter').onclick=(e)=>{const b=e.target.closest('button');if(b)zeig(+b.dataset.h)};
   const S=()=>l.contentWindow.SHOW,W=$('#frage');
   /* erst die Leinwand, dann ein Handy nach dem anderen: schont kleine Telefone */
-  const uhr=setInterval(()=>{let s;try{s=S()}catch{}if(!s)return;const n=s.zustand.spieler.length;if(n<3){lade(n===0?0:n===1?2:1);return}clearInterval(uhr);
+  const uhr=setInterval(()=>{let s;try{s=S()}catch{}if(!s){let q;try{q=l.contentDocument.querySelector('#torpw')}catch{}if(q&&!q.hidden){clearInterval(uhr);localStorage.removeItem(KEY);location.reload()}return}const n=s.zustand.spieler.length;if(n<3){lade(n===0?0:n===1?2:1);return}clearInterval(uhr);
     s.starte('quiz');const li=s.spiel.liste();W.innerHTML='<option value="">Quiz: Frage auswählen …</option><option value="bombe">Bombenspiel: Fünf vor Wumms</option>'+li.map(([a,b])=>`<option value="${a}">${b}</option>`).join('');W.disabled=$('#naechste').disabled=false},300);
   const spring=()=>{const v=W.value,s=S();if(!v)return;if(v==='bombe'){if(s.zustand.spiel!=='bombe')s.starte('bombe');zeig(2);return}if(s.zustand.spiel!=='quiz')s.starte('quiz');s.spiel.springe(v)};
   W.onchange=spring;$('#naechste').onclick=()=>{W.selectedIndex=(W.selectedIndex+1)%W.options.length;if(!W.value)W.selectedIndex=1;if(W.value==='bombe')W.selectedIndex++;spring()};
