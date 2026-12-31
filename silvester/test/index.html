@@ -12,7 +12,7 @@ body{display:flex;flex-direction:column;height:100dvh}iframe{border:0;position:a
 <div class="leiste reiter"><button type="button" data-h="0" class="an">Spieler 1</button><button type="button" data-h="1">Spieler 2</button><button type="button" data-h="2">Spielleitung</button></div>
 <div id="handys"></div>
 <script>
-const $=(s)=>document.querySelector(s),schutz='1'==='1',KEY='silvester-pw',CODE='TEST22';
+const $=(s)=>document.querySelector(s),schutz=''==='1',KEY='silvester-pw',CODE='TEST22';
 const handys=[['Spieler 1',''],['Spieler 2',''],['Leitung','&host']];
 const lies=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
 function passe(d){const f=d.firstChild;if(!f)return;const w=d.clientWidth,h=d.clientHeight,k=Math.min(1,w/360,h/600);f.style.width=w/k+'px';f.style.height=h/k+'px';f.style.transform=`scale(${k})`}
