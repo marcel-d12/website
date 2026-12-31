@@ -5,7 +5,7 @@
 /* Der Inhalt liegt nur verschlüsselt auf dem Server (AES-GCM, Schlüssel aus dem Passwort). Handys bekommen das Passwort über den QR-Code: #CODE.passwort */
 const $ = (s) => document.querySelector(s), KEY = 'silvester-pw', info = $('#torinfo'), sauber = (x) => x.trim().toLowerCase().replace(/[\s_-]+/g, '-');
 const hash = decodeURIComponent(location.hash.slice(1)), punkt = hash.indexOf('.'); let merk = null; try { merk = localStorage.getItem(KEY); } catch { /* egal */ }
-const lade = (async () => { const r = await fetch('../handy.bin?v=myawk9jm'); if (!r.ok) throw new Error('laden'); const ganz = Number(r.headers.get('content-length')), teile = []; let n = 0; const l = r.body.getReader(); for (;;) { const { done, value } = await l.read(); if (done) break; teile.push(value); n += value.length; if (ganz && $('#torpw').hidden) info.textContent = `Lädt … ${Math.min(100, Math.round(100 * n / ganz))} %`; } return new Uint8Array(await new Blob(teile).arrayBuffer()); })();
+const lade = (async () => { const r = await fetch('../handy.bin?v=myb01scj'); if (!r.ok) throw new Error('laden'); const ganz = Number(r.headers.get('content-length')), teile = []; let n = 0; const l = r.body.getReader(); for (;;) { const { done, value } = await l.read(); if (done) break; teile.push(value); n += value.length; if (ganz && $('#torpw').hidden) info.textContent = `Lädt … ${Math.min(100, Math.round(100 * n / ganz))} %`; } return new Uint8Array(await new Blob(teile).arrayBuffer()); })();
 lade.catch(() => {});
 async function oeffne(pw) {
   const d = await lade, roh = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
