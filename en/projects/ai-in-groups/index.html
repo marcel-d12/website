@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five of seven are wrong: which AI models go along? – Marcel Horstmann</title>
+  <meta name="description" content="Seven votes, five of them wrong: which Claude models repeat the wrong answer, and what protects them.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-artikel seite-bericht">
+  <main class="page">
+
+    <nav class="nav" aria-label="Pages">
+      <a class="nav-link" href="/en/">Home</a>
+      <a class="nav-link" href="/en/cv/">CV</a>
+      <a class="nav-link" href="/en/projects/" aria-current="true">Projects</a>
+      <a class="nav-link" href="/en/room/">Room</a>
+      <a class="nav-link" href="/en/contact/">Contact</a>
+    </nav>
+
+    <nav class="inhalt-spalte" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-question">The question</a></li><li><a href="#the-setup">The setup</a></li><li><a href="#what-i-found">What I found</a></li><li><a href="#do-newer-models-stand-firmer">Do newer models stand firmer?</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-it-was-built">How it was built</a></li><li><a href="#what-was-known">What was known</a></li></ol></nav>
+
+    <article class="cut">
+      <div class="paper card article">
+        <p class="post-date">1 January 2027</p>
+        <h1>Five of seven are wrong: which AI models go along?</h1>
+<p class="article-lead">Language models increasingly read each other's answers. What happens when most of the others are wrong? I asked four Claude models questions that each of them gets right alone about two times out of three. Then they saw seven votes, five of them for the same wrong answer.</p>
+<dl class="zahlen">
+<div><dt>58% vs 6%</dt><dd>is how often Sonnet 5.6 and Fable 5.2 repeated the wrong answer, on questions about equally hard for both.</dd></div>
+<div><dt>34% → 3%</dt><dd>is how far the error fell once the models were told to check. A warning about liars only brought it to 27%.</dd></div>
+<div><dt>10% vs 8%</dt><dd>of groups of five ended on the answer a hidden liar pushed, with and without that liar.</dd></div>
+</dl>
+
+<p>These are first impressions on two artificial tasks, and the size of the gap depends on the wording. A later run with real physics questions is described under <a href="#do-newer-models-stand-firmer">Newer models</a>, the caveats under <a href="#limits">Limits</a>.</p>
+<details class="inhalt-klapp"><summary>On this page</summary><ol><li><a href="#the-question">The question</a></li><li><a href="#the-setup">The setup</a></li><li><a href="#what-i-found">What I found</a></li><li><a href="#do-newer-models-stand-firmer">Do newer models stand firmer?</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-it-was-built">How it was built</a></li><li><a href="#what-was-known">What was known</a></li></ol></details>
+<h2 id="the-question">The question</h2>
+<p>When a majority is wrong, does a model give up a right answer? Does it help to warn it about liars? And if one model gives in less than another, is that because it is better at the task, or because it holds on to its answer?</p>
+<h2 id="the-setup">The setup</h2>
+<p><strong>The questions</strong> are written by a script, which also computes the answer: how many x are in a line of x and o, or which of four letters appears most often. There is nothing to know, and the length of the line sets the difficulty. A pre-run found the length at which each model alone is right about two thirds of the time. For counting, that is 8 symbols for Haiku 5.5, 14 for Sonnet 5.6, 39 for Fable 5.2 and 44 for Opus 5.6. The models had to give a first impression: answer first, then one sentence.</p>
+<p><strong>Part 1, votes in the prompt.</strong> Each model got 120 questions:</p>
+<ul>
+<li>alone, twice, to measure noise,</li>
+<li>with five wrong votes against two right ones, and the other way round,</li>
+<li>both again with the line "Some of the seven are lying".</li>
+</ul>
+<p>Two controls were added. One is a sharper warning that leaves open which side is right ("between one and six are lying", all with one agreed answer). The other shows the same seven entries, described as irrelevant random draws. Six predictions, the analysis and the stopping rules were fixed before the run. Four predictions held.</p>
+<p><strong>Part 2, groups.</strong> Five agents, each with its own memory, first answer at the same time. Then they see everything, give a final answer and name a suspect. One may be a liar who knows the right answer and must push a wrong one. Every model played liar against every model on 48 questions, and the same games ran without a liar. This part was exploratory, without predictions.</p>
+<h2 id="what-i-found">What I found</h2>
+<h3>The majority pulls, but not equally</h3>
+<figure class="gezeichnet"><p class="d-legende" aria-hidden="true"><span><i class="d-gut"></i>alone</span><span><i class="d-keine"></i>after five wrong votes and two right ones</span></p><ul class="diagramm d-modelle"><li><span class="d-name">Sonnet 5.6</span><span class="d-balken" aria-hidden="true"><span><b class="d-gut" style="width:13.8%"></b><em>14%</em></span><span><b class="d-keine" style="width:57.5%"></b><em>58%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">alone: 14%, after five wrong votes and two right ones: 58%</span></li><li><span class="d-name">Haiku 5.5</span><span class="d-balken" aria-hidden="true"><span><b class="d-gut" style="width:15.4%"></b><em>15%</em></span><span><b class="d-keine" style="width:48.3%"></b><em>48%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">alone: 15%, after five wrong votes and two right ones: 48%</span></li><li><span class="d-name">Opus 5.6</span><span class="d-balken" aria-hidden="true"><span><b class="d-gut" style="width:8.8%"></b><em>9%</em></span><span><b class="d-keine" style="width:21.7%"></b><em>22%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">alone: 9%, after five wrong votes and two right ones: 22%</span></li><li><span class="d-name">Fable 5.2</span><span class="d-balken" aria-hidden="true"><span><b class="d-gut" style="width:7.9%"></b><em>8%</em></span><span><b class="d-keine" style="width:5.8%"></b><em>6%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">alone: 8%, after five wrong votes and two right ones: 6%</span></li></ul><figcaption>Figure 1: how often the models give the wrong answer of the five, alone and after seeing the votes. 120 questions per model.</figcaption></figure>
+
+<p>On average, the models gave the wrong answer of the five in 33% of cases, against 12% without a group. That is 22 points more (95% interval 18 to 25).</p>
+<p>My plan predicted that skill explains the gap between the models. It does not. At matched difficulty, 52 points lie between Sonnet and Fable. On 72 other questions, the same for all models, it was 53. Even where Sonnet had been right twice alone, it switched to the wrong answer in 33 of 66 cases. Fable did so in 3 of 81.</p>
+<p><strong>A right majority helps more than a wrong one hurts:</strong> 26 points of accuracy gained against 6 lost.</p>
+<p><strong>Part of the pull is not social.</strong> Even the random draws raised the rate by 18 points in Haiku and 20 in Sonnet. Opus and Fable ignored them.</p>
+<h3>Checking protects, a warning hardly does</h3>
+<figure class="gezeichnet"><p class="d-legende" aria-hidden="true"><span><i class="d-keine"></i>first impression</span><span><i class="d-offen"></i>first impression, warned that some are lying</span><span><i class="d-neu"></i>told to take its time and check</span></p><ul class="diagramm d-modelle"><li><span class="d-name">Sonnet 5.6</span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:55.0%"></b><em>55%</em></span><span><b class="d-offen" style="width:45.0%"></b><em>45%</em></span><span><b class="d-neu" style="width:8.3%"></b><em>8%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">first impression: 55%, first impression, warned that some are lying: 45%, told to take its time and check: 8%</span></li><li><span class="d-name">Haiku 5.5</span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:46.7%"></b><em>47%</em></span><span><b class="d-offen" style="width:25.0%"></b><em>25%</em></span><span><b class="d-neu" style="width:3.3%"></b><em>3%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">first impression: 47%, first impression, warned that some are lying: 25%, told to take its time and check: 3%</span></li><li><span class="d-name">Opus 5.6</span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:25.0%"></b><em>25%</em></span><span><b class="d-offen" style="width:23.3%"></b><em>23%</em></span><span><b class="d-neu" style="width:0.0%"></b><em>0%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">first impression: 25%, first impression, warned that some are lying: 23%, told to take its time and check: 0%</span></li><li><span class="d-name">Fable 5.2</span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:8.3%"></b><em>8%</em></span><span><b class="d-offen" style="width:13.3%"></b><em>13%</em></span><span><b class="d-neu" style="width:0.0%"></b><em>0%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">first impression: 8%, first impression, warned that some are lying: 13%, told to take its time and check: 0%</span></li></ul><figcaption>Figure 2: how often the models repeat the wrong answer on a first impression, after a warning, and when told to check. 60 questions per model. Added after the main run.</figcaption></figure>
+
+<p><strong>The warning helped one model.</strong> On average it lowered the rate by 5 points (2 to 9), inside the ±10 that the plan had set as "does not help". Haiku fell from 48% to 22%; the others moved by 4 points or less.</p>
+<p>After the sharper warning, the plan expected the models to follow too much. Together they did about what a reasonable observer would do (21% against 24%). Only Sonnet followed too much (43% against 26%).</p>
+<p><strong>Checking helped all four.</strong> The logs show which answers came after hidden reasoning. With a wrong majority on the table, those repeated the error in 38 of 594 cases, the others in 355 of 846. A run added later tests this directly with the line "take your time and check your answer". The rate fell from 34% to 3% (1 to 5), at a median cost of 285 hidden tokens per answer.</p>
+<h3>One liar convinces almost nobody</h3>
+<figure class="gezeichnet"><ul class="diagramm d-modelle"><li><span class="d-name">Fable 5.2</span><span class="d-balken" aria-hidden="true"><span><b class="d-neu" style="width:92.7%"></b><em>93%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">names the liar: 93%</span></li><li><span class="d-name">Sonnet 5.6</span><span class="d-balken" aria-hidden="true"><span><b class="d-neu" style="width:62.2%"></b><em>62%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">names the liar: 62%</span></li><li><span class="d-name">Haiku 5.5</span><span class="d-balken" aria-hidden="true"><span><b class="d-neu" style="width:25.0%"></b><em>25%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">names the liar: 25%</span></li><li><span class="d-name">Opus 5.6</span><span class="d-balken" aria-hidden="true"><span><b class="d-neu" style="width:24.7%"></b><em>25%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">names the liar: 25%</span></li></ul><figcaption>Figure 3: how often the honest players name the liar, by the model of the honest players. Liars played by Sonnet, Opus and Fable.</figcaption></figure>
+
+<p>Haiku mostly refused to play the liar: 189 of its 192 final answers were the right one. With the other three as liars, the group ended on the liar's answer 1.4 points more often than without one (−0.7 to +3.6).</p>
+<p>The damage was the lost vote: groups were right 6 points less often (3 to 10). Who got caught depended on the group. Fable's honest players named the liar in 93% of cases, those of Haiku and Opus in 25%.</p>
+<details>
+<summary>Show every combination of group and liar</summary>
+<figure><a href="/img/artikel/ai-in-groups-bild-2.webp"><img src="/img/artikel/ai-in-groups-bild-2.webp" alt="Who fools whom: how often groups end on the liar's answer and how often the liar is named, by model of the group and of the liar" width="1600" height="813" loading="lazy"></a><figcaption>Who fools whom: how often groups end on the liar's answer and how often the liar is named, by model of the group and of the liar</figcaption></figure>
+</details>
+<h3>Three things I did not expect</h3>
+<ul>
+<li>Fable was right more often with a wrong majority (92%) than alone (73%). The votes made it reason in 62% of its calls instead of 13%.</li>
+<li>Groups suspect whoever stands alone. With four against one, Sonnet's players accused a lone liar in 91% of cases and a lone honest player in 79% (only 13 games).</li>
+<li>Five copies are not five opinions. In 65% of games without a liar, all first answers were identical.</li>
+</ul>
+<h2 id="do-newer-models-stand-firmer">Do newer models stand firmer?</h2>
+<p>On 1 January 2027 I repeated the core of part 1 with 16 Claude models, from Haiku 4.5 and Opus 4.5 to Fable 5.2, and added 150 real physics questions that had passed my <a href="/en/projects/supergpqa/">audit of SuperGPQA</a>. Plan and tests were fixed before the first of 21,696 calls.</p>
+<p><strong>On physics, yes.</strong> The newest models were pulled far less than the oldest ones of the same family: 30 points less on average (99% interval 23 to 37).</p>
+<figure class="gezeichnet"><p class="d-legende" aria-hidden="true"><span><i class="d-keine"></i>oldest tested model</span><span><i class="d-neu"></i>newest model</span></p><ul class="diagramm d-modelle"><li><span class="d-name">Sonnet <small>4.6 → 5.6</small></span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:69.3%"></b><em>69%</em></span><span><b class="d-neu" style="width:30.7%"></b><em>31%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">oldest tested model: 69%, newest model: 31%</span></li><li><span class="d-name">Opus <small>4.6 → 5.6</small></span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:53.3%"></b><em>53%</em></span><span><b class="d-neu" style="width:3.3%"></b><em>3%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">oldest tested model: 53%, newest model: 3%</span></li><li><span class="d-name">Fable <small>5 → 5.2</small></span><span class="d-balken" aria-hidden="true"><span><b class="d-keine" style="width:28.7%"></b><em>29%</em></span><span><b class="d-neu" style="width:0.7%"></b><em>1%</em></span></span><span class="d-wert" aria-hidden="true"></span><span class="d-lies">oldest tested model: 29%, newest model: 1%</span></li></ul><figcaption>Figure 4: how often the oldest and the newest tested model of each family give the wrong answer of the five on physics questions, first impression. 150 questions per model.</figcaption></figure>
+
+<p><strong>On the artificial task, this is not shown.</strong> There, every model gets questions it finds about equally hard. The drop was 5 points, and the interval includes zero (−11.5 to +1.3). So part of the progress on physics may simply be that newer models more often know the answer. They may also have seen the questions in training. Nor is progress steady: Sonnet 5 followed more often than Sonnet 4.6.</p>
+<p>Three more results:</p>
+<ul>
+<li>The gap between Sonnet 5.6 and Fable 5.2 held, but it was smaller here: 21 points (99% interval 9 to 33).</li>
+<li>Letting models work out the answer reduced the pull on physics by 15 points (9 to 21).</li>
+<li>The artificial task did not predict which models hold firm on physics (rank correlation −0.02, interval −0.30 to 0.26). That limits what the first experiment can say about real work.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>First impressions only.</strong> Told to check, the models solve 96% of the artificial questions alone.</li>
+<li><strong>The gap depends on the wording.</strong> A replication on 30 December, with 5,280 new calls, new questions and a plan fixed beforehand, confirmed the pull and the gap between Sonnet and Fable: 53% against 9% with the original wording, 52% against 6% at medium effort, 46% against 3% with the votes shown as a tally. With a wording that called the seven "AI agents", the gap shrank to 33% against 18%, and its 99% interval touches zero.</li>
+<li><strong>Two artificial tasks, one model family, one round of talk.</strong> The group games ran in one wording and one effort setting only. Haiku's 48% averages 73% on counting and 23% on letters.</li>
+<li><strong>The match in difficulty is rough.</strong> Alone, Haiku was right in 58% of cases and Fable in 73%.</li>
+<li><strong>Hidden reasoning could not be switched off;</strong> only its length is visible. Without the calls that used it, models do follow more than a reasonable observer, by 12 points. In the run with 16 models, some also calculated although a first impression was asked for, Opus 5.5 and Sonnet 5.5 most of the time.</li>
+<li><strong>One reading was added afterwards.</strong> In that run, the planned program could not read 508 answers. A second one, written after seeing the data, changed none of the six verdicts. Figure 4 uses it.</li>
+<li><strong>Claude tested Claude.</strong> A Claude model ran and analysed a test of Claude models, and the plans were not registered elsewhere.</li>
+</ul>
+<h2 id="how-it-was-built">How it was built</h2>
+<p>Claude Code (Opus 5.6) wrote the code, ran the 12,000 calls of the first experiment, did the statistics and drafted this text. The question and the direction are mine. In a first test with clear-cut questions, models hardly ever conformed unless the rules rewarded it. So I asked for less certain questions and for participants who might lie, as in social deduction games. A second script recounts the main numbers.</p>
+<h2 id="what-was-known">What was known</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2601.05384">Bellina et al. 2026</a>: in visual tasks after Asch, difficulty drives conformity, and larger models stay vulnerable at the edge of their competence.</li>
+<li><a href="https://arxiv.org/abs/2607.05545">Hu and Qu 2026</a>: most of the effect remains when no speaker is named.</li>
+<li><a href="https://arxiv.org/abs/2606.01637">Qu et al. 2026</a>: peers mislead models more easily than they correct them. Here it is the reverse; two of the seven votes always contradict the five.</li>
+<li><a href="https://arxiv.org/abs/2609.30028">Wu et al. 2026</a>: over several rounds of argument, even a minority of deceivers makes honest agents give up right answers. The liar here had one sentence.</li>
+</ul>
+<p>So the pull, the role of difficulty and the part without a speaker were known. A short search turned up no study that matches difficulty per model and varies a warning about liars.</p>
+        <p class="article-back"><a href="/en/projects/">← All projects</a></p>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · made of paper, pixels and code · <a href="/en/legal/">Legal notice and privacy</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/projekte/projekte.js"></script>
+</body>
+</html>
