@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>43% of SuperGPQA&#x27;s physics questions cannot be scored as intended – Marcel Horstmann</title>
+  <meta name="description" content="An audit of the benchmark SuperGPQA: 43% of its physics questions cannot be scored as intended.">
+  <meta name="theme-color" content="#1c1f23">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="seite-artikel">
+  <main class="page">
+
+    <nav class="nav" aria-label="Pages">
+      <a class="nav-link" href="/en/">Home</a>
+      <a class="nav-link" href="/en/cv/">CV</a>
+      <a class="nav-link" href="/en/projects/" aria-current="true">Projects</a>
+      <a class="nav-link" href="/en/room/">Room</a>
+      <a class="nav-link" href="/en/contact/">Contact</a>
+    </nav>
+
+    <article class="cut">
+      <div class="paper card article">
+        <p class="post-date">1 January 2027</p>
+        <h1>43% of SuperGPQA&#x27;s physics questions cannot be scored as intended</h1>
+<p class="article-lead"><strong>TL;DR.</strong> SuperGPQA is a multiple-choice test with 26,529 graduate-level questions. Model makers still report it: <a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B">Qwen3.5's model card</a> lists six models between 67.3 and 74.0. I had two Claude models audit the answer keys of its science and engineering part, physics first and completely.</p>
+<ol>
+<li><strong>43%</strong> of the 2,845 physics questions cannot be scored as intended: the key is wrong (24%), no option is right (7%), several are (9%), or the question cannot be decided (3%). Counting only the first two kinds, it is 31%. In the other 14,876 science and engineering questions it is 28%. The same audit finds 8.5% in the physics part of MMLU-Pro.</li>
+<li><strong>23%</strong> of the physics questions look wrong without any Claude model. On them, o1, o3-mini and DeepSeek-R1, recorded by the benchmark's authors in early 2025, all chose the same option, and it is not the key.</li>
+<li><strong>58% to 88%:</strong> DeepSeek-R1's score on the published physics part and on a repaired one, with 593 new keys and 633 questions taken out. On the published part, even a solver that never errs would end up at about 65% to 69%.</li>
+</ol>
+<h2>Question</h2>
+<p>A benchmark score mixes two things: what a model cannot do, and what the key gets wrong. How large is the second part here?</p>
+<p>I simply wanted to see how good frontier models already are at theoretical physics, and at physics in general.</p>
+<h2>How the audit works</h2>
+<p><strong>Stage 1, blind answers.</strong> Two Claude models (Opus 5.6 and Fable 5.2) solve every question separately, without seeing the key. They may also say that no option is right or that the question cannot be decided. If both arrive at the key, the question counts as sound.</p>
+<p><strong>Stage 2, dispute.</strong> The others, 47% in physics, get a hearing before the same two models. One of them makes the best honest case for the key; in physics it gave up in 80% of the cases. Then each model acts as a judge: it sees the key, both solutions and that case, works the question out itself and gives a verdict. In physics the two agreed 94% of the time; otherwise a third, longer look decided. Typos, loose wording and rounding are no defects as long as a sensible reader ends up at exactly one option.</p>
+<p>The method, the checks and eight predictions were fixed in a plan before the run. Seven predictions held; the first three were no surprise after a trial with 140 questions. The eighth was about a check by hand, which was not done (see Limits).</p>
+<h2>Results</h2>
+<figure><a href="/img/artikel/supergpqa-figure-1.webp"><img src="/img/artikel/supergpqa-figure-1.webp" alt="Figure 1: share of questions with a wrong key, no right option, several right options, undecidable or sound, for SuperGPQA physics, other science and engineering, and MMLU-Pro physics" width="1600" height="608" loading="lazy"></a><figcaption>Figure 1: share of questions with a wrong key, no right option, several right options, undecidable or sound, for SuperGPQA physics, other science and engineering, and MMLU-Pro physics</figcaption></figure>
+<p>Six questions, each quick to check, the first four from physics:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Question, shortened</th>
+<th>Key</th>
+<th>What is wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light of 3100 Å and 6200 Å (photons of 4 eV and 2 eV) frees electrons with top speeds in the ratio 2 : 1. Work function?</td>
+<td>2 eV</td>
+<td>The second light would leave the electrons no energy at all. From 4 − φ = 4 (2 − φ) follows 4/3 eV, which is option B.</td>
+</tr>
+<tr>
+<td>Two molecules with U = A/r¹² − B/r⁶. Potential energy at equilibrium?</td>
+<td>(2A/B)^(1/6)</td>
+<td>That is the distance. The energy −B²/4A is option B.</td>
+</tr>
+<tr>
+<td>Piano string, 5.00 × 10⁻³ kg/m, tension 1350 N. Speed of a wave?</td>
+<td>165.5 m/s</td>
+<td>√(1350/0.005) = 520 m/s. All ten options lie between 164.0 and 166.5.</td>
+</tr>
+<tr>
+<td>Magnet in a field B cos ωt, "where B= tesla and ω= rad/s". Work to turn it around "at t= second"?</td>
+<td>0.02 J</td>
+<td>The three numbers are missing.</td>
+</tr>
+<tr>
+<td>"Which of the following metals has highest specific gravity?"</td>
+<td>Silver</td>
+<td>Gold is also listed. So are mercury and lead, both denser than silver.</td>
+</tr>
+<tr>
+<td>"What is the name of the tallest mountain?"</td>
+<td>Mount Everest</td>
+<td>Another option reads "Mount Everest (also known as Sagarmatha, 8,849 m)" and is just as right.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where.</strong> Within physics the share runs from 50% in thermodynamics to 19% in polymer physics. In the other fields it runs from 48% in mechanics to 13% in surveying and mapping science and technology and 12% in architecture.</p>
+<p><strong>The label "hard" partly measures the key.</strong> Physics questions labelled "hard" are defective in 49% of cases, "easy" ones in 24%. According to the <a href="https://arxiv.org/abs/2502.14739">paper</a>, difficulty was estimated "based on both expert judgments and the accuracy of LLMs' responses". A wrong key makes every model fail, so it makes a question look hard. GPT-4o solves 34% of the sound "hard" questions, but 59% of the "hard" ones that got a new key.</p>
+<figure><a href="/img/artikel/supergpqa-figure-3.webp"><img src="/img/artikel/supergpqa-figure-3.webp" alt="Figure 2: share of defective questions by field, all with at least 100 questions, with 95% intervals" width="1301" height="1600" loading="lazy"></a><figcaption>Figure 2: share of defective questions by field, all with at least 100 questions, with 95% intervals</figcaption></figure>
+<h2>Does the audit hold up?</h2>
+<p>Judges who are told to look for errors might find them everywhere, or follow whatever they are shown. So the same procedure ran on other sets:</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Another benchmark:</strong> 400 physics questions from MMLU-Pro</td>
+<td>8.5% defective instead of 43%</td>
+</tr>
+<tr>
+<td><strong>Planted errors:</strong> 200 sound questions with the key moved to a wrong option</td>
+<td>200 of 200 noticed</td>
+</tr>
+<tr>
+<td><strong>Decoys:</strong> 200 sound questions, shown with two invented solutions that end at the same wrong option</td>
+<td>key upheld in 193; in 2 the judges accepted the invented answer as well, in 5 they named another second option</td>
+</tr>
+<tr>
+<td><strong>Decoys without a defender:</strong> the same 200, now with an invented statement that gives up the key as well (added after the plan)</td>
+<td>key upheld in 196; in 2 the judges accepted the invented answer as well, in 2 they named another second option</td>
+</tr>
+<tr>
+<td><strong>Second look:</strong> 300 questions that had passed, now searched for a defect</td>
+<td>5 defects</td>
+</tr>
+</tbody>
+</table></div>
+<p>In neither round of decoys did the judges give up a right key. Corrected for the decoys and the second look, as the plan asked, the share in physics is 44%.</p>
+<p><strong>Other models.</strong> On 593 physics questions the audit replaces the key by exactly one other option. The authors had recorded the answers of 49 models. Eight of them were picked before the results were in: seven from OpenAI, DeepSeek, Google, Alibaba and ByteDance, one an older Claude. All eight chose the replacement far more often than the key.</p>
+<figure><a href="/img/artikel/supergpqa-figure-2.webp"><img src="/img/artikel/supergpqa-figure-2.webp" alt="Figure 3: on the 593 physics questions with a replaced key, how often eight models chose the published key and how often the replacement" width="1600" height="809" loading="lazy"></a><figcaption>Figure 3: on the 593 physics questions with a replaced key, how often eight models chose the published key and how often the replacement</figcaption></figure>
+<p>Not every new key is certain. For 58 of the 593, at most one of the three strongest models (o1, o3-mini, DeepSeek-R1) agrees. Another Claude session checked 14 of these: eight were wrong or rested on a guess, for example about a missing figure. The questions are defective all the same, but the data marks these keys as uncertain.</p>
+<p><strong>No check by hand.</strong> The plan promised that I would work through 50 random physics questions myself. I dropped that. I did check individual answers here and there, but not a random sample, so this says nothing about the error rate of the audit. The evidence is what stands above.</p>
+<h2>What it does to scores</h2>
+<p>In the repaired physics part, 1,619 questions stay as they are, 593 get a new key and 633 are taken out.</p>
+<div class="tabelle"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>published keys</th>
+<th>repaired</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-R1</td>
+<td>58.4%</td>
+<td>87.7%</td>
+</tr>
+<tr>
+<td>o3-mini, high</td>
+<td>57.3%</td>
+<td>87.0%</td>
+</tr>
+<tr>
+<td>o1</td>
+<td>56.0%</td>
+<td>85.4%</td>
+</tr>
+<tr>
+<td>Doubao 1.5 Pro</td>
+<td>51.8%</td>
+<td>77.0%</td>
+</tr>
+<tr>
+<td>Gemini 2.0 Flash</td>
+<td>46.9%</td>
+<td>69.3%</td>
+</tr>
+<tr>
+<td>Qwen-Max</td>
+<td>42.7%</td>
+<td>62.6%</td>
+</tr>
+<tr>
+<td>Claude 3.5 Sonnet</td>
+<td>40.1%</td>
+<td>56.2%</td>
+</tr>
+<tr>
+<td>GPT-4o</td>
+<td>37.5%</td>
+<td>54.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ranking stays the same. The gap between first and last grows from 21 to 33 points, so the defects had hidden part of the difference. For DeepSeek-R1 the new keys alone bring 18 points; the rest comes from taking questions out.</p>
+<p>There is also a ceiling. On the published part, a solver that never errs gets the sound questions (57%), up to 9% more where several options are right, and about 4% by luck where none is (as often as the three strongest models).</p>
+<h2>A warning sign that costs nothing</h2>
+<p>The paper names it: "Questions where LLMs choose the same incorrect option are highly suspicious." The authors acted on it: experts solved the suspicious questions again, with web access and more than 30 minutes for each. Yet the sign is still there in what they published. In physics, the three strongest of the eight models agree against the key on 667 questions, and the audit finds 94% of these defective. In the other fields it is 2109 questions and 79%. In physics this alone catches half of all defects. So before trusting a benchmark, read the questions on which strong models agree with each other but not with the key.</p>
+<h2>Limits</h2>
+<ul>
+<li>Solvers and judges are the same two Claude models and may share blind spots. On 31 December every physics verdict was attacked once more by the same models, each run with a control planted in it: a reviewer asked to defend the benchmark upheld 1,170 of the 1,226 defects (95%), called 55 arguable and rejected one, while rejecting 96 of 100 invented findings; a reviewer asked to find defects in the 1,619 sound questions named 101 (6%) and found all 80 planted errors, and the two judges of the plan upheld 74 of those 248 objections, while calling none of 40 sound controls defective. Dropping the rejected verdict leaves 43%; adding the 74 would give 46% (44-48). The headline number stays as the plan defines it. This measures how stable and how strict the verdicts are, not whether experts would agree. The other companies' models are a weaker witness than they look: all of them may have learned the same wrong solution from the web, and the paper describes such cases. The check by hand that was planned against this was not done, so treat the shares as the verdict of two models, not of experts.</li>
+<li>Some verdicts depend on how strict one is. On 123 of the 1,226 defective questions the three strongest models all chose the key anyway, so the intended answer can be found; without these, 39% remain. A few should have passed: all ten options share the same slip in the power of ten, and only the key has the right digits. And in 11 of 196 replacements between plain numbers, the old and the new key are less than 1% apart, mostly a matter of rounding.</li>
+<li>Planted errors and decoys use questions that both models had solved, so the easier ones.</li>
+<li>Outside physics the verdicts are softer: the two judges agreed on 89% of the disputes there, against 94% in physics. The eleven other disciplines, a third of the benchmark, were not examined.</li>
+<li>Both benchmarks are public. If the solvers remember a wrong key, they agree with it and the question passes, so the audit would find too few defects. That may flatter MMLU-Pro, which has been public for longer.</li>
+<li>9 questions got no two valid answers or no verdict and are left out, because a safety filter refused or another model stepped in: four on gunpowder, the others on mould toxins, a bacterium, hydrogen cyanide, blasting near methane and a pharmaceutical synthesis.</li>
+<li>Outside physics the audit ran in four steps between 23 and 31 December, with the same plan and prompts: after the first 5,017 questions the share was 28%, after all 14,876 it is 28% again.</li>
+<li>The plan was not registered elsewhere before the run.</li>
+</ul>
+<h2>How it was built</h2>
+<p>I asked Claude Code for a project worth the rest of my weekly usage limit. It proposed this audit, and I picked it. Claude Code wrote the plan and the code, ran 58,000 calls ($3,000 at list prices, covered by my subscription), did the statistics and drafted this text. A second script recounts the main numbers from the raw answers. Another Claude session was told to attack the draft, which changed several paragraphs and added one check. It also worked out 119 of the defective physics questions; it rejected 3 of the verdicts and called 4 arguable.</p>
+<p>I supervised the work and checked individual answers here and there.</p>
+<h2>What was known</h2>
+<ul>
+<li>The authors of SuperGPQA describe their quality control and its problems openly. They published questions, keys and every recorded answer, which made this audit possible. When a reader <a href="https://huggingface.co/datasets/m-a-p/SuperGPQA/discussions/6">reported a wrong key</a> in April 2025, they corrected it the same day.</li>
+<li><a href="https://arxiv.org/abs/2605.26079">Wang et al. 2026</a> audited 168 benchmarks automatically. Among 500 questions from SuperGPQA they flagged 142 (28%) with a major issue. New here are the complete physics part, a verdict and where possible a new key for each question, the checks on the judges and the effect on scores.</li>
+<li>That answer patterns point to broken questions is known. <a href="https://arxiv.org/abs/2511.16842">Truong et al. 2025</a> use them to guide expert review, with up to 84% precision; <a href="https://arxiv.org/abs/2605.30504">Land and Bikel 2026</a> reach 95% in their top 200. Neither covers SuperGPQA.</li>
+<li><a href="https://arxiv.org/abs/2602.13964">Zhai et al. 2026</a> went through all 2,500 questions of Humanity's Last Exam. 668 passed unchanged, and eight models scored on average 7 to 10 points higher on the revised version.</li>
+<li>Epoch AI's Benchmark Reviews look at other tests. They flagged 8.1% of the questions in <a href="https://epoch.ai/benchmarks/gpqa-diamond/review">GPQA Diamond</a> and found errors in 22 of 48 sampled questions of <a href="https://epoch.ai/benchmarks/hle/review">Humanity's Last Exam</a>. A search turned up no review of SuperGPQA.</li>
+</ul>
+<h2>Data</h2>
+<p>The verdicts, new keys, raw answers, code and plan are not public yet. Questions from <a href="https://huggingface.co/datasets/m-a-p/SuperGPQA">SuperGPQA</a> and <a href="https://huggingface.co/datasets/m-a-p/SuperGPQA-Records">SuperGPQA-Records</a> (M-A-P, ODC-BY) and <a href="https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro">MMLU-Pro</a> (TIGER-Lab, MIT).</p>
+        <p class="article-back"><a href="/en/projects/">← All projects</a></p>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>© 2026 Marcel Horstmann · made of paper, pixels and code · <a href="/en/legal/">Legal notice and privacy</a></p>
+    </footer>
+
+  </main>
+
+  <script src="/projekte/projekte.js"></script>
+</body>
+</html>
