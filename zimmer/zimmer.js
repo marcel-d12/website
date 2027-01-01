@@ -11,11 +11,11 @@
   'use strict';
 
   const TW = 64, TH = 32;          // Kachel
-  const N = 8;                     // Raum: 8 x 8 Kacheln
+  const N = 9;                     // Raum: 9 x 9 Kacheln
   const WAND = 132;                // Wandhöhe
   const DICKE = 8;                 // Wand- und Bodenstärke
-  const BREIT = 532, HOCH = 412;   // Leinwand in Kunstpixeln
-  const OX = 266, OY = 144;        // Lage der hinteren Raumecke auf der Leinwand
+  const BREIT = 596, HOCH = 444;   // Leinwand in Kunstpixeln
+  const OX = 298, OY = 144;        // Lage der hinteren Raumecke auf der Leinwand
 
   // ------------------------------------------------------------------ Pixel-Werkzeug
 
@@ -113,7 +113,7 @@
   const legeL = (g, f, x, y) => { x = rund(x); y = rund(y); for (let u = 0; u < f.width; u += 2) g.drawImage(f, u, 0, 2, f.height, x + u, y - (u >> 1), 2, f.height); };
 
   // Winzige Schrift, 3 x 5
-  const ABC = { Q: '755710', U: '555570', I: '722270', Z: '712470', C: '744470', V: '555520', D: '655560', '=': '070700', '?': '712020', '!': '222020' };
+  const ABC = { '%': '512450', '4': '557110', '3': '717170', '0': '755570', A: '257550', B: '656560', K: '556550', Q: '755710', U: '555570', I: '722270', Z: '712470', C: '744470', V: '555520', D: '655560', '=': '070700', '?': '712020', '!': '222020' };
   function text(g, s, x, y, c) {
     g.fillStyle = c;
     for (const z of s) {
@@ -188,7 +188,7 @@
   // ------------------------------------------------------------------ Boden und Wände
 
   const F = {
-    wandR: '#4f8587', wandL: '#3e6d72', leiste: '#e8dec6', diele: ['#c18e58', '#b98651', '#c89a64', '#b27e4b', '#bd8a55'],
+    wandR: '#dd8b6a', wandL: '#c87556', paneelR: '#1f6a6c', paneelL: '#185557', leiste: '#f0e6cf', diele: ['#d9b17a', '#cfa46b', '#e0bb88', '#c99a60', '#d4aa72'],
     senf: '#e3a63b', rot: '#c9493d', creme: '#efe4c8', dunkel: '#22242c', holz: '#8a5a36', hell: '#d8b27c', stahl: '#9aa3b2',
   };
   const bx = (x, y) => OX + (x - y) * TW / 2;
@@ -198,44 +198,49 @@
   function maleHuelle(g) {
     const r = zufall(98), bildspeicher = g.getImageData(0, 0, BREIT, HOCH), d32 = new Uint32Array(bildspeicher.data.buffer), werte = new Map();
     const setze = (x, y, c) => { let v = werte.get(c); if (v === undefined) { const [R, G, B] = zahl(c); werte.set(c, v = (255 << 24 | B << 16 | G << 8 | R) >>> 0); } d32[y * BREIT + x] = v; };
-    // Boden: Dielen entlang der x-Achse, vier je Kachel
-    const stoss = [], tonwert = [];
-    for (let i = 0; i < N * 4; i++) { stoss.push(r() * 3); tonwert.push([0, 0, 0, 0].map(() => F.diele[(r() * F.diele.length) | 0])); }
+    // Boden: Würfelparkett, je halbe Kachel vier Stäbe, abwechselnd längs und quer
+    const tonwert = []; for (let i = 0; i < 997; i++) tonwert.push(F.diele[(r() * F.diele.length) | 0]);
     for (let sy = 0; sy <= N * TH; sy++) for (let sx = -N * TW / 2; sx < N * TW / 2; sx++) {
       const a = (sx + 0.5) / (TW / 2), b = (sy + 0.5) / (TH / 2), gx = (a + b) / 2, gy = (b - a) / 2;
       if (gx < 0 || gy < 0 || gx >= N || gy >= N) continue;
-      const i = Math.floor(gy * 4), t = gx + stoss[i], brett = Math.floor(t / 3), c = tonwert[i][brett % 4];
-      const fuge = gy * 4 - i < 0.13, naht = t - brett * 3 < 0.04;
-      setze(OX + sx, OY + sy, fuge ? ton(c, -0.24) : naht ? ton(c, -0.3) : (Math.sin(gx * 9 + i * 7) > 0.93 ? ton(c, -0.07) : c));
+      const i = Math.floor(gx), j = Math.floor(gy), quer = (i + j) % 2, t = (quer ? gx - i : gy - j) * 4, stab = Math.floor(t);
+      const c = tonwert[(i * 131 + j * 37 + stab * 11) % 997], rand = Math.min(gx - i, gy - j);
+      setze(OX + sx, OY + sy, rand < 0.035 ? ton(c, -0.26) : t - stab < 0.14 ? ton(c, -0.15) : c);
     }
-    // Wände: senkrechte Tapetenstreifen, zur Ecke und zum Boden hin etwas dunkler; unten die Fußleiste
+    // Wände: unten ein Paneel aus Kassetten, darüber glatter Putz, zur Ecke und zum Boden hin etwas dunkler
+    const PH = 46;
     for (let u = 0; u < N * TW / 2; u++) {
-      const s = (u >> 3) % 2, e = u < 14 ? (14 - u) / 14 * 0.16 : 0, y = OY + (u >> 1);
-      const cR = ton(F.wandR, s ? 0.05 : 0), cL = ton(F.wandL, s ? 0.05 : 0);
+      const e = u < 14 ? (14 - u) / 14 * 0.16 : 0, y = OY + (u >> 1), k = u % 32;
       for (let v = 0; v < WAND; v++) {
         const d = e + (v < 26 ? (26 - v) / 26 * 0.1 : 0);
-        let R = d ? ton(cR, -d) : cR, L = d ? ton(cL, -d) : cL;
-        if (v < 8) { R = F.leiste; L = ton(F.leiste, -0.18); } else if (v === 8) { R = '#fff8e6'; L = '#e2d6ba'; } else if (v === 9) { R = ton(F.wandR, -0.3); L = ton(F.wandL, -0.3); }
+        let R, L;
+        if (v < 8) { R = F.leiste; L = ton(F.leiste, -0.18); } else if (v === 8) { R = '#fff8e6'; L = '#e2d6ba'; }
+        else if (v < PH) {
+          const innen = k > 4 && k < 28 && v > 14 && v < PH - 5, kante = innen && (k === 5 || v === PH - 6), licht = innen && (k === 27 || v === 15), s = kante ? -0.34 : licht ? 0.2 : innen ? -0.1 : 0;
+          R = ton(F.paneelR, s - d); L = ton(F.paneelL, s - d);
+        } else if (v < PH + 4) { R = v === PH + 3 ? '#fff8e6' : F.leiste; L = v === PH + 3 ? '#e2d6ba' : ton(F.leiste, -0.18); }
+        else if (v === PH + 4) { R = ton(F.wandR, 0.14); L = ton(F.wandL, 0.1); }
+        else { R = e ? ton(F.wandR, -e) : F.wandR; L = e ? ton(F.wandL, -e) : F.wandL; }
         setze(OX + u, y - v, R); setze(OX - 1 - u, y - v, L);
       }
     }
     g.putImageData(bildspeicher, 0, 0);
     // Bodenkanten
-    eck(g, [B(0, N), B(N, N), B(N, N, -DICKE), B(0, N, -DICKE)], '#8b5d35');
-    eck(g, [B(N, N), B(N, 0), B(N, 0, -DICKE), B(N, N, -DICKE)], '#6a4526');
+    eck(g, [B(0, N), B(N, N), B(N, N, -DICKE), B(0, N, -DICKE)], '#a3774a');
+    eck(g, [B(N, N), B(N, 0), B(N, 0, -DICKE), B(N, N, -DICKE)], '#7d5834');
     // Wandkronen und Stirnseiten
     const d = DICKE / 32;
-    eck(g, [B(0, 0, WAND), B(N, 0, WAND), B(N, -d, WAND), B(-d, -d, WAND)], '#9cc0b9');
-    eck(g, [B(0, 0, WAND), B(0, N, WAND), B(-d, N, WAND), B(-d, -d, WAND)], '#86aba7');
-    eck(g, [B(N, 0, WAND), B(N, -d, WAND), B(N, -d, -DICKE), B(N, 0, -DICKE)], '#2c4d52');
-    eck(g, [B(0, N, WAND), B(-d, N, WAND), B(-d, N, -DICKE), B(0, N, -DICKE)], '#5b8d8d');
+    eck(g, [B(0, 0, WAND), B(N, 0, WAND), B(N, -d, WAND), B(-d, -d, WAND)], '#f3c1a5');
+    eck(g, [B(0, 0, WAND), B(0, N, WAND), B(-d, N, WAND), B(-d, -d, WAND)], '#e0a88c');
+    eck(g, [B(N, 0, WAND), B(N, -d, WAND), B(N, -d, -DICKE), B(N, 0, -DICKE)], '#7c3f30');
+    eck(g, [B(0, N, WAND), B(-d, N, WAND), B(-d, N, -DICKE), B(0, N, -DICKE)], '#b5684c');
     // Teppich
     const T = (x, y) => B(x, y);
     const teppich = (i, c) => eck(g, [T(1.9 + i, 1.9 + i), T(6.1 - i, 1.9 + i), T(6.1 - i, 6.1 - i), T(1.9 + i, 6.1 - i)], c);
-    teppich(-0.03, ton(F.diele[0], -0.35)); teppich(0, '#8e2f2b'); teppich(0.1, F.creme); teppich(0.2, '#b8473c'); teppich(0.5, '#a83e35');
+    teppich(-0.03, ton(F.diele[0], -0.35)); teppich(0, '#123f43'); teppich(0.1, F.creme); teppich(0.2, '#1d6a6c'); teppich(0.5, '#175a5d');
     for (let i = 0; i < 9; i++) { // Rauten im Rand
       const k = 2.35 + i * 0.41;
-      for (const [x, y] of [[k, 2.24], [k, 5.76], [2.24, k], [5.76, k]]) { const [X, Y] = B(x, y); eck(g, [[X - 5, Y], [X, Y - 2.5], [X + 5, Y], [X, Y + 2.5]], F.senf); }
+      for (const [x, y] of [[k, 2.24], [k, 5.76], [2.24, k], [5.76, k]]) { const [X, Y] = B(x, y); eck(g, [[X - 5, Y], [X, Y - 2.5], [X + 5, Y], [X, Y + 2.5]], '#f08a68'); }
     }
   }
 
@@ -340,10 +345,25 @@
     feld(g, l + 24, o + 5, 3, 1, '#f7f4ea'); feld(g, l + 22, o + 4, 2, 1, '#48505c'); feld(g, l + 27, o + 4, 2, 1, '#48505c'); px(g, l + 25, o + 6, '#ff7a5a');                      // Drohne
     g.restore();
   }
+  function maleBefund(g, w, h) {   // Prüfung von SuperGPQA: ein gerahmter Druck mit dem Ergebnis
+    feld(g, 0, 0, w, h, '#22242c'); feld(g, 0, 0, w, 1, '#5a5f6e'); feld(g, 2, 2, w - 4, h - 4, '#f4ead6');
+    const gross = (s, x, y, k, c) => { const z = leinwand(s.length * 4, 6); text(z.g, s, 0, 0, c); g.drawImage(z.c, 0, 0, z.w, 6, x, y, z.w * k, 6 * k); };
+    gross('43%', 7, 7, 3, '#22242c');
+    for (const [y, b, c] of [[29, 0.43, '#d8482f'], [34, 0.085, '#d8482f']]) { feld(g, 7, y, w - 14, 3, '#d6cbb2'); feld(g, 7, y, (w - 14) * b, 3, c); }
+  }
+  function maleCafe(g, w, h) {   // Weihnachtscafé Fuchsbau: warmes Schaufenster im Schnee
+    feld(g, 0, 0, w, h, '#6b4630'); feld(g, 0, 0, w, 1, '#a8764f'); feld(g, 2, 2, w - 4, h - 4, '#1b2450'); feld(g, 2, h - 20, w - 4, 18, '#2a3568');
+    const r = zufall(24);
+    eck(g, [[5, 17], [w / 2, 6], [w - 5, 17]], '#e9eef8'); feld(g, 7, 17, w - 14, h - 23, '#8a4a34'); feld(g, 6, 16, w - 12, 2, '#ffffff');
+    feld(g, 10, 20, w - 24, 12, '#ffc765'); feld(g, 10, 20, w - 24, 3, '#ffe09a'); feld(g, 16, 20, 1, 12, '#8a4a34'); feld(g, w - 12, 21, 5, h - 27, '#3b2618'); px(g, w - 8, 29, '#ffd98a');
+    feld(g, 12, 27, 2, 5, '#b5543f'); feld(g, 12, 25, 2, 2, '#f0c39c'); eck(g, [[18, 32], [21, 23], [24, 32]], '#2f6b46'); px(g, 21, 23, '#fff3c0'); px(g, 20, 28, '#ff6a5a'); px(g, 22, 30, '#8ec5f0');
+    for (let x = 9; x < w - 8; x += 3) px(g, x, 18 + (x % 2), ['#ff6a5a', '#ffd77a', '#7fd08a'][x % 3 | 0]);
+    feld(g, 2, h - 7, w - 4, 5, '#f3f6ff'); feld(g, 2, h - 7, w - 4, 1, '#ffffff'); for (let i = 0; i < 34; i++) px(g, 3 + r() * (w - 6), 3 + r() * (h - 9), '#ffffff');
+  }
   function maleTuer(g, w, h) {
     feld(g, 0, 0, w, h, F.creme); feld(g, 0, 0, w, 1, '#fffdf2'); feld(g, w - 2, 0, 2, h, '#cbbf9f');
-    feld(g, 4, 4, w - 8, h - 4, '#b8473c'); feld(g, 4, 4, 1, h - 4, '#d86a58'); feld(g, 4, 4, w - 8, 1, '#7e2c26'); feld(g, w - 5, 4, 1, h - 4, '#8b332c');
-    for (const y of [54, 76]) { feld(g, 8, y, w - 16, 16, '#a23c33'); feld(g, 8, y, w - 16, 1, '#7e2c26'); feld(g, 8, y + 15, w - 16, 1, '#d86a58'); }
+    feld(g, 4, 4, w - 8, h - 4, '#1f6a6c'); feld(g, 4, 4, 1, h - 4, '#3f9a98'); feld(g, 4, 4, w - 8, 1, '#0f3f42'); feld(g, w - 5, 4, 1, h - 4, '#124a4d');
+    for (const y of [54, 76]) { feld(g, 8, y, w - 16, 16, '#195a5c'); feld(g, 8, y, w - 16, 1, '#0f3f42'); feld(g, 8, y + 15, w - 16, 1, '#3f9a98'); }
     // Zettel an der Tür: ein kleiner Lebenslauf
     feld(g, 10, 13, 18, 25, 'rgba(40,10,10,.35)'); feld(g, 9, 12, 18, 25, '#fbf6e6');
     text(g, 'CV', 11, 15, '#22242c'); feld(g, 20, 14, 5, 6, '#53617a'); feld(g, 21, 15, 3, 3, '#e6b08f');
@@ -508,6 +528,38 @@
     scheibe(g, P, 2.1, 0.52, 13, 10, 3, F.senf); scheibe(g, P, 2.24, 0.52, 13, 13, 4, '#3b5a9a');
     { const e = P(2.38, 0.52, 13), f = P(2.62, 0.52, 13); for (let k = -1; k < 2; k++) strich(g, e[0], e[1] + k, f[0], f[1] + k, k ? '#8d96a6' : '#dfe3ea'); }
   }
+  // Prüfung von SuperGPQA: Tisch mit Klausurstapeln, Rotstift und Lupe
+  function prueftisch(g, P) {
+    for (const [x, y] of [[0.08, 0.14], [1.3, 0.14], [0.08, 0.76], [1.3, 0.76]]) quader(g, P, x, y, 0, 0.08, 0.08, 29, '#4a3026', { matt: 1 });
+    quader(g, P, 0.04, 0.1, 29, 1.4, 0.8, 4, '#a8693f');
+    const stapel = (x, y, n) => { for (let k = 0; k < n; k++) quader(g, P, x + [0, 0.03, -0.02, 0.02][k % 4], y + [0, -0.02, 0.02][k % 3], 33 + k * 3, 0.4, 0.5, 3, k % 2 ? '#e6dcc4' : '#f7f0dd', { matt: 1 }); return 33 + n * 3; };
+    const a = stapel(0.12, 0.2, 8), b = stapel(0.6, 0.24, 4);
+    const blatt = (x, y, z, falsch) => { for (let i = 0; i < 5; i++) { const p = P(x + 0.06, y + 0.08 + i * 0.08, z), q = P(x + 0.3, y + 0.08 + i * 0.08, z); strich(g, p[0], p[1], q[0], q[1], '#9a917c'); } if (falsch) { const m = P(x + 0.2, y + 0.24, z); for (const k of [0, 1]) { strich(g, m[0] - 6, m[1] - 3 + k, m[0] + 6, m[1] + 3 + k, '#e0402c'); strich(g, m[0] + 6, m[1] - 3 + k, m[0] - 6, m[1] + 3 + k, '#e0402c'); } } };
+    blatt(0.12, 0.2, a, true); blatt(0.6, 0.24, b, false);
+    { const p = P(1.06, 0.72, 34), q = P(1.3, 0.5, 34); for (const k of [0, 1]) strich(g, p[0], p[1] - k, q[0], q[1] - k, k ? '#ff6a50' : '#a82a1c'); }
+    { const m = P(1.2, 0.3, 35); oval(g, m[0], m[1], 6, 3.6, '#3a3e4a'); oval(g, m[0], m[1], 4.4, 2.4, '#bfe6f2'); strich(g, m[0] + 5, m[1] + 2, m[0] + 10, m[1] + 5, '#3a3e4a'); }
+  }
+  // KI unter Gruppendruck: sieben Roboter sagen D, der achte muss sich entscheiden
+  function gruppe(g, P, i) {
+    quader(g, P, 0.02, 0.2, 0, 3.86, 0.56, 7, '#8a5a36'); quader(g, P, 0, 0.16, 7, 3.9, 0.64, 3, '#a8693f');
+    for (let k = 0; k < 8; k++) {
+      const x = 0.08 + k * 0.476, letzter = k === 7, c = letzter ? '#ef6c4b' : '#454b59', hupf = letzter && i % 4 === 1 ? 1 : 0;
+      quader(g, P, x + 0.05, 0.36, 10 + hupf, 0.25, 0.22, 9, c, { matt: 1 });
+      quader(g, P, x, 0.32, 19 + hupf, 0.35, 0.3, 11, letzter ? '#ff8664' : '#5c6475');
+      const f = P(x, 0.62, 30 + hupf); legeR(g, flach(11, 11, (q) => { feld(q, 1, 2, 9, 7, '#15181e'); const a = letzter ? '#fff3c0' : '#8fe3ff', zu = !letzter && (i + k) % 9 === 0; feld(q, 3, zu ? 5 : 4, 1, zu ? 1 : 2, a); feld(q, 7, zu ? 5 : 4, 1, zu ? 1 : 2, a); feld(q, 4, 7, 3, 1, a); }), f[0], f[1]);
+      const s = P(x + 0.02, 0.5, 46 + hupf); feld(g, s[0] + 5, s[1] + 8, 1, 9, '#d6cbb2');
+      legeR(g, flach(10, 10, (q) => { feld(q, 0, 0, 10, 10, letzter ? '#fff3c0' : '#f4ead6'); feld(q, 0, 9, 10, 1, '#b9ad92'); text(q, letzter ? (i % 8 < 5 ? '?' : 'C') : 'D', 4, 2, letzter ? '#c23a22' : '#22242c'); }), s[0], s[1]);
+    }
+  }
+  // Sofa, Blick nach links unten; Marcel kann sich hineinsetzen
+  function sofa(g, P) {
+    const c = '#e8b04a';
+    for (const [x, y] of [[0.1, 0.16], [1.74, 0.16], [0.1, 0.84], [1.74, 0.84]]) quader(g, P, x, y, 0, 0.07, 0.07, 6, '#4a3026', { matt: 1 });
+    quader(g, P, 0.06, 0.1, 6, 1.8, 0.24, 36, c); quader(g, P, 0.06, 0.1, 6, 1.8, 0.82, 9, ton(c, -0.1));
+    quader(g, P, 0.24, 0.32, 15, 0.71, 0.6, 7, ton(c, 0.1)); quader(g, P, 0.97, 0.32, 15, 0.71, 0.6, 7, ton(c, 0.1));
+    quader(g, P, 0.04, 0.12, 6, 0.2, 0.82, 25, c); quader(g, P, 1.68, 0.12, 6, 0.2, 0.82, 25, c);
+    quader(g, P, 0.3, 0.34, 22, 0.34, 0.14, 15, '#1f6a6c'); // Kissen
+  }
   function kettlebell(g, P) {
     const k = P(0.42, 0.45, 0); strich(g, k[0] - 5, k[1] - 13, k[0] - 4, k[1] - 20, '#4a4e5a'); strich(g, k[0] + 5, k[1] - 13, k[0] + 4, k[1] - 20, '#2a2d37'); feld(g, k[0] - 4, k[1] - 21, 9, 3, '#4a4e5a'); feld(g, k[0] - 4, k[1] - 21, 9, 1, '#7a8090');
     feld(g, k[0] - 6, k[1] - 17, 2, 6, '#4a4e5a'); feld(g, k[0] + 5, k[1] - 17, 2, 6, '#2a2d37');
@@ -535,13 +587,15 @@
   if (!buehne || !schau || !bogen || !schau.getContext) return;
 
   // steh: Kachel, auf die Marcel für dieses Ding geht; blick: SO/SW schaut nach vorn, NW/NO zur Wand
+  // sitz: dort nimmt er Platz (x, y, Höhe), outfit: dafür zieht er sich um
   const DINGE = {
-    tuer: { steh: [0, 6], blick: 'NW' }, klavier: { steh: [1, 4], blick: 'NW' }, pinnwand: { steh: [1, 3], blick: 'NW' },
+    tuer: { steh: [0, 7], blick: 'NW', outfit: 2 }, cafe: { steh: [0, 6], blick: 'NW' }, klavier: { steh: [1, 4], blick: 'NW' }, pinnwand: { steh: [1, 3], blick: 'NW' },
     tafel: { steh: [1, 2], blick: 'NW' }, rechner: { steh: [3, 1], blick: 'NW' }, regal: { steh: [3, 1], blick: 'NO' },
-    drucker: { steh: [4, 1], blick: 'NO' }, eiche: { steh: [5, 2], blick: 'NO' }, automat: { steh: [6, 1], blick: 'NO' },
-    spieltisch: { steh: [2, 4], blick: 'SO' }, kopf: { steh: [6, 4], blick: 'SO' }, sport: { steh: [2, 6], blick: 'SW' },
+    drucker: { steh: [4, 1], blick: 'NO' }, eiche: { steh: [5, 1], blick: 'NO' }, pruefung: { steh: [6, 1], blick: 'NO' }, automat: { steh: [8, 1], blick: 'NO' },
+    spieltisch: { steh: [2, 4], blick: 'SO' }, kopf: { steh: [7, 3], blick: 'SO' }, gruppe: { steh: [4, 6], blick: 'SO' },
+    sport: { steh: [3, 7], blick: 'SW', outfit: 3 }, sofa: { steh: [1, 7], blick: 'SW', sitz: [2.4, 6.8, 13] },
   };
-  const BELEGT = ['0,0', '1,0', '2,0', '3,0', '4,0', '5,0', '6,0', '7,0', '1,1', '2,1', '0,4', '0,5', '1,5', '3,3', '4,3', '3,4', '4,4', '7,4', '1,7', '2,7', '3,7', '4,7', '5,7'];
+  const BELEGT = ['0,0', '1,0', '2,0', '3,0', '4,0', '5,0', '6,0', '7,0', '8,0', '1,1', '2,1', '0,4', '0,5', '1,5', '3,3', '4,3', '3,4', '4,4', '8,3', '1,6', '2,6', '3,6', '5,6', '6,6', '7,6', '8,6', '1,8', '2,8', '3,8', '4,8', '5,8'];
   const frei = (x, y) => x >= 0 && y >= 0 && x < N && y < N && !BELEGT.includes(x + ',' + y);
 
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -556,7 +610,9 @@
     { ding: 'eiche', ...wandbild('R', 4.26, 85, 62, 42, maleEiche) },
     { ding: 'tafel', ...wandbild('L', 0.95, 50, 76, 50, maleTafel) },
     { ding: 'pinnwand', ...wandbild('L', 3.85, 72, 60, 42, malePinnwand) },
-    { ding: 'tuer', ...wandbild('L', 6.3, 0, 38, 98, maleTuer) },
+    { ding: 'tuer', ...wandbild('L', 7.5, 0, 38, 98, maleTuer) },
+    { ding: 'pruefung', ...wandbild('R', 6.12, 78, 52, 42, maleBefund) },
+    { ding: 'cafe', ...wandbild('L', 5.98, 66, 42, 44, maleCafe) },
   ];
   for (const w of wand) huelle.g.drawImage(w.hol(0), w.sx, w.sy);
   // Am Tag und mit Licht: Himmel nach der Uhrzeit des Besuchers. Mit Stehlampe am Tag: Abenddämmerung.
@@ -571,9 +627,10 @@
   const turm = () => stelle('spieltisch', 3, 3, 2, 2, 128, (g, P, i) => spieltisch(g, P, i), 3, RASTER);
   const moebel = [
     stelle('', 0, 0, 1, 1, 80, pflanze), stelle('rechner', 1, 0, 2, 1, 80, schreibtisch, 4, RASTER * 4), stelle('rechner', 1.42, 1, 1, 1, 66, stuhl),
-    stelle('regal', 3, 0, 1, 1, 112, regal), stelle('drucker', 4.4, 0, 1.4, 1, 100, drucker, 24, RASTER), stelle('lampe', 6, 0, 1, 1, 120, lampe, 2, 0),
-    stelle('automat', 7, 0, 1, 1, 112, automat, 4, RASTER * 2), stelle('klavier', 0, 4, 1, 2, 80, klavier), stelle('klavier', 1, 5, 1, 1, 40, hocker),
-    turm(), stelle('kopf', 7, 4, 1, 1, 92, anatomie), stelle('sport', 1.4, 7, 2.8, 1, 40, sport), stelle('sport', 4.3, 7, 1.3, 1, 40, kettlebell),
+    stelle('regal', 3, 0, 1, 1, 112, regal), stelle('drucker', 4.4, 0, 1.4, 1, 100, drucker, 24, RASTER), stelle('lampe', 3.05, 6, 1, 1, 120, lampe, 2, 0), stelle('pruefung', 6, 0, 1.5, 1, 74, prueftisch),
+    stelle('automat', 8, 0, 1, 1, 112, automat, 4, RASTER * 2), stelle('klavier', 0, 4, 1, 2, 80, klavier), stelle('klavier', 1, 5, 1, 1, 40, hocker),
+    turm(), stelle('kopf', 8, 3, 1, 1, 92, anatomie), stelle('sport', 1.5, 8, 2.8, 1, 40, sport), stelle('sport', 4.5, 8, 1.3, 1, 40, kettlebell),
+    stelle('gruppe', 5.05, 6, 3.9, 1, 58, gruppe, 16, RASTER * 2), stelle('sofa', 1.1, 6, 1.9, 1, 50, sofa),
   ].sort((p, q) => (p.x + p.a / 2 + p.y + p.b / 2) - (q.x + q.a / 2 + q.y + q.b / 2));
   // Die Turmuhr zeigt die echte Uhrzeit
   let minute = new Date().getMinutes();
@@ -588,9 +645,9 @@
     return k.c;
   };
   const WARM = '255,214,140', KALT = '120,190,255', GOLD = '255,190,90';
-  const LAMPEN = [[6.5, 0.5, 88, 230, WARM, 0.95], [6.5, 1.4, 0, 120, WARM, 0.5], [2, 0.3, 56, 90, KALT, 0.55], [7.5, 0.7, 62, 64, GOLD, 0.6], [5, 0.9, 50, 46, KALT, 0.45], [4, 4, 44, 110, GOLD, 0.62]];
+  const LAMPEN = [[3.55, 6.5, 88, 230, WARM, 0.95], [3.55, 7.4, 0, 130, WARM, 0.5], [6.9, 0.3, 80, 120, WARM, 0.5], [2, 0.3, 56, 90, KALT, 0.55], [8.5, 0.7, 62, 64, GOLD, 0.6], [0, 6.6, 84, 70, GOLD, 0.6], [7, 6.6, 30, 110, KALT, 0.3], [5, 0.9, 50, 46, KALT, 0.45], [4, 4, 44, 110, GOLD, 0.62]];
   const abendlicht = lichtkarte('#565b90', LAMPEN);
-  const schein = lichtkarte('#000000', [[6.5, 0.5, 86, 44, WARM, 0.5], [2, 0.3, 54, 46, KALT, 0.16], [7.5, 0.7, 92, 24, GOLD, 0.3], [4, 4, 46, 34, GOLD, 0.16]]);
+  const schein = lichtkarte('#000000', [[3.55, 6.5, 86, 44, WARM, 0.5], [2, 0.3, 54, 46, KALT, 0.16], [8.5, 0.7, 92, 24, GOLD, 0.3], [0, 6.6, 84, 26, GOLD, 0.25], [4, 4, 46, 34, GOLD, 0.16]]);
   // Buntes Licht zur Belohnung, wechselt ruhig jede Sekunde; wird erst dann berechnet
   const FEST = ['255,90,120', '90,160,255', '255,200,80', '120,230,160'], fest = [];
   const festlicht = (i) => fest[i] || (fest[i] = lichtkarte('#5a5888', [...LAMPEN.slice(0, 2), [2 + i, 6 - i, 30, 200, FEST[i], 0.75], [6 - i, 2 + i, 60, 170, FEST[i], 0.5]]));
@@ -600,16 +657,16 @@
     blick: 'View of Jena', abend: 'Light: evening', tag: 'Light: daytime', an: 'Lights on', aus: 'Lights off',
     fenster: (uhr) => 'That’s Jena out there. Your clock says ' + uhr + '.', stand: (n, von) => n === von ? 'All found!' : n + ' of ' + von + ' found',
     alle: 'You found everything. That calls for a dance!', tanz: 'All right, one dance.', feierabend: 'Done for the day.', hell: 'Let there be light.',
-    kleider: ['Comfy again.', 'For a night out.', 'How work knows me.']
+    kleider: ['Comfy again.', 'For a night out.', 'How work knows me.', 'Ready for run club.']
   } : {
     blick: 'Blick auf Jena', abend: 'Licht: Abend', tag: 'Licht: Tag', an: 'Licht an', aus: 'Licht aus',
     fenster: (uhr) => 'Draußen ist Jena. Bei dir ist es ' + uhr + ' Uhr.', stand: (n, von) => n === von ? 'Alles entdeckt!' : n + ' von ' + von + ' entdeckt',
     alle: 'Alles gefunden. Darauf ein Tanz!', tanz: 'Na gut, ein Tanz.', feierabend: 'Feierabend.', hell: 'Es werde Licht.',
-    kleider: ['Wieder bequem.', 'Wenn abends noch was ist.', 'So kennt mich die Arbeit.']
+    kleider: ['Wieder bequem.', 'Wenn abends noch was ist.', 'So kennt mich die Arbeit.', 'Bereit für den Run Club.']
   };
 
   // ---- Zustand ----
-  const f = { x: 0.5, y: 6.5, richtung: 'SO', tut: 'steh', seit: 0, weg: [], strecke: 0, outfit: 0, danach: null };
+  const f = { x: 0.5, y: 7.5, richtung: 'SO', tut: 'steh', seit: 0, weg: [], strecke: 0, outfit: 0, danach: null };
   let abend = stunde() >= 17 || stunde() < 7, gewaehlt = null, ueber = null, kachel = null, feier = 0, funkeln = null, wach = 0, jetzt = 0;
   const gesehen = new Set();
 
@@ -634,6 +691,7 @@
   }
 
   // ---- Wege ----
+  function auf() { if (f.tut !== 'sitz') return; const [x, y] = DINGE[gewaehlt && DINGE[gewaehlt].sitz ? gewaehlt : 'sofa'].steh; f.x = x + 0.5; f.y = y + 0.5; f.tut = 'steh'; }
   function weg(zx, zy) {
     const s = [Math.floor(f.x), Math.floor(f.y)], von = new Map([[s + '', null]]), q = [s];
     while (q.length) {
@@ -644,6 +702,7 @@
     return null;
   }
   function geh(x, y, danach) {
+    auf();
     // mitten im Schritt: erst die angefangene Kachel zu Ende gehen
     const w = weg(x, y);
     if (!w) return false;
@@ -691,15 +750,16 @@
     try { history.replaceState(null, '', '#' + ding); } catch (e) { /* in der Vorschau gesperrt */ }
     geh(o.steh[0], o.steh[1], () => {
       f.richtung = o.blick;
-      if (ding === 'tuer') f.outfit = 2; else if (f.outfit === 2) f.outfit = 0;
+      if (o.outfit) f.outfit = o.outfit; else if (f.outfit > 1) f.outfit = 0;
+      if (o.sitz) { [f.x, f.y] = o.sitz; f.tut = 'sitz'; }
       sag(artikel[ding].dataset.spruch);
       if (alle && !feierGehabt) { feierGehabt = true; setTimeout(() => { if (gewaehlt === ding) { feier = jetzt + 16; tanze(W.alle); } }, 3200); }
     });
   }
   let feierGehabt = false;
-  function tanze(satz) { f.weg = []; f.danach = null; f.x = Math.floor(f.x) + 0.5; f.y = Math.floor(f.y) + 0.5; f.tut = 'tanz'; f.seit = jetzt; wach = jetzt; sag(satz || W.tanz); }
+  function tanze(satz) { auf(); f.weg = []; f.danach = null; f.x = Math.floor(f.x) + 0.5; f.y = Math.floor(f.y) + 0.5; f.tut = 'tanz'; f.seit = jetzt; wach = jetzt; sag(satz || W.tanz); }
   function schalte() { abend = !abend; wach = jetzt; fenster(); const k = document.getElementById('licht'); if (k) k.textContent = abend ? W.an : W.aus; sag(abend ? W.feierabend : W.hell, 2.2); }
-  function umziehen() { f.outfit = (f.outfit + 1) % 3; wach = jetzt; sag(W.kleider[f.outfit], 2.6); if (f.tut === 'steh') nachVorn(); }
+  function umziehen() { f.outfit = (f.outfit + 1) % 4; wach = jetzt; sag(W.kleider[f.outfit], 2.6); if (f.tut === 'steh') nachVorn(); }
 
   // Knöpfe für alle Dinge: gleicher Weg für Tastatur, Vorlesen und kleine Bildschirme
   const leiste = document.getElementById('dinge'), knoepfe = [];
@@ -721,7 +781,7 @@
     for (let dy = -r; dy <= r; dy += r || 1) for (let dx = -r; dx <= r; dx += r || 1) { const u = X + dx, v = Y + dy; if (u >= 0 && v >= 0 && u < o.w && v < o.h && o.maske[v * o.w + u]) return true; }
     return false;
   };
-  const vorFigur = (o) => { const v = 0.2; if (o.x + o.a <= f.x - v || o.y + o.b <= f.y - v) { if (!(o.x >= f.x + v || o.y >= f.y + v)) return false; } else if (o.x >= f.x + v || o.y >= f.y + v) return true; return o.x + o.a / 2 + o.y + o.b / 2 > f.x + f.y; };
+  const vorFigur = (o) => { if (f.tut === 'sitz' && o.ding === 'sofa') return false; const v = 0.2; if (o.x + o.a <= f.x - v || o.y + o.b <= f.y - v) { if (!(o.x >= f.x + v || o.y >= f.y + v)) return false; } else if (o.x >= f.x + v || o.y >= f.y + v) return true; return o.x + o.a / 2 + o.y + o.b / 2 > f.x + f.y; };
   function was(x, y, grob) {
     const X = bx(f.x, f.y), Y = by(f.x, f.y), figur = Math.abs(x - X) < 15 && y < Y + 2 && y > Y - 88;
     for (const r of grob ? [0, 5, 10] : [0]) {
@@ -767,13 +827,14 @@
     let zelle = hinten ? 10 : 0, spiegel = f.richtung === 'SW' || f.richtung === 'NO', hoch = 0;
     if (f.tut === 'geh') zelle = (hinten ? 11 : 6) + Math.floor(f.strecke * 3.4) % 4;
     else if (f.tut === 'tanz') { const s = TANZ[Math.floor(seit * 8) % 128]; zelle = s[0]; spiegel = s[1]; hoch = s[2]; if (seit > 16) { f.tut = 'steh'; f.richtung = 'SO'; f.seit = jetzt; } }
+    else if (f.tut === 'sitz') { zelle = 47; hoch = DINGE.sofa.sitz[2]; }
     else if (f.tut === 'wink') { zelle = 3 + Math.floor(seit * 5) % 2; if (seit > 2) { f.tut = 'steh'; f.seit = jetzt; } }
     else if (!hinten) zelle = f.redet > jetzt && Math.floor(jetzt * 8) % 2 ? 2 : jetzt % 3.9 < 0.13 && !ruhig ? 1 : 0;
     else if (seit > 1.7) nachVorn(); // nach kurzem Hinschauen dreht er sich wieder um
     return { zelle, spiegel, hoch, X: rund(bx(f.x, f.y)), Y: rund(by(f.x, f.y)) };
   }
   function maleFigur(g, h) {
-    g.fillStyle = 'rgba(20,10,20,.28)'; for (let i = -3; i <= 3; i++) { const b = rund(Math.sqrt(1 - (i / 4) ** 2) * (h.hoch ? 10 : 13)); g.fillRect(h.X - b, h.Y + i, b * 2, 1); }
+    if (f.tut !== 'sitz') for (let i = -3; i <= 3; i++) { const b = rund(Math.sqrt(1 - (i / 4) ** 2) * (h.hoch ? 10 : 13)); g.fillStyle = 'rgba(20,10,20,.28)'; g.fillRect(h.X - b, h.Y + i, b * 2, 1); }
     const sx = (h.zelle % 24) * 72, sy = (f.outfit * 2 + (h.zelle > 23 ? 1 : 0)) * 104;
     g.save(); g.translate(h.X + (h.spiegel ? 36 : -36), h.Y - 95 - h.hoch); if (h.spiegel) g.scale(-1, 1);
     g.drawImage(bogen, sx, sy, 72, 104, 0, 0, 72, 104); g.restore();
@@ -856,9 +917,9 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(groesse);
     const wunsch = decodeURIComponent(location.hash.slice(1));
     const gruss = () => { f.richtung = 'SO'; f.tut = ruhig ? 'steh' : 'wink'; f.seit = jetzt; sag(artikel.start.dataset.spruch, 5); };
-    if (DINGE[wunsch] && artikel[wunsch]) { f.x = 4.5; f.y = 5.5; waehle(wunsch); }
-    else if (ruhig) { f.x = 5.5; f.y = 6.5; gruss(); }
-    else geh(5, 6, gruss);
+    if (DINGE[wunsch] && artikel[wunsch]) { f.x = 4.5; f.y = 7.5; waehle(wunsch); }
+    else if (ruhig) { f.x = 4.5; f.y = 7.5; gruss(); }
+    else geh(4, 7, gruss);
     addEventListener('hashchange', () => { const d = decodeURIComponent(location.hash.slice(1)); if (DINGE[d] && d !== gewaehlt) waehle(d); });
     requestAnimationFrame((ms) => { vorher = ms; requestAnimationFrame(takt); });
   }
