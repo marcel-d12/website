@@ -21,7 +21,7 @@
       <a class="nav-link" href="/en/contact/">Contact</a>
     </nav>
 
-    <nav class="inhalt-spalte" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-question">The question</a></li><li><a href="#the-setup">The setup</a></li><li><a href="#what-i-found">What I found</a></li><li><a href="#do-newer-models-stand-firmer">Do newer models stand firmer?</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-it-was-built">How it was built</a></li><li><a href="#what-was-known">What was known</a></li></ol></nav>
+    <nav class="inhalt-spalte" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-question">The question</a></li><li><a href="#the-setup">The setup</a></li><li><a href="#what-i-found">What I found</a></li><li><a href="#do-newer-models-stand-firmer">Do newer models stand firmer?</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-it-was-built">How it was built</a></li><li><a href="#data">Data</a></li><li><a href="#what-was-known">What was known</a></li></ol></nav>
 
     <article>
       <div class="article">
@@ -35,7 +35,7 @@
 </dl>
 
 <p>These are first impressions on two artificial tasks, and the size of the gap depends on the wording. Two later runs, one of them with real physics questions, are described under <a href="#do-newer-models-stand-firmer">Newer models</a>, the caveats under <a href="#limits">Limits</a>.</p>
-<details class="inhalt-klapp"><summary>On this page</summary><ol><li><a href="#the-question">The question</a></li><li><a href="#the-setup">The setup</a></li><li><a href="#what-i-found">What I found</a></li><li><a href="#do-newer-models-stand-firmer">Do newer models stand firmer?</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-it-was-built">How it was built</a></li><li><a href="#what-was-known">What was known</a></li></ol></details>
+<details class="inhalt-klapp"><summary>On this page</summary><ol><li><a href="#the-question">The question</a></li><li><a href="#the-setup">The setup</a></li><li><a href="#what-i-found">What I found</a></li><li><a href="#do-newer-models-stand-firmer">Do newer models stand firmer?</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-it-was-built">How it was built</a></li><li><a href="#data">Data</a></li><li><a href="#what-was-known">What was known</a></li></ol></details>
 <h2 id="the-question">The question</h2>
 <p>When a majority is wrong, does a model give up a right answer? Does it help to warn it about liars? And if one model gives in less than another, is that because it is better at the task, or because it holds on to its answer?</p>
 <h2 id="the-setup">The setup</h2>
@@ -110,6 +110,8 @@
 </ul>
 <h2 id="how-it-was-built">How it was built</h2>
 <p>Claude Code (Opus 5.6) wrote the code, ran the 12,000 calls of the first experiment, did the statistics and drafted this text. The question and the direction are mine. In a first test with clear-cut questions, models hardly ever conformed unless the rules rewarded it. So I asked for less certain questions and for participants who might lie, as in social deduction games. A second script recounts the main numbers.</p>
+<h2 id="data">Data</h2>
+<p><a href="https://huggingface.co/datasets/MarcelHorstmann/claude-wrong-majority">All 38,976 answers of the two comparisons of 1 January 2027</a> are on Hugging Face (CC BY 4.0). The 12,000 calls of the first experiment are not included.</p>
 <h2 id="what-was-known">What was known</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/2601.05384">Bellina et al. 2026</a>: in visual tasks after Asch, difficulty drives conformity, and larger models stay vulnerable at the edge of their competence.</li>
