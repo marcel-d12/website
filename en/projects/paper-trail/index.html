@@ -49,13 +49,8 @@
 <td>Document requests</td>
 <td>151</td>
 </tr>
-<tr>
-<td>Leaderboard of the track</td>
-<td>row 3 of 13 teams</td>
-</tr>
 </tbody>
 </table></div>
-<p>The leaderboard ranks by people found minus wrong accusations; on a tie, fewer requests win. The track prize was decided separately and went to another team.</p>
 <h2>The problem</h2>
 <p>The track, set by the audit start-up Cortea, was called “Who Cooked the Books?”. For the final you get a test case prepared by the organisers: the ledger of a manufacturer, 1.08 million lines over 13 months. Somewhere in it are 20 people who committed fraud. The ledger is free to read, but every document behind an entry has to be requested, and every request counts against you. So does every innocent person you accuse.</p>
 <p>That makes it two problems. Which of a million lines deserves a question? And when do you know enough to put a name to it?</p>
@@ -80,7 +75,7 @@
 <li><strong>676 automated tests.</strong> Every change to the engine had to pass the tests, the practice case and the invented companies, even during the final.</li>
 </ul>
 <figure><a href="/img/artikel/paper-trail-result.webp"><img src="/img/artikel/paper-trail-result.webp" alt="People accused against documents requested in the final case. The dashed line shows random picks among the flagged entries." width="1280" height="720" loading="lazy"></a><figcaption>People accused against documents requested in the final case. The dashed line shows random picks among the flagged entries.</figcaption></figure>
-<p>The chart says 152 requests, the leaderboard 151. One request was sent and never answered, which is most likely the difference.</p>
+<p>The chart says 152 requests, the table above 151. One request was sent and never answered, which is most likely the difference.</p>
 <h2>What it missed</h2>
 <p><strong>Four of the 20 people.</strong> The organisers’ interface gave no feedback during the final, so I cannot say what gave those four cover. What I do know is that the requests ended because time was up, with 69 proposals still open.</p>
 <p><strong>Most of the culprits in the invented companies.</strong> There it found only 9 of 31, again without a false accusation. Accusing whoever is named on the same ledger lines would have found 6 and accused 123 people wrongly. The tool is precise, but far from complete.</p>
